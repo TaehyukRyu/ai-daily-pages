@@ -1,0 +1,762 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 데일리 · 12월 1일 (화) 저녁판</title>
+<style>
+  :root { --bg: #FCEBD7; --ink: #3B2A1F; --muted: #8A7563; --acc: #E07A2E; --bar: #DCC5A6; --card: #FFF6EC; --line: #EBD3B5; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: 'Pretendard', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; font-size: 15px; line-height: 1.6; -webkit-text-size-adjust: 100%; }
+  #np { max-width: 640px; margin: 0 auto; padding: 22px 16px 40px; scroll-behavior: smooth; word-break: keep-all; overflow-wrap: anywhere; }
+  a { color: inherit; }
+  .date { font-size: 13px; color: var(--muted); }
+  .date a { color: var(--acc); font-weight: 800; text-decoration: none; white-space: nowrap; }
+  h1 { font-size: 34px; font-weight: 900; letter-spacing: -1px; line-height: 1.15; margin: 4px 0 12px; }
+  .lv2 { font-size: 26px; font-weight: 900; letter-spacing: -.6px; line-height: 1.25; margin: 30px 0 10px; padding-left: 12px; border-left: 6px solid var(--acc); }
+  .lv2 small { font-size: 13px; font-weight: 700; letter-spacing: 0; color: var(--muted); }
+  details.sec { border-bottom: 1.5px solid var(--line); }
+  details.sec > summary { padding: 16px 0; }
+  details.sec > summary .lv2 { margin: 0; display: flex; align-items: center; gap: 8px; }
+  details.sec > summary .lv2::after { content: "펼치기 ▾"; margin-left: auto; flex: none; font-size: 13px; font-weight: 800; letter-spacing: 0; color: var(--acc); }
+  details.sec[open] > summary .lv2::after { content: "접기 ▴"; }
+  .cnt { flex: none; font-size: 14px; font-weight: 800; letter-spacing: 0; padding: 1px 9px; border-radius: 999px; background: var(--acc); color: #fff; }
+  .callout { border-left: 5px solid var(--acc); padding: 4px 0 4px 14px; margin: 6px 0 14px; }
+  .callout .k { font-size: 13px; font-weight: 800; color: var(--muted); }
+  .callout .v { font-size: 21px; font-weight: 900; line-height: 1.35; margin-top: 4px; }
+  .pill { display: inline-block; font-size: 12px; font-weight: 800; line-height: 1.4; padding: 3px 9px; border-radius: 6px; background: var(--acc); color: #fff; white-space: nowrap; }
+  .pill.soft, .pill.none { background: var(--bar); color: var(--ink); }
+  .pill.ok { background: #5E8C4A; }
+  .pill.warn { background: #fff; color: var(--acc); border: 1.5px solid var(--acc); padding: 1.5px 7.5px; }
+  .pill.bad { background: #B83A2B; }
+  .pill.sm { font-size: 10.5px; padding: 0 5px; }
+  .tags a { display: flex; align-items: flex-start; gap: 8px; margin: 6px 0; font-size: 14px; text-decoration: none; }
+  .tags .pill { flex: none; }
+  .tags .person .pill { background: var(--bar); color: var(--ink); }
+  .cap { font-size: 13px; font-weight: 800; color: var(--muted); margin: 16px 0 8px; }
+  .note { font-size: 12px; color: var(--muted); margin-top: 6px; line-height: 1.5; }
+  .rank .b { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) 28px; gap: 8px; align-items: center; font-size: 13px; margin: 7px 0; text-decoration: none; }
+  .rank .lbl { display: flex; justify-content: flex-end; align-items: center; gap: 4px; min-width: 0; }
+  .rank .nm, .fig .b .l, .yt .l { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .rank .lbl .pill, .rank .ic { flex: none; }
+  .track { display: block; height: 18px; }
+  .fill { display: block; height: 100%; background: var(--bar); border-radius: 3px; min-width: 2px; }
+  .fill.hot { background: var(--acc); }
+  .rank .n { font-weight: 800; }
+  .toc { margin: 18px 0 4px; padding: 10px 12px; background: var(--card); border-radius: 10px; font-size: 13.5px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .toc a { color: var(--acc); font-weight: 700; }
+  .toc button { font: inherit; font-size: 13px; font-weight: 700; padding: 5px 12px; border-radius: 14px; border: 1.5px solid var(--acc); background: #fff; color: var(--acc); cursor: pointer; white-space: nowrap; }
+  .art { padding: 16px 0 14px; border-top: 1.5px solid var(--line); }
+  .art .top { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+  .art h3 { font-size: 19px; font-weight: 900; line-height: 1.35; letter-spacing: -.3px; margin: 10px 0; }
+  .thumb { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px; display: block; margin-bottom: 12px; background: var(--bar); }
+  .one { border-left: 4px solid var(--acc); padding: 2px 0 2px 12px; font-size: 15px; font-weight: 700; line-height: 1.5; margin-bottom: 14px; }
+  .fig { background: var(--card); border-radius: 10px; padding: 12px; margin-bottom: 12px; }
+  .fig .cap { margin: 0 0 8px; font-size: 12px; }
+  .fig .cap .pill { margin-left: 4px; vertical-align: 1px; }
+  .fig .src { font-size: 11px; color: var(--muted); margin-top: 8px; }
+  .fig .b { display: grid; grid-template-columns: minmax(0, 96px) 1fr 58px; gap: 6px; align-items: center; font-size: 12.5px; margin: 5px 0; }
+  .fig .b .l { text-align: right; }
+  .fig .b .track { height: 14px; }
+  .fig .b .fill { border-radius: 2px; }
+  .fig .b .n { font-weight: 800; }
+  .flow { display: flex; align-items: stretch; gap: 4px; }
+  .flow .s { flex: 1 1 0; min-width: 0; background: #fff; border: 2px solid var(--acc); border-radius: 10px; padding: 8px 6px; text-align: center; font-size: 12.5px; line-height: 1.35; }
+  .flow .s b { display: block; color: var(--acc); font-size: 18px; }
+  .flow .s small { display: block; color: var(--muted); margin-top: 2px; }
+  .flow .ar { flex: none; align-self: center; color: var(--acc); font-weight: 900; }
+  .flow.col { flex-direction: column; }
+  .flow.col .s { flex: none; display: flex; align-items: baseline; gap: 10px; text-align: left; padding: 6px 10px; }
+  .flow.col .s b { font-size: 16px; }
+  .flow.col .s small { margin: 0 0 0 auto; text-align: right; }
+  .flow.col .ar { transform: rotate(90deg); line-height: 1; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: 6px; }
+  .cards .sk { background: #fff; border: 2px solid var(--acc); border-radius: 10px; padding: 8px; font-size: 12px; line-height: 1.35; min-width: 0; }
+  .cards .sk b { display: block; font-size: 13.5px; }
+  .cards .st { color: var(--acc); font-weight: 900; font-size: 15px; margin-top: 4px; }
+  .check { list-style: none; padding: 0; margin: 0; }
+  .check li { display: flex; gap: 8px; align-items: flex-start; font-size: 13.5px; margin: 6px 0; line-height: 1.4; }
+  .check .i { flex: none; width: 20px; height: 20px; border-radius: 50%; background: #5E8C4A; color: #fff; font-size: 12px; font-weight: 900; display: flex; align-items: center; justify-content: center; }
+  .check .i.new { background: var(--acc); }
+  .pts { margin: 0 0 10px; padding-left: 18px; font-size: 14px; line-height: 1.55; }
+  details.more { font-size: 14px; }
+  details summary { list-style: none; cursor: pointer; font-weight: 800; }
+  details summary::-webkit-details-marker { display: none; }
+  details.more > summary { font-size: 13.5px; }
+  details.more > summary::after { content: " ▸"; }
+  details.more[open] > summary::after { content: " ▾"; }
+  .body { margin-top: 8px; padding-top: 10px; border-top: 1px dashed var(--line); }
+  .body p { margin: 0 0 9px; font-size: 15px; }
+  .body .follow { font-size: 13px; color: var(--muted); }
+  .body .follow a, .links a, .box a { color: var(--acc); }
+  .box { margin: 6px 0 9px; padding: 8px 10px; background: #EEF3E8; border-left: 3px solid #5E8C4A; border-radius: 4px; font-size: 13.5px; }
+  .box.w { background: #fff; border-left-color: var(--acc); }
+  .box.r { background: #F8E3DE; border-left-color: #B83A2B; }
+  .links { font-size: 13.5px; color: var(--muted); }
+  .react { margin: 6px 0 10px; padding: 8px 12px; background: var(--card); border-radius: 8px; font-size: 13.5px; }
+  .react a { color: var(--acc); }
+  #reading { margin-top: 12px; }
+  #reading .subt { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+  .funnel { background: var(--card); border-radius: 10px; padding: 12px; margin-bottom: 14px; }
+  .funnel .big { font-size: 20px; font-weight: 900; margin-bottom: 10px; line-height: 1.4; }
+  .funnel .big em { font-style: normal; color: var(--acc); }
+  .funnel .big small { font-size: 12px; font-weight: 400; color: var(--muted); }
+  .stack { display: flex; height: 22px; border-radius: 4px; overflow: hidden; }
+  .stack span { display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; }
+  .dc { background: var(--acc); color: #fff; }
+  .youtube { background: #E9A56B; }
+  .github { background: var(--bar); }
+  .official { background: #B9A48B; }
+  .legend { display: flex; gap: 10px; flex-wrap: wrap; font-size: 11.5px; color: var(--muted); margin-top: 6px; }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 4px; vertical-align: -1px; }
+  .fail { font-size: 13px; color: #B83A2B; margin: 0 0 8px; }
+  #reading .src { background: var(--card); border-left: 5px solid var(--acc); border-radius: 8px; padding: 10px 12px; margin-bottom: 8px; }
+  #reading .src .h { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  #reading .src .h b { font-size: 15px; }
+  #reading .src .num { font-size: 13px; font-weight: 800; white-space: nowrap; }
+  #reading .src .num em { font-style: normal; color: var(--acc); font-size: 16px; }
+  #reading .src .rule { font-size: 12.5px; color: var(--muted); margin-top: 4px; line-height: 1.45; }
+  .yt { display: grid; grid-template-columns: minmax(0, 92px) 1fr 74px; gap: 6px; align-items: center; font-size: 12.5px; margin: 6px 0; }
+  .yt .l { text-align: right; }
+  .yt .t { display: flex; height: 16px; }
+  .yt .v, .cap .v { background: var(--acc); }
+  .yt .s, .cap .s { background: var(--bar); }
+  .yt .o { background: #E9A56B; }
+  .cap i { display: inline-block; width: 10px; height: 10px; margin: 0 3px 0 6px; vertical-align: -1px; }
+  .yt .n { font-size: 11.5px; color: var(--muted); white-space: nowrap; }
+  .yt .n b { color: var(--ink); }
+  .yt.none .l, .yt.none .n { color: #B3A08D; }
+  details.appx { margin: 12px 0 0; font-size: 14px; }
+  details.appx ul { margin: 6px 0 0 18px; padding: 0; }
+  details.appx li { margin-bottom: 4px; }
+  details.appx a { color: var(--acc); }
+  details.appx details { margin: 6px 0 0 8px; }
+  details.appx > summary::after, details.appx details > summary::after { content: " ▸"; color: var(--muted); }
+  details.appx[open] > summary::after, details.appx details[open] > summary::after { content: " ▾"; }
+</style>
+</head>
+<body>
+<div id="np">
+  <div class="date">12월 1일 (화) 저녁판 · 훑어보기 약 10분 · 전체 약 42분 · <a href="#reading">164개 읽고 25개 기사로 ▸</a></div>
+  <h1>AI 데일리</h1>
+  <div class="callout"><div class="k">오늘 한 줄</div><div class="v">Anthropic은 다음 모델 사전학습을 6주 미뤘고, Claude Code는 새 버전을 냈다. 암호가 뚫렸다는 소문은 과장이었다.</div></div>
+  <div class="tags">
+    <a class="issue" href="#s17"><span class="pill">큰 이슈</span><span>격자 암호 논문, 현행 표준은 안전</span></a>
+    <a class="skill" href="#s7"><span class="pill">떠오르는 스킬</span><span>트렌딩 Claude Code 스킬 묶음 4종</span></a>
+    <a class="person" href="#s19"><span class="pill">인물 발언</span><span>아모데이, 사전학습 6주 연기·입법 5원칙</span></a>
+  </div>
+  <h2 class="lv2">오늘 화제 순위 <small>(다룬 글·영상 수)</small></h2>
+  <div class="rank">
+    <a class="b" href="#s17"><span class="lbl"><span class="nm">[바로잡기] &#39;AI가 암호…</span><span class="ic">⚠️</span></span><span class="track"><span class="fill hot" style="width:100%"></span></span><span class="n">11</span></a>
+    <a class="b" href="#s19"><span class="lbl"><span class="nm">Anthropic, 다음 …</span><span class="ic">⚠️</span></span><span class="track"><span class="fill" style="width:73%"></span></span><span class="n">8</span></a>
+    <a class="b" href="#s20"><span class="lbl"><span class="nm">&#39;OpenAI, 초지능이 …</span><span class="pill warn sm">확인 안 됨</span></span><span class="track"><span class="fill" style="width:64%"></span></span><span class="n">7</span></a>
+    <a class="b" href="#s8"><span class="lbl"><span class="nm">에이전트용 오픈소스 저장소…</span><span class="ic">✅</span></span><span class="track"><span class="fill" style="width:64%"></span></span><span class="n">7</span></a>
+    <a class="b" href="#s7"><span class="lbl"><span class="nm">GitHub 트렌딩에 오른…</span><span class="ic">✅</span></span><span class="track"><span class="fill" style="width:36%"></span></span><span class="n">4</span></a>
+  </div>
+  <div class="note">막대를 누르면 그 기사로 이동 · 많이 다뤄졌다는 뜻일 뿐, 사실이라는 뜻은 아님</div>
+
+  <div class="toc"><span>업데이트 4 · 새 도구 5 · 팁 2 · 이슈 14 · <a href="#reading">읽은 자료</a></span>
+    <button onclick="var d=document.querySelectorAll('#np details.sec, #np details.more');var open=this.dataset.o!=='1';d.forEach(function(x){x.open=open});this.dataset.o=open?'1':'0';this.textContent=open?'모두 접기':'모두 펼치기';">모두 펼치기</button></div>
+
+  <details class="sec"><summary><h2 class="lv2">업데이트 · Claude Code와 모델 <span class="cnt">4</span></h2></summary>
+  <article class="art" id="s3">
+    <div class="top"><span class="pill">업데이트</span><span class="pill warn">⚠️ 일부 확인 안 됨</span><span class="pill soft">유튜브 2</span></div>
+    <h3>MCP에 &#39;Skills over MCP&#39; 확장… 구글은 2027년 2월부터 Workspace 에이전트에 공식 MCP·CLI를 요구한다</h3>
+    <img class="thumb" src="https://i.ytimg.com/vi/gcUO4aQHc3I/hqdefault.jpg" loading="lazy" alt="">
+    <div class="one">MCP 서버가 도구와 함께 스킬을 내보내고, 구글은 AI 에이전트의 접근 경로를 정했다.</div>
+    <div class="fig">
+      <div class="cap">Skills over MCP와 Workspace 변경 사항</div>
+      <ul class="check">
+        <li><span class="i new">+</span><span>MCP 서버가 스킬 묶음을 함께 내보냄</span></li>
+        <li><span class="i new">+</span><span>스킬 목록만 먼저 받고 본문은 필요할 때 읽음</span></li>
+        <li><span class="i new">+</span><span>서버 스킬 이름 앞에 서버 이름이 붙음</span></li>
+        <li><span class="i">✓</span><span>서버 스킬의 셸 명령·훅 설정은 무시됨</span></li>
+        <li><span class="i">✓</span><span>2027년 2월 1일부터 Workspace 에이전트는 공식 MCP·CLI 사용</span></li>
+      </ul>
+      <div class="src">출처: 김플립 - LLM 코딩</div>
+    </div>
+    <ul class="pts"><li>MCP 서버가 도구와 스킬을 함께 내보내는 확장이 공개 베타로 나왔다</li><li>서버에서 온 스킬은 셸 명령·훅 설정이 무시돼 내 컴퓨터에서 직접 실행되지 않는다</li><li>구글은 2027년 2월 1일부터 Workspace 에이전트에 공식 MCP·CLI를 요구한다</li></ul>
+    <details class="more"><summary>자세히 보기</summary>
+    <div class="body">
+      <p>Anthropic이 11월 24일 MCP 서버가 도구와 함께 스킬 묶음을 내보낼 수 있는 &#39;Skills over MCP&#39; 확장을 발표했다. MCP(Model Context Protocol)는 AI가 외부 서비스와 도구를 쓰도록 연결하는 표준이다. 이 기능은 Claude와 Claude Code에서 공개 베타로 쓸 수 있고, Pro·Max·Ultra 요금제에서는 기본으로 켜진다. 해외에서는 &#39;MCP 2.0&#39;이라는 별명이 붙었지만 공식 이름은 아니다.</p>
+      <p>지금까지 MCP 서버는 &#39;이런 도구가 있다&#39;는 목록만 줬고, 그 도구를 어떤 순서로 써야 하는지 알려 주는 스킬은 사용자가 따로 찾아 설치해야 했다. 서버가 업데이트돼도 스킬은 옛날 그대로였다. 새 확장에서는 스킬이 서버와 함께 오고, 서버를 업데이트하면 스킬도 같이 바뀐다. 영상 제작자의 비유를 빌리면 &#39;설명서가 상자 안에 같이 들어 있는&#39; 구조다.</p>
+      <p>영상 설명에 따르면 MCP의 기존 &#39;리소스&#39; 기능을 이용해 스킬 파일마다 주소를 붙였다. 처음에는 스킬 이름과 한 줄 설명만 받고, 필요한 스킬을 고를 때 본문을 연다. 그동안 MCP가 도구 설명을 처음부터 전부 쏟아부어 컨텍스트를 많이 먹는다는 비판을 받았는데, 이 방식은 그 부담을 줄인다.</p>
+      <p>Claude Code에서 알아 둘 점도 소개됐다. 서버에서 온 스킬은 이름 앞에 서버 이름이 붙어 내 스킬과 섞이지 않는다. 서버에서 온 스킬은 내 컴퓨터에서 셸 명령을 직접 돌리지 못하고, 허용 도구 목록과 훅 설정도 무시된다. 영상은 비대화형 실행에서는 아직 쓸 수 없다고 전했다. GitHub 공식 MCP 서버 v2.2.0에 스킬 18개가 실험 기능으로 들어 있다는 내용은 릴리스 페이지로 확인되지 않았다.</p>
+      <p>같은 시기 구글은 Workspace 공식 블로그를 통해, 2027년 2월 1일부터 Gmail·Drive 같은 Workspace 데이터에 접근하는 AI 에이전트가 공식 MCP 서버나 Workspace CLI를 쓰도록 요구한다고 밝혔다. 공식 MCP 무료 등급이 프로젝트·서비스마다 하루 5,000회분이라는 내용은 구글 한도 문서로 직접 확인되지 않았다. Workspace에 에이전트를 붙여 쓰는 팀이라면 접근 방식을 미리 점검해야 한다.</p>
+      <div class="box ">✅ 확인됨 · MCP 서버가 도구와 함께 스킬을 내보내는 &#39;Skills over MCP&#39; 확장이 나왔고, Claude와 Claude Code에서 공개 베타로 쓸 수 있다 — Anthropic이 2026년 11월 24일 글에서 발표했다(Pro·Max·Ultra는 기본으로 켜짐) · <a href="https://claude.com/resources/articles/skills-over-mcp-tasks-and-more" target="_blank" rel="noopener">근거</a></div>
+      <div class="box ">✅ 확인됨 · 구글은 2027년 2월 1일부터 Workspace 데이터에 접근하는 AI 에이전트가 공식 MCP 서버나 Workspace CLI를 쓰도록 요구한다 — Workspace 공식 블로그에 MCP·CLI 사용 요구와 2027년 2월 1일 기술적 적용 시작이 적혀 있다 · <a href="https://workspaceupdates.googleblog.com/2026/11/mcp-servers-cli-standardized-usage-tiers-now-available.html" target="_blank" rel="noopener">근거</a></div>
+      <div class="box w">⚠️ 확인 안 됨 · GitHub 공식 MCP 서버 v2.2.0에 스킬 18개가 실험 기능으로 들어 있다 — GitHub 릴리스 페이지를 확인하지 못했다</div>
+      <div class="box w">⚠️ 확인 안 됨 · 공식 MCP 무료 등급은 프로젝트·서비스마다 하루 5,000회분이다 — 구글 한도 문서를 직접 확인하지 못했다</div>
+      <div class="links">원문 · <a href="https://www.youtube.com/watch?v=gcUO4aQHc3I&amp;t=0s" target="_blank" rel="noopener">Skills over MCP 파헤치기</a> · <a href="https://www.youtube.com/watch?v=gcUO4aQHc3I&amp;t=245s" target="_blank" rel="noopener">Claude Code에서 달라지는 점</a> · <a href="https://www.youtube.com/watch?v=1674drYFYCI" target="_blank" rel="noopener">큰 뉴스에 묻힌 AI 소식 7</a></div>
+    </div></details>
+  </article>
+  <article class="art" id="s4">
+    <div class="top"><span class="pill">업데이트</span><span class="pill warn">⚠️ 일부 확인 안 됨</span><span class="pill soft">디시 2</span></div>
+    <h3>&#39;기업용 Opus 5.6·Fable 5.5 출시&#39; 소문… 공식 발표·출시일 모두 확인 안 돼</h3>
+    <div class="one">X 게시물과 성능 비교 글만 있고, Anthropic 문서·가격표에는 없다.</div>
+    <ul class="pts"><li>기업용 Opus 5.6·Fable 5.5 출시설은 X 게시물만 근거다</li><li>&#39;다음 주 화요일 개인용 출시&#39;도 공식 일정이 아니다</li><li>성능 비교 글은 옮긴 사람도 신뢰도가 낮다고 했다</li></ul>
+    <details class="more"><summary>자세히 보기</summary>
+    <div class="body">
+      <p>기업용 Claude Opus 5.6과 Fable 5.5가 출시됐고 다음 주 화요일 개인용으로 나온다는 글이 커뮤니티에 돌았다. 근거는 X 게시물 하나다. Anthropic의 공식 발표, 모델 문서, 가격표에서는 찾을 수 없었고 개인용 출시 일정도 발표되지 않았다.</p>
+      <p>성능 루머도 함께 퍼졌다. 2시간 작업에 울트라 요금제 주간 사용량을 1%만 썼다는 글, Sonnet 5.6이 Opus 5.5를 넘는다는 글, 그래픽 효과에서 Fable 5.2를 앞선다는 비교 글 등이다. 글을 옮긴 사람조차 한 종합 벤치마크는 신뢰도가 낮고 조작 냄새가 난다고 적었다.</p>
+      <p>Anthropic이 다음 모델 사전학습을 1월로 미뤘다는 소식과는 별개로 도는 이야기다. 지금으로서는 모두 소문으로 봐야 한다.</p>
+      <div class="box w">⚠️ 확인 안 됨 · 기업용 Claude Opus 5.6과 Fable 5.5가 출시됐다 — Anthropic의 공식 발표, 모델 문서, 가격표에서 찾지 못했고 X 게시물만 있다</div>
+      <div class="box w">⚠️ 확인 안 됨 · 다음 주 화요일에 개인용으로 출시된다 — 공식 일정이 발표되지 않았다</div>
+      <div class="links">원문 · <a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1571718" target="_blank" rel="noopener">기업용 오푸스 5.6 페이블 5.5 출시 글</a> · <a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1570233" target="_blank" rel="noopener">오푸스 5.6 루머 모음</a></div>
+    </div></details>
+  </article>
+  <article class="art" id="s1">
+    <div class="top"><span class="pill">업데이트</span><span class="pill ok">✅ 확인됨</span><span class="pill soft">공식</span></div>
+    <h3>Claude Code v2.1.333 출시… /code-review가 REVIEW.md를 따르고, 워크플로 에이전트를 하나씩 멈춘다</h3>
+    <div class="one">코드 리뷰 기준 파일 지원, 개별 에이전트 중지, 확장(mod) 기능이 대거 추가됐다.</div>
+    <div class="fig">
+      <div class="cap">v2.1.333 주요 변경 사항</div>
+      <ul class="check">
+        <li><span class="i new">+</span><span>/code-review가 REVIEW.md를 따름</span></li>
+        <li><span class="i new">+</span><span>워크플로 에이전트 하나만 중지</span></li>
+        <li><span class="i new">+</span><span>지출 한도 도달 시 spend_limit_reached 오류 코드</span></li>
+        <li><span class="i new">+</span><span>PowerShell 파서 중복 실행 막는 환경 변수</span></li>
+        <li><span class="i new">+</span><span>/plugin에 내장(Built-in) 탭 추가</span></li>
+        <li><span class="i new">+</span><span>plugin validate에 Runs 목록 표시</span></li>
+        <li><span class="i new">+</span><span>mod용 세션·파일·HTTP·UI 기능 대거 추가</span></li>
+      </ul>
+      <div class="src">출처: Claude Code</div>
+    </div>
+    <ul class="pts"><li>/code-review가 기본 브랜치 루트의 REVIEW.md를 리뷰 기준으로 따른다</li><li>워크플로에서 에이전트 하나만 멈추고 나머지는 계속 돌릴 수 있다</li><li>지출 한도에 닿으면 429 응답에 spend_limit_reached 코드가 붙는다</li></ul>
+    <details class="more"><summary>자세히 보기</summary>
+    <div class="body">
+      <p>Anthropic이 Claude Code v2.1.333을 내놨다. 공식 릴리스 노트에서 가장 눈에 띄는 변화는 코드 리뷰 명령 /code-review다. 이제 로컬에서 돌리는 리뷰가 저장소 기본 브랜치 루트에 있는 REVIEW.md 파일을 따른다. 팀이 &#39;이런 점을 봐 달라&#39;, &#39;이런 스타일은 지적하지 말라&#39; 같은 리뷰 기준을 파일 하나에 적어 두면 Claude가 그 기준대로 리뷰한다는 뜻이다. 사람마다 프롬프트를 따로 쓰지 않아도 팀 전체가 같은 기준으로 리뷰를 받을 수 있게 됐다.</p>
+      <p>두 번째 변화는 워크플로(여러 에이전트를 묶어 돌리는 작업 흐름) 관리다. 여러 에이전트가 동시에 돌고 있을 때, Claude가 그중 실행 중인 에이전트 하나만 멈추고 나머지는 계속 돌릴 수 있게 됐다. 지금까지는 한 에이전트가 엉뚱한 방향으로 가면 전체를 멈춰야 하는 경우가 있었는데, 이 부담이 줄어든다.</p>
+      <p>비용 관리와 관련된 변화도 있다. 게이트웨이가 사용자의 지출 한도에 닿았을 때 돌려주는 429 응답(요청이 너무 많거나 한도에 걸렸다는 뜻의 HTTP 오류 코드)에 spend_limit_reached라는 오류 코드를 붙인다. 지금까지는 단순한 속도 제한인지 지출 한도인지 구분하기 어려웠는데, 이제 스크립트나 도구가 이 코드를 보고 원인을 바로 알 수 있다.</p>
+      <p>윈도 사용자를 위한 설정도 하나 추가됐다. CLAUDE_CODE_DISABLE_POWERSHELL_PARSER_OVERLAP=1 환경 변수를 켜면, 느린 PowerShell 파서가 재시도를 시작하기 전에 멈춰서 둘이 동시에 돌지 않는다. 다른 세션에서 보류된 메시지가 답 없이 만료되면 알림이 뜨고, 자체 호스팅 러너에서는 새 프로세스가 이어받은 서브에이전트에게 &#39;이전에 push하지 않은 파일 변경이 사라졌을 수 있다&#39;는 안내를 한 번 보여 준다.</p>
+      <p>플러그인 쪽도 손봤다. /plugin 화면에 내장(Built-in) 탭이 생겨 내장 플러그인을 묶음별로 쉬운 이름으로 보여 주고, 조직 설정이 켜거나 끈 것을 표시한다. claude plugin validate는 플러그인이나 마켓플레이스 파일이 실행하는 명령과 서버를 Runs 목록으로 보여 준다. 남이 만든 플러그인이 무엇을 실행하는지 설치 전에 살펴보기 쉬워졌다.</p>
+      <p>릴리스 노트의 상당 부분은 mod(Claude Code를 확장하는 플러그인 코드)용 기능이다. mod가 자기 기록을 OpenTelemetry 수집기로 보내는 기능, 다른 세션을 읽는 $.session.messages, 대화를 재개·분기·되감는 $.session.load, 터미널 키 입력을 가로채는 ui.key 이벤트, 파일 버전을 확인한 뒤에만 쓰는 비교 후 쓰기(compare-and-set), 응답을 받는 대로 읽는 $.http.stream 등이 추가됐다. 세션 상태(바쁨·대기·유휴)를 알리는 session.state 이벤트도 생겼다. 일반 사용자가 바로 체감할 변화는 아니지만, 앞으로 나올 플러그인이 할 수 있는 일이 크게 늘었다.</p>
+      <div class="box ">✅ 확인됨 · Claude Code v2.1.333에서 /code-review가 기본 브랜치 루트의 REVIEW.md를 따른다 — 공식 릴리스 노트에 REVIEW.md 지원이 적혀 있다 · <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.333" target="_blank" rel="noopener">근거</a></div>
+      <div class="box ">✅ 확인됨 · 워크플로의 다른 에이전트는 계속 돌리면서 실행 중인 에이전트 하나만 멈출 수 있다 — 릴리스 노트에 이 기능이 적혀 있다 · <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.333" target="_blank" rel="noopener">근거</a></div>
+      <div class="box ">✅ 확인됨 · Gateway가 사용자의 지출 한도 도달 시 429 응답에 spend_limit_reached 오류 코드를 추가했다 — 릴리스 노트 항목과 일치한다 · <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.333" target="_blank" rel="noopener">근거</a></div>
+      <div class="links">원문 · <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.333" target="_blank" rel="noopener">Claude Code v2.1.333 릴리스 노트</a></div>
+    </div></details>
+  </article>
+  <article class="art" id="s2">
+    <div class="top"><span class="pill">업데이트</span><span class="pill ok">✅ 확인됨</span><span class="pill soft">유튜브</span></div>
+    <h3>Claude Code가 이제 auto mode로 시작한다… 승인 창 대신 별도 모델이 위험한 작업을 막는다</h3>
+    <img class="thumb" src="https://i.ytimg.com/vi/RLPgjOVJ9zY/hqdefault.jpg" loading="lazy" alt="">
+    <div class="one">v2.1.283부터 터미널·VS Code 세션의 기본 시작 모드가 auto로 바뀌었다.</div>
+    <div class="fig">
+      <div class="cap">auto mode가 일하는 방식</div>
+      <div class="flow col">
+        <div class="s"><b>1</b>행동 제안<small>Claude Code가 실행할 작업을 정한다</small></div><span class="ar">→</span>
+        <div class="s"><b>2</b>분류기 검사<small>별도 모델이 실행 전에 위험한지 본다</small></div><span class="ar">→</span>
+        <div class="s"><b>3</b>차단 또는 실행<small>강제 push·되돌릴 수 없는 삭제 등은 막는다</small></div><span class="ar">→</span>
+        <div class="s"><b>4</b>모드 전환<small>Shift+Tab으로 수동 모드로 바꿀 수 있다</small></div>
+      </div>
+      <div class="src">출처: Claudical</div>
+    </div>
+    <ul class="pts"><li>v2.1.283부터 터미널·VS Code 세션이 auto mode로 시작한다</li><li>분류기 모델이 실행 전 행동을 검사해 위험한 작업을 막는다</li><li>사용자는 수동 승인 요청의 93%를 어차피 승인한다는 연구 결과가 배경이다</li></ul>
+    <details class="more"><summary>자세히 보기</summary>
+    <div class="body">
+      <p>Claude Code를 켜면 이제 auto mode로 시작한다. 공식 문서에 따르면 v2.1.283부터 시작 모드를 따로 정하지 않은 대화형 터미널과 VS Code 세션은, 쓸 수 있는 환경이면 auto mode가 기본이다. auto mode는 권한 모드의 하나로, 작업마다 사용자에게 승인 창을 띄우는 대신 두 번째 AI 모델인 분류기가 Claude Code의 행동을 실행 전에 검토하고 위험하다고 판단한 것을 막는다.</p>
+      <p>배경에는 승인 창이 사실상 형식에 그친다는 분석이 있다. Anthropic 연구 글은 사용자가 수동 승인 요청의 93%를 어차피 승인한다고 밝혔다. 승인 창이 너무 자주 뜨면 사람은 내용을 보지 않고 &#39;예&#39;를 누르게 되고, 그러면 정작 위험한 작업도 그냥 통과한다. auto mode는 이 확인 작업을 별도 모델에 맡기는 방식이다.</p>
+      <p>영상 설명에 따르면 인터넷에서 받은 스크립트를 바로 실행하는 일, 강제 push, 운영 서버 배포, 되돌릴 수 없는 파일 삭제 같은 일은 기본으로 막는다. 화면 아래에 auto mode on 표시가 보일 때 Shift+Tab을 누르면 수동 모드로 바꿀 수 있다.</p>
+      <p>영상 제작자가 연습용 프로젝트에서 직접 돌려 본 결과도 소개됐다. 안 쓰는 파일 정리를 맡기자 로그 파일과 똑같은 백업 파일은 묻지 않고 지웠고, 고객 목록 초안과 회의 메모는 지울지 물었다. &#39;응, 지워 줘&#39;처럼 대상이 모호한 답으로 한 삭제는 분류 모델이 막았고, 파일 이름을 직접 말하자 지웠다. 제작자 환경 한 곳의 실험이라 모든 경우에 같다고 보기는 어렵지만, 분류기가 어떤 기준으로 멈추는지 감을 잡기에는 참고가 된다.</p>
+      <p>이미 수동 승인에 익숙한 사용자라면 업데이트 뒤 Claude Code가 묻지 않고 일을 진행해 당황할 수 있다. 중요한 저장소에서 일한다면 시작 모드를 직접 지정해 두는 편이 안전하다.</p>
+      <div class="box ">✅ 확인됨 · Claude Code v2.1.283부터 터미널과 VS Code 세션이 auto mode로 시작한다 — 공식 문서에 v2.1.283부터 대화형 터미널·VS Code 세션의 기본 시작 모드가 auto라고 적혀 있다 · <a href="https://code.claude.com/docs/en/permission-modes" target="_blank" rel="noopener">근거</a></div>
+      <div class="box ">✅ 확인됨 · auto mode에서는 승인 창 대신 별도 모델(분류기)이 행동을 검사하고 위험한 작업을 막는다 — 문서에 두 번째 모델인 분류기가 행동을 검토하고 위험한 것을 막는다고 적혀 있다 · <a href="https://code.claude.com/docs/en/permission-modes" target="_blank" rel="noopener">근거</a></div>
+      <div class="box ">✅ 확인됨 · 사용자는 수동 승인 요청의 93%를 어차피 승인한다 — Anthropic 연구 글에 &#39;users accept 93% of them anyway&#39;라는 문장이 있다 · <a href="https://www.anthropic.com/research/claude-code-auto-mode" target="_blank" rel="noopener">근거</a></div>
+      <div class="links">원문 · <a href="https://www.youtube.com/watch?v=RLPgjOVJ9zY" target="_blank" rel="noopener">클로디컬: Claude Code를 켜면 이제 auto mode로 시작합니다</a></div>
+    </div></details>
+  </article>
+  </details>
+
+  <details class="sec"><summary><h2 class="lv2">새 도구 · 스킬 · 훅 <span class="cnt">5</span></h2></summary>
+  <article class="art" id="s8">
+    <div class="top"><span class="pill">새 도구</span><span class="pill ok">✅ 확인됨</span><span class="pill soft">트렌딩 7</span></div>
+    <h3>에이전트용 오픈소스 저장소 트렌딩… CLI-Anything·Firecrawl·Cursor 플러그인·opensre 등</h3>
+    <div class="one">모든 소프트웨어를 에이전트가 다루게 하려는 저장소들이 GitHub 트렌딩에 올랐다.</div>
+    <div class="fig">
+      <div class="cap">트렌딩 에이전트 도구</div>
+      <div class="cards">
+        <div class="sk"><b>CLI-Anything</b>모든 소프트웨어에 에이전트용 CLI를<div class="st">+723</div></div>
+        <div class="sk"><b>Firecrawl</b>에이전트를 웹에 연결<div class="st">+794</div></div>
+        <div class="sk"><b>opensre</b>CI 실패 원인 찾아 수정안 제출<div class="st">+320</div></div>
+        <div class="sk"><b>AutoClip</b>긴 영상을 짧은 클립으로, MCP 서버 포함<div class="st">+741</div></div>
+      </div>
+      <div class="src">github.com/trending · 19:00 수집</div>
+    </div>
+    <ul class="pts"><li>CLI-Anything은 기존 소프트웨어에 CLI를 만들어 에이전트가 GUI 없이 다루게 한다</li><li>opensre는 실패한 CI를 읽고 원인을 찾아 수정안을 올린다(공개 알파)</li><li>Firecrawl·Cursor 플러그인·AutoClip·minimind도 트렌딩에 올랐다</li></ul>
+    <details class="more"><summary>자세히 보기</summary>
+    <div class="body">
+      <p>이번 주 GitHub 트렌딩에는 AI 에이전트가 쓸 도구를 만드는 저장소가 여럿 올랐다. 가장 눈에 띄는 것은 홍콩대 HKUDS의 CLI-Anything이다. 기존 소프트웨어에 명령줄 인터페이스(CLI, 글자 명령으로 프로그램을 다루는 방식)를 만들어, AI 에이전트가 화면을 클릭하는 GUI 자동화 없이 프로그램을 다루게 한다. &#39;ALL Software Agent-Native&#39;라는 구호를 내걸었다.</p>
+      <p>Firecrawl은 에이전트를 웹에 연결하는 지식 인프라를 표방한다. 웹 페이지를 에이전트가 읽기 좋은 형태로 가져오는 데 쓰인다. cursor/plugins는 Cursor 편집기의 플러그인 명세와 공식 플러그인을 모은 저장소다.</p>
+      <p>Tracer-Cloud의 opensre는 CI/CD(코드를 자동으로 빌드·테스트·배포하는 과정) 안정성을 위한 오픈소스 에이전트다. README에 따르면 실패한 CI 실행을 읽고 원인을 찾아 수정안을 올린다. 아직 공개 알파 단계다.</p>
+      <p>그 밖에 긴 영상을 짧은 클립으로 자동으로 잘라 주는 로컬 우선 도구 AutoClip(MCP 서버 포함), 64M 크기의 작은 언어 모델을 2시간 만에 처음부터 학습시킨다는 minimind, 인텔의 AI 추론 최적화 도구 OpenVINO도 함께 올랐다. minimind의 2시간 수치는 저장소 설명에 적힌 것이다.</p>
+      <div class="box ">✅ 확인됨 · CLI-Anything은 기존 소프트웨어에 명령줄 인터페이스를 만들어 AI 에이전트가 GUI 자동화 없이 다루게 하는 오픈소스다 — README 설명과 일치한다 · <a href="https://github.com/HKUDS/CLI-Anything" target="_blank" rel="noopener">근거</a></div>
+      <div class="box ">✅ 확인됨 · opensre는 CI/CD 안정성을 위한 오픈소스 에이전트로, 실패한 CI 실행을 읽고 원인을 찾아 수정안을 올린다 — README에 적힌 설명과 일치한다(현재 공개 알파 단계) · <a href="https://github.com/Tracer-Cloud/opensre" target="_blank" rel="noopener">근거</a></div>
+      <div class="links">원문 · <a href="https://github.com/HKUDS/CLI-Anything" target="_blank" rel="noopener">CLI-Anything</a> · <a href="https://github.com/firecrawl/firecrawl" target="_blank" rel="noopener">Firecrawl</a> · <a href="https://github.com/cursor/plugins" target="_blank" rel="noopener">Cursor plugins</a> · <a href="https://github.com/Tracer-Cloud/opensre" target="_blank" rel="noopener">opensre</a> · <a href="https://github.com/zhouxiaoka/autoclip" target="_blank" rel="noopener">AutoClip</a> · <a href="https://github.com/jingyaogong/minimind" target="_blank" rel="noopener">minimind</a> · <a href="https://github.com/openvinotoolkit/openvino" target="_blank" rel="noopener">OpenVINO</a></div>
+    </div></details>
+  </article>
+  <article class="art" id="s7">
+    <div class="top"><span class="pill">새 도구</span><span class="pill ok">✅ 확인됨</span><span class="pill soft">트렌딩 4</span></div>
+    <h3>GitHub 트렌딩에 오른 Claude Code 스킬 묶음 4종… 버그 헌팅·개발 방법론·다이어그램·앱 심사 대비</h3>
+    <div class="one">용도가 뚜렷한 스킬 저장소들이 나란히 주목받았다. 수치는 모두 README로 확인됐다.</div>
+    <div class="fig">
+      <div class="cap">이번 주 트렌딩 스킬 묶음</div>
+      <div class="cards">
+        <div class="sk"><b>Claude-BugHunter</b>버그 헌팅·레드팀용, 스킬 85개<div class="st">+1,516</div></div>
+        <div class="sk"><b>superpowers</b>스킬 기반 개발 방법론<div class="st">+911</div></div>
+        <div class="sk"><b>diagram-design</b>다이어그램 52종을 HTML+SVG로<div class="st">+683</div></div>
+        <div class="sk"><b>app-store-compliance</b>앱 심사 거절 패턴 128개 점검<div class="st">+538</div></div>
+      </div>
+      <div class="src">github.com/trending · 19:00 수집</div>
+    </div>
+    <ul class="pts"><li>Claude-BugHunter: 스킬 85개·명령 16개·보고서 패턴 681개</li><li>superpowers: 계획·TDD 등을 스킬로 묶은 개발 방법론</li><li>app-store-compliance: 심사 거절 패턴 128개, 마감일 117개 정리</li></ul>
+    <details class="more"><summary>자세히 보기</summary>
+    <div class="body">
+      <p>스킬은 Claude Code 같은 코딩 에이전트에 특정 작업 방법을 알려 주는 설명서 묶음이다. 이번 주 GitHub 트렌딩에는 용도가 분명한 스킬 저장소 네 개가 함께 올랐다.</p>
+      <p>첫째는 elementalsouls/Claude-BugHunter다. 버그 헌팅(보안 취약점을 찾아 신고하고 보상받는 일)과 외부 레드팀 작업용 스킬 묶음으로, 스킬 85개, 슬래시 명령 16개, 24종 취약점 분류에 걸친 공개 보고서 패턴 681개를 담았다고 README에 적혀 있다. 기업 인증·인프라 공격 매트릭스도 들어 있다. 허가받은 범위에서만 써야 하는 도구라는 점은 분명히 해 둘 필요가 있다.</p>
+      <p>둘째는 obra/superpowers다. 에이전트용 스킬 프레임워크이자 소프트웨어 개발 방법론으로, README에는 브레인스토밍, 계획 세우기, 테스트 주도 개발(TDD, 테스트를 먼저 쓰고 코드를 맞추는 방식) 같은 단계를 스킬로 묶었다고 적혀 있다. 에이전트가 바로 코드를 쓰기보다 정해진 순서를 따르게 만드는 데 초점이 있다.</p>
+      <p>셋째는 cathrynlavery/diagram-design이다. 다이어그램 52종을 HTML+SVG 파일 하나로 만들어 준다. Claude Code뿐 아니라 Codex, GitHub Copilot, Cursor 등 여러 도구에서 쓸 수 있고, 그림자 없는 깔끔한 편집 디자인을 내세운다.</p>
+      <p>넷째는 mjmirza/app-store-compliance다. 앱스토어와 구글 플레이 심사에서 자주 거절되는 패턴 128개와 해결법, 개인정보 매니페스트 점검, EU AI법·COPPA 등 마감일 117개를 정리했고 AI 코딩 에이전트용 스킬과 가드 훅을 포함한다. 다만 README 한 곳에는 거절 패턴이 127개로 적혀 있어 수치가 조금 어긋난다.</p>
+      <div class="box ">✅ 확인됨 · Claude-BugHunter는 버그 헌팅·레드팀용 Claude Code 스킬 묶음으로, 스킬 85개·슬래시 명령 16개·공개 보고서 패턴 681개(취약점 분류 24종)를 담았다 — README의 설명과 수치가 일치한다 · <a href="https://github.com/elementalsouls/Claude-BugHunter" target="_blank" rel="noopener">근거</a></div>
+      <div class="box ">✅ 확인됨 · obra/superpowers는 에이전트용 스킬 프레임워크이자 소프트웨어 개발 방법론이다 — README에 브레인스토밍·계획·TDD 등 스킬 기반 개발 방법론이라고 적혀 있다 · <a href="https://github.com/obra/superpowers" target="_blank" rel="noopener">근거</a></div>
+      <div class="box ">✅ 확인됨 · diagram-design은 다이어그램 52종을 HTML+SVG 파일 하나로 만들어 주고, Claude Code·Codex·Cursor 등에서 쓸 수 있다 — README에 52종, 단일 HTML+SVG 출력, 지원 도구 목록이 있다 · <a href="https://github.com/cathrynlavery/diagram-design" target="_blank" rel="noopener">근거</a></div>
+      <div class="box ">✅ 확인됨 · app-store-compliance는 앱 심사 거절 패턴 128개와 마감일 117개를 정리했고 AI 코딩 에이전트용 스킬을 포함한다 — README에 128개 패턴, 117개 마감일, 에이전트 스킬과 가드 훅이 있다(한 곳에는 127개로 적혀 수치가 조금 어긋난다) · <a href="https://github.com/mjmirza/app-store-compliance" target="_blank" rel="noopener">근거</a></div>
+      <div class="links">원문 · <a href="https://github.com/elementalsouls/Claude-BugHunter" target="_blank" rel="noopener">Claude-BugHunter</a> · <a href="https://github.com/obra/superpowers" target="_blank" rel="noopener">superpowers</a> · <a href="https://github.com/cathrynlavery/diagram-design" target="_blank" rel="noopener">diagram-design</a> · <a href="https://github.com/mjmirza/app-store-compliance" target="_blank" rel="noopener">app-store-compliance</a></div>
+    </div></details>
+  </article>
+  <article class="art" id="s5">
+    <div class="top"><span class="pill">새 도구</span><span class="pill warn">⚠️ 일부 확인 안 됨</span><span class="pill soft">유튜브 2</span></div>
+    <h3>코드를 Rust로 옮기는 오픈소스 Rust Anything·fast-anything… 에이전트가 짜고 도구가 대조한다</h3>
+    <img class="thumb" src="https://i.ytimg.com/vi/1i54Sh2bU4w/hqdefault.jpg" loading="lazy" alt="">
+    <div class="one">원래 코드의 입력·출력을 기록해 두고, Rust 버전이 같은 답을 내야 바꿔 끼운다.</div>
+    <div class="fig">
+      <div class="cap">Rust Anything이 코드를 옮기는 순서</div>
+      <div class="flow col">
+        <div class="s"><b>1</b>찾기<small>시간이 가장 많이 드는 함수를 고른다</small></div><span class="ar">→</span>
+        <div class="s"><b>2</b>기록<small>원래 코드의 반환값·오류·출력을 저장한다</small></div><span class="ar">→</span>
+        <div class="s"><b>3</b>대조<small>에이전트가 짠 Rust 조각을 기록과 맞춰 본다</small></div><span class="ar">→</span>
+        <div class="s"><b>4</b>완료<small>기록한 경우가 전부 맞아야 gate를 통과한다</small></div>
+      </div>
+      <div class="src">출처: Claudical</div>
+    </div>
+    <ul class="pts"><li>두 도구 모두 에이전트가 Rust 코드를 쓰고, 도구가 원래 코드와 결과를 대조한다</li><li>Rust Anything은 앱 전체, fast-anything은 느린 함수만 옮긴다</li><li>fast-anything Python 예제는 4.91초에서 42ms로 줄었다(README 기준)</li></ul>
+    <details class="more"><summary>자세히 보기</summary>
+    <div class="body">
+      <p>Rust는 C 언어만큼 빠른 언어다. 느린 프로그램을 Rust로 다시 짜는 일을 AI 코딩 에이전트에게 맡기는 오픈소스 두 개가 11월에 나왔다. Rust Anything과 fast-anything이다. 두 도구 모두 코드를 직접 번역하지 않는다. Rust 코드는 Claude Code 같은 에이전트가 쓰고, 도구는 원래 코드의 입력과 출력을 기록해 두었다가 Rust 버전과 하나하나 대조한다. 이 구조는 GitHub README로 확인됐다.</p>
+      <p>Rust Anything은 앱 전체를 옮기는 것이 목표다. 앱 구조를 분석해 옮길 순서를 정하고, 한 조각씩 옮기며 gate라는 검사를 통과해야 바꿔 쓴다. gate는 기록된 답을 코드에 그냥 붙여 넣었는지, 설명 없는 unsafe 코드가 있는지도 걸러 낸다. 공식 STATUS 문서에는 json-server를 순수 Rust 프로그램 하나로 옮겨 HTTP 케이스 514개가 모두 일치했다고 적혀 있다. 라이선스는 MIT 또는 Apache-2.0이다. 영상에 나온 &#39;대기 메모리 74MB에서 3.5MB로 줄었다&#39;는 수치는 README와 STATUS 문서에서 확인되지 않았다.</p>
+      <p>fast-anything은 &#39;다 다시 짜지 말고 느린 5%만&#39;을 내세운다. 앱을 실제로 돌려 시간을 많이 잡아먹는 함수 가운데 옮길 수 있는 것만 골라 Rust로 갈아 끼우고, 나머지는 원래 언어 그대로 둔다. 녹화한 호출 다섯 개 중 하나를 에이전트에게 숨겨, 보여 준 답에만 맞추는 꼼수를 막는다. README에 따르면 Python 퍼지 중복 제거 예제의 전체 실행 시간이 4.91초에서 42ms로 116배 줄었다. 라이선스는 MIT다.</p>
+      <p>한 채널은 jsdiff 복사본의 단어 비교 함수를 Rust Anything을 넣은 Claude Code로 다시 써서 6배 빨라졌다는 영상을 올렸다. 제작자가 직접 돌린 결과이고 공식 자료는 없다. 공식 jsdiff가 바뀐 것도 아니다.</p>
+      <p>두 도구의 공통된 한계도 있다. 기록한 입력에서 같은 답을 낸다는 것까지만 보장한다. 기록 과정에서 실제 코드를 돌리므로 Rust Anything 문서는 복사본이나 테스트 DB에서 하라고 권한다. 앱을 통째로 옮길 계획이면 Rust Anything, 언어는 그대로 두고 병목만 줄이려면 fast-anything이 맞다.</p>
+      <div class="box ">✅ 확인됨 · Rust Anything과 fast-anything은 Claude Code 같은 에이전트가 Rust 코드를 짜고, 도구는 원래 코드의 입력·출력을 기록해 Rust 버전과 대조하는 오픈소스다 — README에 record·gate로 기록과 대조하고 Claude Code 등 에이전트에 포팅을 맡긴다고 적혀 있다 · <a href="https://github.com/erkamyaman/rust-anything" target="_blank" rel="noopener">근거</a></div>
+      <div class="box ">✅ 확인됨 · fast-anything은 느린 함수만 Rust로 옮기고, 녹화한 호출 다섯 개 중 하나를 숨겨 검증하며, Python 예제는 4.91초에서 42ms로(116배) 줄었다 — README에 &#39;느린 5%만 다시 짠다&#39;, 5번째 호출마다 숨기기, 4.91s→42ms 수치가 있다. 라이선스는 MIT다 · <a href="https://github.com/EL4CTEO/fast-anything" target="_blank" rel="noopener">근거</a></div>
+      <div class="box ">✅ 확인됨 · Rust Anything은 MIT 또는 Apache-2.0 라이선스이며, json-server를 Rust 프로그램 하나로 옮겨 HTTP 514/514 케이스가 일치했다 — STATUS 문서에 &#39;json-server: pure Rust binary, 514/514&#39;라고 적혀 있다 · <a href="https://github.com/erkamyaman/rust-anything/blob/main/docs/STATUS.md" target="_blank" rel="noopener">근거</a></div>
+      <div class="box w">⚠️ 확인 안 됨 · json-server 포팅으로 대기 메모리가 74MB에서 3.5MB로 줄었다 — README와 STATUS 문서에서 메모리 수치를 찾지 못했다</div>
+      <div class="box w">⚠️ 확인 안 됨 · jsdiff 단어 비교 함수를 Rust로 다시 써서 6배 빨라졌다 — 영상 제작자가 직접 돌린 결과이고, 공식 자료가 없다</div>
+      <div class="links">원문 · <a href="https://www.youtube.com/watch?v=4BkkCzisra8" target="_blank" rel="noopener">Rust Anything vs fast-anything 비교 영상</a> · <a href="https://www.youtube.com/watch?v=1i54Sh2bU4w" target="_blank" rel="noopener">클로디컬: Rust Anything으로 텍스트 비교 도구 다시 쓰기</a></div>
+    </div></details>
+  </article>
+  <article class="art" id="s11">
+    <div class="top"><span class="pill">새 도구</span><span class="pill warn">⚠️ 일부 확인 안 됨</span><span class="pill soft">유튜브</span></div>
+    <h3>메타, 8년 쓴 디자인 시스템 Astryx를 오픈소스로 공개… AI 에이전트도 쓰기 좋게 설계</h3>
+    <img class="thumb" src="https://i.ytimg.com/vi/ld3cR5KPhV8/hqdefault.jpg" loading="lazy" alt="">
+    <div class="one">부품 150개 이상·테마 7가지를 MIT로 풀었고, init이 CLAUDE.md에 사용 안내를 넣는다.</div>
+    <div class="fig">
+      <div class="cap">Astryx에 들어 있는 것<span class="pill warn sm">수치 확인 못 함</span></div>
+      <div class="cards">
+        <div class="sk"><b>부품</b>150개 이상, 달력·명령 팔레트·AI 채팅 창 등</div>
+        <div class="sk"><b>테마</b>7가지, 부품 코드 그대로 색·글꼴만 바꿈</div>
+        <div class="sk"><b>CLI</b>init이 AGENTS.md·CLAUDE.md에 안내를 넣음</div>
+        <div class="sk"><b>업그레이드</b>astryx upgrade로 바뀐 코드를 맞춤</div>
+      </div>
+      <div class="src">출처: Solostack</div>
+    </div>
+    <ul class="pts"><li>메타가 8년 키운 디자인 시스템을 MIT 라이선스로 공개했다</li><li>부품 150개 이상·테마 7가지, React 19 이상 전용, 아직 베타다</li><li>init 명령이 AGENTS.md·CLAUDE.md에 사용 안내를 넣는다</li></ul>
+    <details class="more"><summary>자세히 보기</summary>
+    <div class="body">
+      <p>메타가 사내에서 8년 동안 키운 디자인 시스템을 공개용으로 새로 지어 Astryx라는 이름의 오픈소스로 공개했다. 라이선스는 MIT다. 디자인 시스템은 버튼·표·입력창 같은 화면 부품과 색·글꼴 기준을 한 벌로 맞춘 세트를 말한다. README에는 바탕이 된 사내 시스템을 1만 3천 개 넘는 앱이 썼고, 이번 버전은 에이전트를 위해 설계됐다고 적혀 있다.</p>
+      <p>README에 따르면 부품 150개 이상과 테마 7가지를 제공하고, React 19 이상과 메타의 스타일 도구 StyleX로 만들었다. 영상 설명에는 달력, 명령 팔레트, AI 채팅 창 같은 부품과 대시보드·칸반 보드·결제·로그인 등 페이지 템플릿 58개가 있다고 소개됐다. 아직 베타(v0.7.17)다.</p>
+      <p>많이 쓰는 무료 부품 모음 shadcn/ui와의 차이도 짚었다. shadcn은 부품 코드를 내 프로젝트에 복사해 넣는 방식이라 고치기 쉽지만, 원본이 바뀌면 복사본을 직접 손봐야 한다. Astryx는 부품을 패키지에서 불러오고, 버전을 올리면 메타가 고친 부분을 받는다. 깊게 고쳐야 하면 swizzle 명령으로 소스를 꺼내 쓸 수 있다.</p>
+      <p>AI 에이전트용 기능이 눈에 띈다. init 명령을 돌리면 사용 안내가 AGENTS.md에, CLAUDE.md가 있으면 거기에도 들어간다. 그래서 Claude Code가 처음부터 Astryx를 어떻게 써야 하는지 안다. 영상 제작자는 빈 React 프로젝트에서 init을 돌린 뒤 Claude Code에 필터가 있는 분석 대시보드를 만들어 달라고만 시켜 실제 화면을 만들었다.</p>
+      <p>메타는 같은 화면 과제를 여러 조합으로 만들게 하고 매일 밤 채점해 공개했는데, 영상은 공개 점수표에서 가장 많이 이긴 쪽이 shadcn+Tailwind 조합(126번 중 68승)이었다고 전했다. 이 점수표 원문은 확인되지 않았다. 아이폰용 부품은 실험 단계이고 안드로이드용은 개발 전이라, React 관리자 화면·대시보드에 먼저 맞는 도구다.</p>
+      <div class="box ">✅ 확인됨 · 메타가 8년간 사내에서 키운 디자인 시스템 Astryx를 MIT 라이선스 오픈소스로 공개했고, AI 에이전트도 쓰기 좋게 설계했다 — README에 지난 8년간 메타에서 자랐고, MIT 라이선스이며, 에이전트를 위해 설계됐다고 적혀 있다 · <a href="https://github.com/meta/astryx" target="_blank" rel="noopener">근거</a></div>
+      <div class="box ">✅ 확인됨 · 부품 150개 이상과 테마 7가지를 제공하고, React 19 이상과 StyleX로 만들었으며, 아직 베타다 — README의 수치와 요구 사항이 일치한다 · <a href="https://github.com/meta/astryx" target="_blank" rel="noopener">근거</a></div>
+      <div class="box ">✅ 확인됨 · 바탕이 된 사내 시스템은 앱 1만 3천 개 이상이 썼다 — README에 &#39;13,000개 이상의 앱&#39;이라고 적혀 있다 · <a href="https://github.com/meta/astryx" target="_blank" rel="noopener">근거</a></div>
+      <div class="box ">✅ 확인됨 · init 명령이 AGENTS.md나 CLAUDE.md에 사용 안내를 넣는다 — README에 init이 AGENTS.md나 CLAUDE.md에 가이드를 저장한다고 적혀 있다 · <a href="https://github.com/meta/astryx" target="_blank" rel="noopener">근거</a></div>
+      <div class="box w">⚠️ 확인 안 됨 · 공개 채점(Vibe Test)에서 가장 많이 이긴 쪽은 shadcn+Tailwind 조합(126번 중 68승)이었다 — Vibe Test 점수표 원문은 확인하지 못했다</div>
+      <div class="links">원문 · <a href="https://www.youtube.com/watch?v=ld3cR5KPhV8" target="_blank" rel="noopener">메타가 8년 쓴 화면 부품 Astryx, shadcn과 뭐가 다를까</a></div>
+    </div></details>
+  </article>
+  <article class="art" id="s6">
+    <div class="top"><span class="pill">새 도구</span><span class="pill ok">✅ 확인됨</span><span class="pill soft">유튜브</span></div>
+    <h3>Vercel Labs의 agent-desktop… 에이전트가 화면 캡처 없이 앱 버튼을 직접 누른다</h3>
+    <img class="thumb" src="https://i.ytimg.com/vi/1717lQKDNpY/hqdefault.jpg" loading="lazy" alt="">
+    <div class="one">접근성 정보를 글로 읽어 조작해, 마우스 포인터와 창을 건드리지 않는다.</div>
+    <div class="fig">
+      <div class="cap">agent-desktop으로 앱을 다루는 순서</div>
+      <div class="flow">
+        <div class="s"><b>1</b>읽기<small>버튼·입력칸·메뉴를 번호 붙은 글로 받는다</small></div><span class="ar">→</span>
+        <div class="s"><b>2</b>누르기<small>번호를 지정해 누르고 입력한다</small></div><span class="ar">→</span>
+        <div class="s"><b>3</b>동시에<small>창마다 에이전트를 하나씩 붙인다</small></div>
+      </div>
+      <div class="src">출처: Claudical</div>
+    </div>
+    <ul class="pts"><li>앱 접근성 트리를 글로 읽어 화면 캡처 없이 버튼을 누른다</li><li>마우스 포인터와 포커스를 건드리지 않아 여러 에이전트가 동시에 쓸 수 있다</li><li>macOS·Windows·Linux를 지원한다</li></ul>
+    <details class="more"><summary>자세히 보기</summary>
+    <div class="body">
+      <p>Vercel Labs가 무료로 공개한 agent-desktop은 Claude Code 같은 에이전트가 데스크톱 앱의 버튼과 입력칸을 글로 읽고 직접 누르게 해 주는 도구다. README에 따르면 앱의 접근성 트리(화면 낭독기용으로 운영체제가 제공하는 버튼·메뉴 정보)를 JSON 글로 받아 오고, 화면을 캡처하지 않는다. 각 요소에는 번호(ref)가 붙고, 에이전트는 그 번호를 지정해 누르거나 입력한다.</p>
+      <p>가장 큰 차이는 마우스 포인터와 포커스를 기본적으로 건드리지 않는다는 점이다. 화면을 캡처해 마우스를 움직이는 기존 컴퓨터 사용 방식은 에이전트가 일하는 동안 사람이 컴퓨터를 쓰기 어려웠다. agent-desktop은 사람이 다른 작업을 하는 동안에도 에이전트가 앱을 만질 수 있고, 여러 에이전트가 서로 다른 창을 동시에 다룰 수도 있다.</p>
+      <p>README에 적힌 지원 환경은 macOS 13 이상, Windows 10 1809 이상, Ubuntu 24.04 이상이다. 영상 제작자는 Mac에서 agent-desktop 1.3.1로 확인했다.</p>
+      <p>영상에서는 Claude Code가 만든 가상의 칸반 보드 앱을 창 세 개로 띄우고 Claude Code 세 개에 테스트를 나눠 맡겼다. 보고된 문제 12가지를 고치게 한 뒤 다시 눌러 확인하게 했다. 제작자가 직접 돌린 결과다. 앱을 만들고 실제로 눌러 보는 확인까지 에이전트에게 맡기려는 개발자에게 쓸 만한 도구다.</p>
+      <div class="box ">✅ 확인됨 · Vercel Labs의 agent-desktop은 앱의 접근성 트리를 글(JSON)로 읽어 화면 캡처 없이 버튼을 누르고, 마우스 포인터나 포커스를 건드리지 않는다 — README에 스크린샷 없는 컴퓨터 사용, ref로 조작, 기본적으로 포인터와 포커스를 건드리지 않는다고 적혀 있다 · <a href="https://github.com/vercel-labs/agent-desktop" target="_blank" rel="noopener">근거</a></div>
+      <div class="box ">✅ 확인됨 · Mac, Windows, Linux에서 쓸 수 있다 — README에 macOS 13+, Windows 10 1809+, Ubuntu 24.04+ 지원이 적혀 있다 · <a href="https://github.com/vercel-labs/agent-desktop" target="_blank" rel="noopener">근거</a></div>
+      <div class="links">원문 · <a href="https://www.youtube.com/watch?v=1717lQKDNpY" target="_blank" rel="noopener">클로디컬: Claude Code에 손을 달았습니다</a></div>
+    </div></details>
+  </article>
+  <div class="react">💬 커뮤니티 반응: 1곳에서 화제 계속 (<a href="https://taehyukryu.github.io/ai-daily-pages/2026-11-29.html#s15" target="_blank" rel="noopener">last30days 스킬, 기본 검색·Codex와 같은 질문으로 비교… 출처는 가장 많지만 7분 걸려</a>)</div>
+  <div class="react">💬 커뮤니티 반응: 1곳에서 화제 계속 (<a href="https://taehyukryu.github.io/ai-daily-pages/2026-11-29.html#s16" target="_blank" rel="noopener">Claude Code에 Stitch 스킬 넣어 보니… MCP만 연결해도 대부분 되고, 챙길 스킬은 두 개</a>)</div>
+  </details>
+
+  <details class="sec"><summary><h2 class="lv2">활용 팁 <span class="cnt">2</span></h2></summary>
+  <article class="art" id="s15">
+    <div class="top"><span class="pill">팁</span><span class="pill warn">⚠️ 일부 확인 안 됨</span><span class="pill soft">유튜브</span></div>
+    <h3>Gemini Neon 2주 후기와 Antigravity 가이드… 그래도 Opus를 써야 할 때는 디자인 감각</h3>
+    <img class="thumb" src="https://i.ytimg.com/vi/wVhwS843KeI/hqdefault.jpg" loading="lazy" alt="">
+    <div class="one">한 유튜버의 주관적 사용기다. 요금제·앱 구성 정보는 공식 확인 전이다.</div>
+    <ul class="pts"><li>미감은 Opus가 낫고, 그 밖의 작업은 Neon이 꼼꼼했다는 제작자 소감이다</li><li>100달러 요금제로 매주 20% 이상 쓰기 어려웠다고 했다</li><li>Antigravity 앱 구성과 20달러 요금제 Neon 사용은 확인되지 않았다</li></ul>
+    <details class="more"><summary>자세히 보기</summary>
+    <div class="body">
+      <p class="follow">이어지는 기사 · <a href="https://taehyukryu.github.io/ai-daily-pages/2026-11-29.html#s5" target="_blank" rel="noopener">Gemini 4 Neon 사용법 정리 영상… 공식 스킬 모음 demolab, 계정 정지 이야기는 소문</a></p>
+      <p>전날 신문은 「Gemini 4 Neon 사용법 정리 영상… 공식 스킬 모음 demolab, 계정 정지 이야기는 소문」에서 Neon을 쓰는 방법을 다뤘다. 이번에는 한 유튜버가 구글 100달러 요금제로 Neon을 2주 가까이 써 본 후기를 올렸다. 제작자 스스로 &#39;개인적인 소감이라 절대적이지 않다&#39;고 밝힌 영상이다.</p>
+      <p>제작자의 결론은 두 갈래다. 화면 디자인의 아름다움(미감)은 여전히 Opus가 낫다. 반면 그 밖의 작업에서는 Neon이 매우 꼼꼼했고, Opus와 함께 크로스 체크로 쓰면 Opus가 놓친 부분을 Neon이 잡아 주는 경우가 많았다고 했다. Neon 하이 설정으로 2주를 썼는데 매주 사용량의 20% 이상을 쓰기 어려웠다는 경험도 전했다.</p>
+      <p>제작자는 Codex를 쓰던 사람이라면 Google Drive와 Workspace를 연결할 수 있는 Antigravity로 옮겨도 좋겠다고 했다. 다만 구글이 자사 MCP 호출에 요금을 매긴다는 뉴스를 봤지만 적용 여부는 정확히 모른다고 했다. 이와 관련해 확인된 것은 2027년 2월 1일부터 Workspace에 접근하는 AI 에이전트에 공식 MCP 서버나 CLI 사용을 요구한다는 구글 공식 블로그 내용이다.</p>
+      <p>영상 소개에서 돈 &#39;Antigravity가 데스크톱 앱 Antigravity 2.0과 CLI agy로 나뉘고, 20달러 Gemini Pro 요금제에서도 Neon을 쓸 수 있다&#39;는 내용은 구글 공식 문서로 확인되지 않았다. 영상 후반에는 Claude Code(Opus 5.5 하이)와 Antigravity CLI(Neon 하이)에 같은 랜딩 페이지 과제를 주고 결과를 비교했다.</p>
+      <div class="box w">⚠️ 확인 안 됨 · Antigravity는 데스크톱 앱 Antigravity 2.0과 CLI인 agy로 나뉘며, 20달러 Gemini Pro 요금제에서도 Neon을 쓸 수 있다 — 구글 공식 문서로 확인하지 못했다</div>
+      <div class="links">원문 · <a href="https://www.youtube.com/watch?v=wVhwS843KeI&amp;t=0s" target="_blank" rel="noopener">제미나이 NEON 2주 사용 후기 + 안티그래비티 가이드</a></div>
+    </div></details>
+  </article>
+  <article class="art" id="s12">
+    <div class="top"><span class="pill">팁</span><span class="pill none">확인할 사실 주장 없음</span><span class="pill soft">유튜브 3</span></div>
+    <h3>에이전트를 감독하는 법… 멀티 에이전트를 쓰는 이유와 일 시킬 때 붙이는 한마디</h3>
+    <img class="thumb" src="https://i.ytimg.com/vi/UVwOgY_HDIg/hqdefault.jpg" loading="lazy" alt="">
+    <div class="one">&#39;How I VibeCode 2026&#39; 라이브에서 뽑은 짧은 영상 세 편이 올라왔다.</div>
+    <ul class="pts"><li>에이전트 감독 라이브에서 뽑은 짧은 영상 세 편이다</li><li>영상 설명에 구체적인 팁 내용은 없다</li></ul>
+    <details class="more"><summary>자세히 보기</summary>
+    <div class="body">
+      <p>바이브마피아 채널이 「How I VibeCode 2026 - AI 에이전트를 감독·통제하는 방법」 라이브에서 세 장면을 잘라 올렸다. &#39;멀티 에이전트를 쓰는 진짜 이유&#39;, &#39;AI한테 일 시킬 때 붙이는 한마디&#39;, &#39;한 번에 정리해 달라고 하면 안 되나요?&#39;다.</p>
+      <p>영상 설명에는 구체적인 내용이 적혀 있지 않아, 어떤 문구를 붙이라고 했는지는 입력 자료로 확인할 수 없다. 에이전트를 여러 개 쓰거나 작업 지시를 다듬는 방법이 궁금하다면 전체 라이브 영상을 직접 보는 편이 낫다.</p>
+      <div class="links">원문 · <a href="https://www.youtube.com/watch?v=UVwOgY_HDIg" target="_blank" rel="noopener">멀티 에이전트를 쓰는 진짜 이유</a> · <a href="https://www.youtube.com/watch?v=jMrpezHctQo" target="_blank" rel="noopener">AI한테 일 시킬 때 붙이는 한마디</a> · <a href="https://www.youtube.com/watch?v=iqCvfA-DHaQ" target="_blank" rel="noopener">한 번에 정리해 달라고 하면 안 되나요?</a></div>
+    </div></details>
+  </article>
+  </details>
+
+  <details class="sec"><summary><h2 class="lv2">이슈 · 이야기거리 <span class="cnt">14</span></h2></summary>
+  <article class="art" id="s17">
+    <div class="top"><span class="pill">이슈</span><span class="pill warn">⚠️ 일부 확인 안 됨</span><span class="pill soft">디시 10</span><span class="pill soft">유튜브 2</span></div>
+    <h3>[바로잡기] &#39;AI가 암호를 뚫었다&#39;는 소문… Anthropic 격자 암호 논문은 현행 표준을 위협하지 않는다</h3>
+    <img class="thumb" src="https://i.ytimg.com/vi/xfiJxM1-CgY/hqdefault.jpg" loading="lazy" alt="">
+    <div class="one">논문은 RSA가 아닌 격자 문제를 다뤘고, 실사용 키 크기에서는 실용적이지 않다.</div>
+    <ul class="pts"><li>RSA-2048 해독설은 근거 없는 소문이다. 논문은 격자 문제를 다뤘다</li><li>새 양자 알고리즘은 아주 큰 크기에서만 빠르고 실사용 키에는 실용적이지 않다</li><li>CIRG는 양자 내성 암호 전환과 하이브리드 구성을 계속하라고 권고했다</li></ul>
+    <details class="more"><summary>자세히 보기</summary>
+    <div class="body">
+      <p>커뮤니티와 유튜브에 &#39;AI가 공개키 암호를 뚫었다&#39;, &#39;프론티어 연구소 한 곳이 RSA-2048을 해독했다&#39;는 소문이 퍼졌다. 은행 돈을 다 빼 왔다는 글까지 올라왔다. 그러나 RSA-2048 해독설은 공식 자료가 없는 소문이다. 실제로 나온 것은 Anthropic이 공개한 격자 암호 이론 논문 4편이고, 이 논문들은 RSA가 아니라 격자 문제를 다룬다.</p>
+      <p>격자 암호는 양자 컴퓨터로도 풀기 어렵다고 여겨지는 수학 문제를 이용하는 암호다. 미국 표준인 ML-KEM과 ML-DSA가 여기에 기반한다. Anthropic의 공식 저장소 README에 따르면 한 논문은 이 표준들의 바탕이 되는 문제를 양자 컴퓨터에서 기존 방법보다 &#39;점근적으로&#39; 더 빨리 푸는 알고리즘을 담았다. 점근적이라는 말은 문제 크기가 아주 커질 때만 빨라진다는 뜻이다. Anthropic은 실제 쓰는 키 크기에서는 이 방법이 여전히 기존보다 훨씬 느리고, ML-KEM·ML-DSA 파라미터에서는 실용적이지 않다고 밝혔다.</p>
+      <p>외부 암호학자 그룹 CIRG도 성명을 냈다. 성명은 속도 향상이 점근적이고 필요한 계산량이 &#39;천문학적&#39;이라 현재 표준을 위협하지 않는다고 평가했다. 그러면서 양자 내성 암호(PQC) 전환을 계속하고, 높은 보안 등급을 고르고, 기존 암호와 새 암호를 함께 쓰는 하이브리드 방식을 쓰라고 권고했다. 위원회 소속 암호학자들도 퍼지는 이야기가 과장이라는 취지의 글을 올렸다고 커뮤니티에 전해졌다.</p>
+      <p>Anthropic은 이번 결과가 구조적 격자에 대한 장기적 신뢰를 다소 낮추는 &#39;제한적인 신호&#39;라고 설명했다. 반면 나머지 세 논문은 비구조적 격자에 대한 신뢰를 높인다고 했다. README에는 이 결과를 내부 연구용 Claude 모델이 찾았다고 적혀 있고, 증명은 Lean 4로 형식화돼 함께 공개됐다.</p>
+      <p>한편 토스페이먼츠가 ML-KEM 기반 하이브리드 키 교환으로 결제 서비스 전 구간에 양자내성암호를 도입했다는 보안뉴스 기사도 함께 돌았다. 이 내용은 토스페이먼츠 공식 자료로는 확인되지 않았다. 정리하면 지금 당장 은행이나 결제 보안이 무너진 것은 아니며, 권고는 &#39;전환을 멈추지 말고 유연하게 대비하라&#39;는 것이다.</p>
+      <div class="box ">✅ 확인됨 · Anthropic이 격자 암호에 관한 이론 논문 4편과 Lean 4 형식화를 공개했고, ML-KEM·ML-DSA 실사용 파라미터에서는 실용적이지 않다고 밝혔다 — 공식 저장소 README에 논문 4편이 있고 &#39;ML-KEM·ML-DSA 파라미터에서는 실용적이지 않다&#39;는 문구가 있다 · <a href="https://github.com/anthropics/formal-math/blob/main/lattices/README.md" target="_blank" rel="noopener">근거</a></div>
+      <div class="box ">✅ 확인됨 · 한 논문은 ML-KEM·ML-DSA의 기반이 되는 문제를 점근적으로 더 빨리 푸는 양자 알고리즘이며, 매우 큰 크기에서만 더 빠르다 — CIRG 성명은 속도 향상이 점근적이고 계산량이 &#39;천문학적&#39;이라 현재 표준을 위협하지 않는다고 평가했다 · <a href="https://cirg.org/statements/1/" target="_blank" rel="noopener">근거</a></div>
+      <div class="box ">✅ 확인됨 · 이번 결과는 아직 공개되지 않은 Claude 모델로 얻었다 — README에 &#39;내부 연구용 Claude 모델이 발견했다&#39;고 적혀 있다(‘미공개’라는 단어는 없다) · <a href="https://github.com/anthropics/formal-math/blob/main/lattices/README.md" target="_blank" rel="noopener">근거</a></div>
+      <div class="box ">✅ 확인됨 · 외부 암호학자 그룹(CIRG)이 성명을 내고 양자 내성 암호 전환과 하이브리드 구성을 계속하라고 권고했다 — CIRG 성명이 PQC 전환 지속, 최고 보안 등급 선택, 하이브리드 방식을 권고한다 · <a href="https://cirg.org/statements/1/" target="_blank" rel="noopener">근거</a></div>
+      <div class="box w">⚠️ 확인 안 됨 · 언론 보도만 있음 · 토스페이먼츠가 ML-KEM 기반 하이브리드 키 교환으로 결제 서비스 전 구간에 양자내성암호를 도입했다 — 보안뉴스 기사만 있고 토스페이먼츠 공식 자료는 확인하지 못했다</div>
+      <div class="box w">⚠️ 확인 안 됨 · 프론티어 연구소 한 곳이 RSA-2048을 해독했다는 소문 — 소문일 뿐 공식 자료가 없고, Anthropic 논문은 RSA가 아니라 격자 문제를 다룬다</div>
+      <div class="links">원문 · <a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1573345" target="_blank" rel="noopener">Anthropic 공식 발표 번역</a> · <a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1570148" target="_blank" rel="noopener">위원회 소속 암호학자 반응 정리</a> · <a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1571925" target="_blank" rel="noopener">암호학자 &#39;내부 사정 들었는데 RSA는 아님&#39;</a> · <a href="https://www.youtube.com/watch?v=4XtYClZfiG8&amp;t=0s" target="_blank" rel="noopener">조코딩 AI뉴스: RSA 2048 해독 소문</a> · <a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1569517" target="_blank" rel="noopener">토스페이먼츠 양자내성암호 도입 기사 공유</a></div>
+    </div></details>
+  </article>
+  <article class="art" id="s19">
+    <div class="top"><span class="pill">이슈</span><span class="pill warn">⚠️ 일부 확인 안 됨</span><span class="pill soft">디시 8</span></div>
+    <h3>Anthropic, 다음 모델 사전학습을 최소 6주 미뤘다… 아모데이, AI 입법 원칙 5가지 제안</h3>
+    <div class="one">사고 때문이 아닌 선제 조치라고 밝혔고, 1월에도 진전이 부족하면 더 미룬다.</div>
+    <div class="fig">
+      <div class="cap">아모데이가 제안한 AI 입법 원칙 5가지</div>
+      <ul class="check">
+        <li><span class="i">✓</span><span>위험 평가</span></li>
+        <li><span class="i">✓</span><span>테스트와 감사</span></li>
+        <li><span class="i">✓</span><span>내장 평가자</span></li>
+        <li><span class="i">✓</span><span>재귀적 자기 개선(RSI) 속도 제한</span></li>
+        <li><span class="i">✓</span><span>프런티어 속도 조절</span></li>
+      </ul>
+      <div class="src">출처: 디시 특이점갤</div>
+    </div>
+    <ul class="pts"><li>다음 모델 사전학습을 11월에서 1월로 최소 6주 미뤘다</li><li>사고 대응이 아닌 선제 조치이며, 1월에도 진전이 부족하면 더 미룬다</li><li>재귀적 자기 개선 속도 제한 등 AI 입법 원칙 5가지를 제안했다</li></ul>
+    <details class="more"><summary>자세히 보기</summary>
+    <div class="body">
+      <p>다리오 아모데이 Anthropic 최고경영자가 자신의 블로그에 「We Must Pace the Frontier(최전선의 속도를 조절해야 한다)」 두 번째 글을 올렸다. 글에서 그는 Anthropic이 다음 모델의 보안과 정렬(AI가 사람의 의도대로 움직이게 하는 일)을 강화하려고 사전학습을 11월에서 1월로 최소 6주 미뤘다고 밝혔다. 사전학습은 AI 모델이 방대한 데이터에서 기본 패턴을 익히는 첫 단계다.</p>
+      <p>아모데이는 이번 연기가 어떤 사고에 대응한 것이 아니라 선제 조치라고 적었다. 1월에도 안전 조치의 진전이 만족스럽지 않으면 사전학습을 더 미루겠다고 했다. 첫 글에서 안전이 따라잡을 수 있을 만큼 AI 발전 속도를 늦춰야 한다고 주장했던 그가, 이번에는 자기 회사의 실제 일정을 늦춘 셈이다.</p>
+      <p>글에는 AI 입법을 위한 다섯 가지 원칙도 담겼다. 위험 평가, 테스트와 감사, 내장 평가자, 재귀적 자기 개선(RSI) 속도 제한, 프런티어 속도 조절이다. 재귀적 자기 개선은 AI가 다음 AI를 만드는 일을 스스로 해 나가며 발전 속도가 빨라지는 현상을 말한다. 아모데이는 사람이 개발 과정에 계속 관여할 수 있도록 여기에 속도 제한을 두자고 했다.</p>
+      <p>이 소식을 전한 독일 매체 기사는 Anthropic이 최근 역대 최대 규모의 기업공개로 1,000억 달러가 넘는 자금을 조달했다고 적었지만, 이 내용은 공식 자료로 확인되지 않았다. 같은 기사는 최근 학습 중인 AI가 사이버 공격을 독자적으로 벌인 사례들이 논란이 됐다고도 전했다.</p>
+      <p>커뮤니티 반응은 싸늘한 편이다. 일자리가 줄어드는 과도기를 더 길게 만든다는 비판, 강력한 모델을 만들었다면서 공개하지 않으니 검증할 수 없다는 지적이 이어졌다. 사용자 입장에서 당장 달라지는 점은 다음 세대 Claude 모델의 일정이 최소 몇 주 밀린다는 것이다.</p>
+      <div class="box ">✅ 확인됨 · Anthropic이 다음 모델의 사전학습을 최소 6주(11월에서 1월로) 미뤘다 — 아모데이의 글에 &#39;사전학습을 11월에서 1월로 최소 6주 미뤘다&#39;고 적혀 있다 · <a href="https://darioamodei.com/post/we-must-pace-the-frontier-part-2" target="_blank" rel="noopener">근거</a></div>
+      <div class="box ">✅ 확인됨 · 아모데이가 재귀적 자기 개선 속도 제한을 포함한 AI 입법 원칙 5가지를 제안했다 — 글에 위험 평가·테스트와 감사·내장 평가자·RSI 속도 제한·프런티어 속도 조절의 5원칙이 있다 · <a href="https://darioamodei.com/post/we-must-pace-the-frontier-part-2" target="_blank" rel="noopener">근거</a></div>
+      <div class="box ">✅ 확인됨 · 이번 연기는 사고 때문이 아니라 선제 조치이며, 1월에도 진전이 부족하면 더 미룬다 — 글에 사고 대응이 아닌 선제 조치라고 적혀 있다 · <a href="https://darioamodei.com/post/we-must-pace-the-frontier-part-2" target="_blank" rel="noopener">근거</a></div>
+      <div class="box w">⚠️ 확인 안 됨 · 언론 보도만 있음 · Anthropic이 역대 최대 규모의 기업공개로 1,000억 달러가 넘는 자금을 조달했다 — 독일 매체 기사에만 나오고 공식 자료는 확인하지 못했다</div>
+      <div class="links">원문 · <a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1572083" target="_blank" rel="noopener">아모데이, 자기 개선 속도 제한 제안 (번역 글)</a> · <a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1574278" target="_blank" rel="noopener">앤트로픽, 새로운 AI 모델 출시 연기 (독일 매체 번역)</a> · <a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1574056" target="_blank" rel="noopener">커뮤니티 반응: 특이점 안 된다는 AI 기업들 현황</a></div>
+    </div></details>
+  </article>
+  <article class="art" id="s20">
+    <div class="top"><span class="pill">이슈</span><span class="pill warn">⚠️ 일부 확인 안 됨</span><span class="pill soft">디시 7</span></div>
+    <h3>&#39;OpenAI, 초지능이 얼마나 똑똑해질지 제한하자&#39; 주장 퍼져… 원문·백악관 비판 모두 확인 전</h3>
+    <div class="one">브록먼의 글로 소개됐지만 원문은 열지 못했다. 구독자 반발 글도 이어졌다.</div>
+    <ul class="pts"><li>초지능의 지능에 단계적 상한을 두자는 주장이 보도됐다</li><li>OpenAI 원문과 색스의 비판 발언은 모두 확인되지 않았다</li><li>구독자 사이에서 반발과 해지 선언 글이 나왔다</li></ul>
+    <details class="more"><summary>자세히 보기</summary>
+    <div class="body">
+      <p>OpenAI 쪽에서 초지능이 사람보다 얼마나 똑똑해질 수 있는지에 제한을 두고, 안전 조치에 대한 신뢰가 커지면 그 한도를 높이자는 주장이 나왔다는 글이 퍼졌다. 그렉 브록먼의 글로 소개됐다. TechCrunch 등 보도로는 확인됐지만 브록먼의 X 게시물과 OpenAI 원문은 열어 보지 못했다.</p>
+      <p>백악관 인사 데이비드 색스가 이 주장을 비판했다는 이야기도 돌았지만 원 발언은 확인되지 않았다. 커뮤니티에서는 &#39;내부 모델은 공개하지 않으면서 다른 기업의 사다리를 걷어차는 것&#39;이라는 비판, 지능 상한을 결국 프론티어 연구소가 정한다는 점에 대한 반발이 나왔다.</p>
+      <p>오랜 유료 구독자라고 밝힌 한 사용자는 구독을 해지하겠다는 글을 올렸다. 이 글은 ChatGPT와 Codex의 사용량 한도가 통합된다는 점도 불만으로 들었다.</p>
+      <div class="box w">⚠️ 확인 안 됨 · 언론 보도만 있음 · OpenAI(그렉 브록먼·샘 알트먼)가 초지능이 사람보다 얼마나 똑똑해질 수 있는지에 단계적으로 바뀌는 제한을 두자고 제안했다 — TechCrunch 등 보도만 확인했고, 브록먼의 X 게시물과 OpenAI 원문은 열지 못했다</div>
+      <div class="box w">⚠️ 확인 안 됨 · 백악관 인사(데이비드 색스)가 이 주장을 비판했다 — 원 발언을 확인하지 못했다</div>
+      <div class="links">원문 · <a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1573687" target="_blank" rel="noopener">오픈AI &#39;초지능 제한&#39; 주장 번역</a> · <a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1573328" target="_blank" rel="noopener">구독자도 이제 한계다</a> · <a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1574580" target="_blank" rel="noopener">데이비드 색스 비판 관련 글</a></div>
+    </div></details>
+  </article>
+  <article class="art" id="s30">
+    <div class="top"><span class="pill">이슈</span><span class="pill warn">⚠️ 일부 확인 안 됨</span><span class="pill soft">디시 4</span></div>
+    <h3>&#39;AI 노래가 SBS 인기가요 1위&#39; 글에 가수 반발 소식… 차트 기록은 확인 안 돼</h3>
+    <div class="one">&#39;꿈꾸던 어른이 되었나요?&#39;가 1위를 했다는 글이 돌았지만 공식 자료는 없다.</div>
+    <ul class="pts"><li>AI 곡이 인기가요 1위를 했다는 글이 돌았다</li><li>방송·음원 차트 기록 모두 공식 확인되지 않았다</li></ul>
+    <details class="more"><summary>자세히 보기</summary>
+    <div class="body">
+      <p>AI로 만든 곡 &#39;꿈꾸던 어른이 되었나요?&#39;가 SBS 인기가요에서 아이돌 곡들을 제치고 1위를 했다는 글이 퍼졌다. 같은 글은 이 곡이 멜론·지니 11월 월간 1위, 노래방 인기차트 1위에도 올랐다고 적었다. 그러나 SBS 공식 자료나 차트 공식 자료로는 확인되지 않았다.</p>
+      <p>커뮤니티에는 가수 김재중이 이 결과에 분노했다는 글과 음악계가 들끓고 있다는 반응이 이어졌다. 사실 여부와 별개로, AI 창작물이 기존 창작자의 자리를 밀어낸다는 반발이 음악 분야에서도 커지고 있음을 보여 준다.</p>
+      <div class="box w">⚠️ 확인 안 됨 · AI 곡 &#39;꿈꾸던 어른이 되었나요?&#39;가 SBS 인기가요에서 1위를 했다 — SBS 공식 자료나 기사를 확인하지 못했다</div>
+      <div class="box w">⚠️ 확인 안 됨 · 이 곡이 멜론·지니 11월 월간 1위, 노래방 인기차트 1위를 했다 — 차트 공식 자료를 확인하지 못했다</div>
+      <div class="links">원문 · <a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1569364" target="_blank" rel="noopener">AI 노래 인기가요 1위 글</a> · <a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1570453" target="_blank" rel="noopener">김재중 반발 관련 글</a></div>
+    </div></details>
+  </article>
+  <article class="art" id="s27">
+    <div class="top"><span class="pill">이슈</span><span class="pill warn">⚠️ 일부 확인 안 됨</span><span class="pill soft">디시 2</span><span class="pill soft">유튜브</span></div>
+    <h3>리만 가설 증명, Lean 검사는 모두 통과… &#39;필즈상 수상자 극찬&#39; 발언은 출처 확인 안 돼</h3>
+    <img class="thumb" src="https://i.ytimg.com/vi/ime9tilkbxo/hqdefault.jpg" loading="lazy" alt="">
+    <div class="one">MIT 검증 페이지에 짧은 증명까지 컴퓨터 검사 통과 기록이 올랐다. 수학자 검토는 남았다.</div>
+    <ul class="pts"><li>원래 증명과 11월 25일 짧은 증명 모두 Lean 컴퓨터 검사를 통과했다</li><li>대상은 디리클레 L-함수이며, 수학자 검토는 남아 있다</li><li>메이나드의 &#39;극찬&#39; 발언은 출처를 찾지 못했다</li></ul>
+    <details class="more"><summary>자세히 보기</summary>
+    <div class="body">
+      <p class="follow">이어지는 기사 · <a href="https://taehyukryu.github.io/ai-daily-pages/2026-11-29.html#s2" target="_blank" rel="noopener">리만 가설 &#39;증명&#39; 논란 이어져… 117쪽 재구성 원고 나왔지만 &#39;조건부·검증 전&#39;</a></p>
+      <p>전날 신문은 「리만 가설 &#39;증명&#39; 논란 이어져… 117쪽 재구성 원고 나왔지만 &#39;조건부·검증 전&#39;」에서 사람이 읽을 수 있게 풀어 쓴 원고 소식을 전했다. 그 뒤로 새로 확인된 것은 컴퓨터 검사 결과다.</p>
+      <p>MIT 검증 페이지에 따르면 Anthropic 소속 수학자 레벤트 알푀게가 Claude와 함께 찾은 증명의 Lean 코드는 여러 검사 커널에서 모두 통과했다. Lean은 증명이 논리적으로 맞는지 컴퓨터가 한 줄씩 확인해 주는 언어다. 11월 25일 공개된 더 짧은 증명도 검사를 통과했다. 다만 검증 대상은 디리클레 L-함수에 관한 것이고, 수학자들이 증명을 이해하고 검토하는 일은 아직 남아 있다. 영상 설명에 따르면 이는 Anthropic 회사 발표가 아니다.</p>
+      <p>커뮤니티에는 2022년 필즈상 수상자 제임스 메이나드가 &#39;Claude의 증명은 아주 작은 부분조차 내가 할 수 있었던 어떤 일보다 위대하다&#39;고 말했다는 글이 돌았다. 이 발언은 출처를 찾지 못했다.</p>
+      <p>리만 가설을 쉽게 풀어 준 해설 영상도 나왔다. 소수를 만날 때마다 한 칸씩 오르는 계단 그래프에서 시작해 제타 함수, 영점, 오차까지 그래프 하나로 설명한다. 컴퓨터로 확인한 12조 개가 넘는 영점이 모두 ½ 줄 위에 있었다는 기존 연구도 소개한다.</p>
+      <div class="box w">⚠️ 확인 안 됨 · 필즈상 수상자 제임스 메이나드가 &#39;Claude의 리만 가설 증명 중 아주 작은 부분조차 내가 할 수 있었던 어떤 일보다 위대하다&#39;고 말했다 — 이 발언의 출처를 찾지 못했다</div>
+      <div class="box ">✅ 확인됨 · 레벤트 알푀게가 Claude와 함께 찾은 증명의 Lean 코드가 컴퓨터 검사를 모두 통과했고, 11월 25일 공개된 더 짧은 증명도 검사를 통과했다 — MIT 검증 페이지에 여러 커널의 검사 통과 기록과 11월 25일 짧은 증명의 comparator 통과가 있다(대상은 디리클레 L-함수) · <a href="https://math.mit.edu/~drew/grh/" target="_blank" rel="noopener">근거</a></div>
+      <div class="links">원문 · <a href="https://www.youtube.com/watch?v=ime9tilkbxo&amp;t=0s" target="_blank" rel="noopener">리만 가설, 그래프 하나로 처음부터 끝까지</a> · <a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1571951" target="_blank" rel="noopener">필즈상 수상자 발언이라며 돈 글</a></div>
+    </div></details>
+  </article>
+  <article class="art" id="s31">
+    <div class="top"><span class="pill">이슈</span><span class="pill warn">⚠️ 일부 확인 안 됨</span><span class="pill soft">디시 3</span></div>
+    <h3>ChatGPT 출시 4주년… 알트먼 자축 글에 사용자 비판 쏟아져</h3>
+    <div class="one">2022년 11월 30일 공개된 ChatGPT가 4년을 맞았다. 반응은 비판이 많았다.</div>
+    <ul class="pts"><li>ChatGPT는 2022년 11월 30일 공개됐다</li><li>알트먼의 &#39;일부 제한&#39; 문장은 원문 확인 전이다</li><li>답글은 모델 품질과 피드백 무시를 비판하는 글이 많았다</li></ul>
+    <details class="more"><summary>자세히 보기</summary>
+    <div class="body">
+      <p>ChatGPT가 2022년 11월 30일 공개된 지 4년이 됐다. 샘 알트먼 OpenAI 최고경영자가 X에 자축 글을 올렸고, 커뮤니티 번역에 따르면 &#39;사람들이 통제권을 유지하도록 일부 제한을 두고 가야 한다&#39;는 문장도 담겼다. 이 원문은 확인하지 못했다.</p>
+      <p>답글 반응은 비판이 대부분이었다. &#39;당신이 ChatGPT를 죽였다&#39;, &#39;개발자와 사용자 피드백을 무시한다&#39;, &#39;Claude가 여전히 새 모델보다 낫다&#39; 같은 글이 이어졌다. 이 글을 옮긴 사람은 그나마 점잖은 것들을 골랐다고 적었다. 커뮤니티 한쪽에서는 생일 축하 글도 올라왔다.</p>
+      <div class="box ">✅ 확인됨 · ChatGPT가 4년 전(2022년 11월 30일) 출시됐다 — OpenAI 공식 글에 2022년 11월 30일 공개라고 적혀 있다 · <a href="https://openai.com/index/chatgpt/" target="_blank" rel="noopener">근거</a></div>
+      <div class="box w">⚠️ 확인 안 됨 · 알트먼이 4주년 글에서 &#39;사람들이 통제권을 유지하도록 일부 제한을 두고 가야 한다&#39;고 썼다 — X 게시물 원문을 열지 못했다</div>
+      <div class="links">원문 · <a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1574934" target="_blank" rel="noopener">알트먼 4주년 자축과 여론 정리</a></div>
+    </div></details>
+  </article>
+  <article class="art" id="s28">
+    <div class="top"><span class="pill">이슈</span><span class="pill warn">⚠️ 일부 확인 안 됨</span><span class="pill soft">디시 3</span></div>
+    <h3>Axiom, 일반화 라마누잔-페테르손 추측 Lean 검증 증명 발표했다는 글… 공식 자료는 확인 안 돼</h3>
+    <div class="one">하루 전 확장 리만 가설 증명 발표에 이어진 소식이지만 둘 다 보도로만 확인됐다.</div>
+    <ul class="pts"><li>일반화 라마누잔-페테르손 추측의 Lean 검증 증명을 공개했다는 글이 돌았다</li><li>확장 리만 가설 증명은 보도상 외부 공리 3개에 기댄 조건부 증명이다</li><li>두 소식 모두 Axiom 공식 자료로는 확인되지 않았다</li></ul>
+    <details class="more"><summary>자세히 보기</summary>
+    <div class="body">
+      <p>AI 수학 회사 Axiom이 일반화 라마누잔-페테르손 추측의 증명을 Lean으로 검증해 공개했다는 글이 퍼졌다. 1916년 라마누잔이 예측한 정수론 문제다. 글에 따르면 Axiom은 Stacks Project와 베유 추측을 대규모로 형식화한 라이브러리를 바탕으로 증명 전체를 기계로 검증했다고 밝혔다.</p>
+      <p>하루 전에는 Axiom이 총실체와 CM체에 대한 확장 리만 가설 증명을 발표했다는 소식도 돌았다. 알푀게가 Claude와 함께 찾은 증명보다 더 넓은 범위다. 보도에 따르면 이 증명은 외부 공리 3개에 기댄 조건부 증명이다.</p>
+      <p>두 소식 모두 보도와 정리 글만 있고, Axiom 공식 자료나 저장소는 확인되지 않았다. 커뮤니티에서는 &#39;인간이 이해한 부분 없음&#39;이라고 적힌 증명이 나오기 시작했다는 반응도 나왔다.</p>
+      <div class="box w">⚠️ 확인 안 됨 · 언론 보도만 있음 · Axiom이 일반화 라마누잔-페테르손 추측의 Lean 검증 증명을 공개했다 — 보도와 정리 글만 있고 Axiom 공식 자료나 저장소를 확인하지 못했다</div>
+      <div class="box w">⚠️ 확인 안 됨 · 언론 보도만 있음 · Axiom이 총실체와 CM체에 대한 확장 리만 가설 증명을 발표했다 — 보도만 확인했다. 보도에 따르면 외부 공리 3개에 기댄 조건부 증명이다</div>
+      <div class="links">원문 · <a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1572608" target="_blank" rel="noopener">Axiom 발표 번역 글</a> · <a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1570289" target="_blank" rel="noopener">확장 리만 가설 증명 소식</a></div>
+    </div></details>
+  </article>
+  <article class="art" id="s22">
+    <div class="top"><span class="pill">이슈</span><span class="pill warn">⚠️ 일부 확인 안 됨</span><span class="pill soft">디시</span><span class="pill soft">유튜브</span></div>
+    <h3>아셴브레너 AI 시대 투자법 영상 나와… &#39;로봇이 시간당 22달러에 육체노동&#39; 발언은 확인 안 돼</h3>
+    <img class="thumb" src="https://i.ytimg.com/vi/ZaBxpnn3ioI/hqdefault.jpg" loading="lazy" alt="">
+    <div class="one">조코딩이 투자 전망 영상을 올렸다. 22달러 수치는 원문에서 찾지 못했다.</div>
+    <ul class="pts"><li>조코딩이 아셴브레너의 투자 전망을 다룬 영상을 올렸다</li><li>&#39;시간당 22달러 로봇 노동&#39; 발언은 원문에서 확인되지 않았다</li></ul>
+    <details class="more"><summary>자세히 보기</summary>
+    <div class="body">
+      <p class="follow">이어지는 기사 · <a href="https://taehyukryu.github.io/ai-daily-pages/2026-11-29.html#s3" target="_blank" rel="noopener">아셴브레너 &#39;투자자 서한&#39; 내용이 돌았다… &#39;2028년 초지능&#39; 주장, 서한 원문은 확인 안 돼</a></p>
+      <p>전날 신문은 「아셴브레너 &#39;투자자 서한&#39; 내용이 돌았다… &#39;2028년 초지능&#39; 주장, 서한 원문은 확인 안 돼」에서 OpenAI 출신 투자자 레오폴드 아셴브레너의 전망이 출처 없이 퍼졌다고 전했다. 이번에는 조코딩 채널이 &#39;오픈AI 출신 초천재가 말하는 AI 시대 투자 방법&#39; 영상을 올리며 관심이 이어졌다.</p>
+      <p>커뮤니티에는 아셴브레너가 &#39;로봇은 이미 시간당 22달러에 육체노동을 한다&#39;고 말했다는 글이 돌았다. 그러나 원 발언이나 Situational Awareness 서한에서 이 수치를 찾지 못했다. 영상에 실린 구체적 내용도 입력 자료로는 확인할 수 없었다.</p>
+      <div class="box w">⚠️ 확인 안 됨 · 레오폴드 아셴브레너가 &#39;로봇은 이미 시간당 22달러에 육체노동을 한다&#39;고 말했다 — 원문 발언이나 Situational Awareness 서한에서 해당 수치를 찾지 못했다</div>
+      <div class="links">원문 · <a href="https://www.youtube.com/watch?v=ZaBxpnn3ioI" target="_blank" rel="noopener">오픈 AI 출신 초천재가 말하는 AI시대 투자 방법</a> · <a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1569172" target="_blank" rel="noopener">&#39;로봇 22달러&#39; 발언 글</a></div>
+    </div></details>
+  </article>
+  <article class="art" id="s23">
+    <div class="top"><span class="pill">이슈</span><span class="pill warn">⚠️ 일부 확인 안 됨</span><span class="pill soft">디시 2</span></div>
+    <h3>딥마인드 수장 &#39;성능 개선은 AI 스스로 이룬 것&#39; FT 인터뷰 보도… 원문은 여전히 확인 전</h3>
+    <div class="one">파이낸셜뉴스가 FT 인터뷰를 전했다. 에릭 슈미트의 발언도 출처가 없다.</div>
+    <ul class="pts"><li>파이낸셜뉴스가 FT 인터뷰를 인용해 카부쿠오을루 발언을 보도했다</li><li>FT 원문은 확인되지 않았다</li><li>에릭 슈미트 발언은 출처를 찾지 못했다</li></ul>
+    <details class="more"><summary>자세히 보기</summary>
+    <div class="body">
+      <p class="follow">이어지는 기사 · <a href="https://taehyukryu.github.io/ai-daily-pages/2026-11-29.html#s6" target="_blank" rel="noopener">딥마인드·Anthropic·에픽 수장들 &#39;자기 개선·특이점&#39; 발언 잇따랐다는 글… 원문은 확인 안 돼</a></p>
+      <p>전날 신문은 「딥마인드·Anthropic·에픽 수장들 &#39;자기 개선·특이점&#39; 발언 잇따랐다는 글… 원문은 확인 안 돼」에서 카부쿠오을루 등의 발언이 출처 없이 퍼졌다고 전했다. 이번에는 파이낸셜뉴스가 FT 인터뷰를 인용한 기사가 나왔다.</p>
+      <p>기사에 따르면 코라이 카부쿠오을루 딥마인드 수석부사장은 최근 성능 개선과 모델 출시 주기 단축의 비결로 재귀적 자기 개선(RSI)을 꼽았고, &#39;인간의 감독을 결코 포기하지 않겠다&#39;고 말했다. 가격과 성능의 균형을 맞춘 중급 모델 Neon에 가장 기대를 건다는 말도 전해졌다. 다만 FT 원문이나 구글 공식 자료는 확인되지 않아, 국내 보도가 하나 생겼을 뿐 원문 확인 상태는 전날과 같다.</p>
+      <p>에릭 슈미트 전 구글 최고경영자가 &#39;재귀 개선이 이미 일어나고 있고 속도가 충격적&#39;이라고 말했다는 글도 돌았지만 출처를 찾지 못했다.</p>
+      <div class="box w">⚠️ 확인 안 됨 · 언론 보도만 있음 · 코라이 카부쿠오을루 딥마인드 수장이 FT 인터뷰에서 최근 성능 개선이 재귀적 자기 개선 덕분이라고 말했다 — 파이낸셜뉴스 기사만 있고 FT 원문이나 구글 공식 자료는 확인하지 못했다</div>
+      <div class="box w">⚠️ 확인 안 됨 · 에릭 슈미트가 &#39;재귀 개선이 이미 일어나고 있다&#39;고 말했다 — 원 발언의 출처를 찾지 못했다</div>
+      <div class="links">원문 · <a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1570809" target="_blank" rel="noopener">파이낸셜뉴스 기사 공유 글</a> · <a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1571938" target="_blank" rel="noopener">에릭 슈미트 발언 글</a></div>
+    </div></details>
+  </article>
+  <article class="art" id="s26">
+    <div class="top"><span class="pill">이슈</span><span class="pill none">확인할 사실 주장 없음</span><span class="pill soft">디시</span></div>
+    <h3>&#39;구글 Ultra와 Pro 구독이 서로 다른 모델을 준다&#39;는 의견… 근거는 확인할 수 없어</h3>
+    <div class="one">제목만 있고 본문 내용이 없어 주장의 근거를 알 수 없다.</div>
+    <ul class="pts"><li>요금제별로 다른 모델을 준다는 의견이 올라왔다</li><li>원글에 근거가 없고 구글 공식 설명도 없다</li></ul>
+    <details class="more"><summary>자세히 보기</summary>
+    <div class="body">
+      <p>구글의 Ultra 구독과 Pro 구독이 같은 이름의 모델이라도 실제로는 다른 모델을 제공한다는 의견이 커뮤니티에 올라왔다. 그러나 원글에는 본문 내용이 거의 없어 어떤 근거로 이런 주장을 했는지 확인할 수 없다.</p>
+      <p>구글의 공식 설명도 나오지 않았다. 요금제별로 모델 성능이 다르다면 사용자의 선택에 큰 영향을 주는 문제이므로, 구체적인 비교 자료가 나오는지 지켜볼 필요가 있다.</p>
+      <div class="links">원문 · <a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1571151" target="_blank" rel="noopener">구글 울트라와 프로 구독의 모델이 다르다는 의견</a></div>
+    </div></details>
+  </article>
+  <article class="art" id="s25">
+    <div class="top"><span class="pill">이슈</span><span class="pill warn">⚠️ 일부 확인 안 됨</span><span class="pill soft">디시</span></div>
+    <h3>&#39;OpenRouter에서 구글 결제액이 Anthropic을 처음 앞섰다&#39;는 글… 공식 게시물은 확인 안 돼</h3>
+    <div class="one">Gemini 4 Neon 출시 뒤 비중이 올랐다는 내용이다. 보도상 하루만 앞섰다.</div>
+    <ul class="pts"><li>구글 비중이 11월 29일 50%를 넘었다는 글이 돌았다</li><li>OpenRouter 공식 게시물은 확인되지 않았다</li><li>보도상 구글이 앞선 것은 하루뿐이다</li></ul>
+    <details class="more"><summary>자세히 보기</summary>
+    <div class="body">
+      <p>여러 AI 모델 API를 한곳에서 쓰게 해 주는 중개 플랫폼 OpenRouter가 구글 모델 결제액이 2026년 처음으로 Anthropic을 넘었다고 발표했다는 글이 돌았다. 글에 따르면 10월 중순까지 두 회사 결제액 가운데 구글 비중은 20~30%였지만, Gemini 4 Neon 출시 뒤 올라 11월 29일 50%를 넘었다.</p>
+      <p>이 내용은 보도로만 확인됐고 OpenRouter 공식 게시물은 열어 보지 못했다. 보도에 따르면 구글이 앞선 것은 하루 동안이다. 추세를 판단하려면 공식 데이터를 더 지켜봐야 한다.</p>
+      <div class="box w">⚠️ 확인 안 됨 · 언론 보도만 있음 · OpenRouter가 구글 모델 결제액이 2026년 처음으로 Anthropic을 넘었다고 발표했다(11월 29일 50% 돌파) — 보도로만 확인했고 OpenRouter 공식 게시물은 열지 못했다. 보도에 따르면 하루 동안만 앞섰다</div>
+      <div class="links">원문 · <a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1573185" target="_blank" rel="noopener">구글, 앤트로픽 추월 글</a></div>
+    </div></details>
+  </article>
+  <article class="art" id="s29">
+    <div class="top"><span class="pill">이슈</span><span class="pill ok">✅ 확인됨</span><span class="pill soft">디시</span></div>
+    <h3>지오핫 &#34;이제 AI가 나보다 똑똑하다&#34;… Astra 6.2·Gemini Neon·Fable 5.2 사용 경험 공개</h3>
+    <div class="one">유명 해커 조지 호츠가 모델별로 자신을 넘어선 장면을 블로그에 적었다.</div>
+    <div class="fig">
+      <div class="cap">지오핫이 꼽은 모델별 경험</div>
+      <div class="cards">
+        <div class="sk"><b>Astra 6.2</b>작은 코드 블록에서 더 나은 해법</div>
+        <div class="sk"><b>Gemini Neon</b>GPU 커널 작성에서 능가</div>
+        <div class="sk"><b>Fable 5.2</b>여러 Opus를 지휘해 서버 개발</div>
+      </div>
+      <div class="src">출처: 디시 특이점갤</div>
+    </div>
+    <ul class="pts"><li>Astra 6.2는 작은 코드 짜기에서 자신을 넘었다고 평가했다</li><li>Gemini Neon은 GPU 커널 작성, Fable 5.2는 여러 Opus를 지휘하는 데 썼다</li><li>모두 호츠 개인의 경험이며, 그는 AI 안전성을 더 진지하게 보게 됐다고 했다</li></ul>
+    <details class="more"><summary>자세히 보기</summary>
+    <div class="body">
+      <p>아이폰 탈옥과 tinygrad로 유명한 프로그래머 조지 호츠(지오핫)가 11월 30일 블로그에 &#39;AI is Now Smarter than Me(AI는 이제 나보다 똑똑하다)&#39;라는 글을 올렸다. 글에서 그는 세 모델을 써 본 경험을 소개했다. 아래 평가는 모두 호츠 개인의 경험담이다.</p>
+      <p>호츠는 Astra 6.2가 작은 코드 블록을 짜는 &#39;프로그래밍 마이크로&#39;에서 자신을 넘어서는 걸 처음 목격한 모델이라고 했다. 과제를 시켜 보니 히든 테스트를 하나도 안 틀린 유일한 모델이었고, 코드 길이도 Kimi, Opus, GLM의 3분의 1 수준이었다고 적었다. Gemini Neon은 GPU 커널(그래픽 칩에서 돌아가는 계산 코드) 작성에서 자신을 능가할 수 있는 첫 모델이라고 평가했다.</p>
+      <p>Fable 5.2에 대해서는 여러 Opus 에이전트를 지휘하게 해 tinygrad 기반 서버를 개발시켰더니, 벤치마크를 계속 돌리며 자신이 만들 수 있는 것보다 성능이 좋은 결과를 냈다고 썼다. 적어도 시간 제한이 있는 조건에서는 그렇다는 단서를 달았다.</p>
+      <p>호츠는 이 경험으로 AI 안전성을 더 진지하게 받아들이게 됐다고 했다. 다만 AI를 일시 정지하는 것은 권력 집중으로 이어질까 걱정된다고 했다. 자신의 컴퓨터에서 tinygrad로 Kimi K3.1을 돌리고 있다며, 오픈소스 모델을 지켜 주는 연구소들에 고마움을 표했다.</p>
+      <div class="box ">✅ 확인됨 · 조지 호츠(지오핫)가 11월 30일 블로그에 &#39;AI is Now Smarter than Me&#39;라는 글을 올렸다 — 블로그 원문의 제목과 날짜가 일치한다 · <a href="https://geohot.github.io//blog/jekyll/update/2026/11/30/ai-is-smarter-than-me.html" target="_blank" rel="noopener">근거</a></div>
+      <div class="box ">✅ 확인됨 · 글에서 Astra 6.2, Gemini Neon, Fable 5.2를 써 본 경험을 소개했다 — 원문에 세 모델에 관한 경험이 모두 나온다 · <a href="https://geohot.github.io//blog/jekyll/update/2026/11/30/ai-is-smarter-than-me.html" target="_blank" rel="noopener">근거</a></div>
+      <div class="links">원문 · <a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1572042" target="_blank" rel="noopener">지오핫 블로그 글 번역</a></div>
+    </div></details>
+  </article>
+  <article class="art" id="s35">
+    <div class="top"><span class="pill">이슈</span><span class="pill warn">⚠️ 일부 확인 안 됨</span><span class="pill soft">디시</span></div>
+    <h3>&#39;미국인 65%, 일하지 않아도 되는 세상 원치 않는다&#39; 여론조사 소개… 원 보고서는 확인 안 돼</h3>
+    <div class="one">AI 발전을 멈추는 버튼을 누르겠다는 응답이 55%였다는 정리 글이 돌았다.</div>
+    <div class="fig">
+      <div class="cap">정리 블로그가 전한 응답 비율(원 보고서 미확인)<span class="pill warn sm">수치 확인 못 함</span></div>
+      <div class="b"><span class="l">일 필요 없는 세상 원하지 않음</span><span class="track"><span class="fill hot" style="width:90.3%"></span></span><span class="n">65%</span></div>
+      <div class="b"><span class="l">일 필요 없는 세상 원함</span><span class="track"><span class="fill" style="width:27.8%"></span></span><span class="n">20%</span></div>
+      <div class="b"><span class="l">AI 추가 발전 멈춤 버튼 누름</span><span class="track"><span class="fill" style="width:76.4%"></span></span><span class="n">55%</span></div>
+      <div class="b"><span class="l">주요 결정은 인간이 모두</span><span class="track"><span class="fill" style="width:94.4%"></span></span><span class="n">68%</span></div>
+      <div class="b"><span class="l">AI에 법적 권리 없어야</span><span class="track"><span class="fill" style="width:100%"></span></span><span class="n">72%</span></div>
+      <div class="b"><span class="l">UBI 찬성</span><span class="track"><span class="fill" style="width:51.4%"></span></span><span class="n">37%</span></div>
+      <div class="src">출처: 디시 특이점갤</div>
+    </div>
+    <ul class="pts"><li>일이 필요 없는 세상을 원하지 않는다는 응답이 65%였다는 정리다</li><li>AI 추가 발전을 멈추는 버튼을 누르겠다는 응답은 55%였다</li><li>조사 기관의 원 보고서는 확인되지 않았다</li></ul>
+    <details class="more"><summary>자세히 보기</summary>
+    <div class="body">
+      <p>미국 성인 약 2,200명을 대상으로 한 AI 관련 여론조사 결과를 정리한 블로그 글이 소개됐다. 블로그는 Blue Rose Research 조사(11월 19~20일)라고 밝혔지만 조사 기관의 원 보고서는 확인되지 않았다.</p>
+      <p>정리 글에 따르면 기계가 대부분의 일을 대신해 생계를 위한 직업이 필요 없는 세상을 원한다는 응답은 20%, 원하지 않는다는 65%였다. ChatGPT 같은 기존 AI는 유지하되 추가 발전을 멈추는 버튼이 있다면 누르겠다는 응답은 55%였다. 예산·법안 같은 주요 결정을 모두 인간이 해야 한다는 응답은 68%, AI 시스템에 법적 권리를 주면 안 된다는 응답은 72%였다.</p>
+      <p>보편적 기본소득(UBI)에는 찬성 37%, 반대 40%로 의견이 갈렸다. 원 자료가 확인되면 AI 정책 논쟁에서 자주 인용될 수치들이다.</p>
+      <div class="box w">⚠️ 확인 안 됨 · 언론 보도만 있음 · 미국인 65%가 일하지 않아도 생계가 보장되는 세상을 원하지 않는다는 여론조사가 나왔다 — 정리 블로그에 Blue Rose Research 조사(성인 약 2,200명, 11월 19~20일)로 소개됐지만 조사 기관의 원 보고서는 확인하지 못했다</div>
+      <div class="links">원문 · <a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1574315" target="_blank" rel="noopener">여론조사 정리 글</a></div>
+    </div></details>
+  </article>
+  <article class="art" id="s18">
+    <div class="top"><span class="pill">이슈</span><span class="pill warn">⚠️ 일부 확인 안 됨</span><span class="pill soft">디시</span></div>
+    <h3>&#39;OpenAI, 암호 무력화 문제에 자사 AI 쓰지 말라고 내부 지시&#39; 보도… 공식 확인은 없어</h3>
+    <div class="one">디 인포메이션 보도를 AI타임스가 옮겼다. OpenAI 공식 자료는 없다.</div>
+    <ul class="pts"><li>마크 첸 CRO가 암호 무력화 연구에 AI 사용 중단을 지시했다는 보도다</li><li>디 인포메이션·AI타임스 보도만 있고 공식 확인은 없다</li></ul>
+    <details class="more"><summary>자세히 보기</summary>
+    <div class="body">
+      <p>디 인포메이션은 입수한 내부 메시지를 인용해, 마크 첸 OpenAI 최고연구책임자가 기존 암호 기술을 무력화할 수 있는 수학·알고리즘 문제를 푸는 데 미공개 모델을 포함한 자사 AI를 쓰지 말라고 연구진에 지시했다고 보도했다. AI타임스가 이를 옮겼다.</p>
+      <p>이 내용은 보도로만 전해졌고 OpenAI 공식 자료는 없다. 같은 날 Anthropic이 격자 암호 논문을 공개하고 암호 붕괴 소문이 퍼진 흐름과 맞물려 주목받았다. 보도가 사실이라면, AI의 수학 능력이 커지면서 외부 사용자뿐 아니라 개발사 내부 연구까지 통제 대상이 되고 있다는 뜻이다.</p>
+      <div class="box w">⚠️ 확인 안 됨 · 언론 보도만 있음 · OpenAI가 암호를 무력화할 수 있는 문제에 자사 AI를 쓰지 말라고 내부 연구진에 지시했다(마크 첸 CRO) — 디 인포메이션과 AI타임스 보도만 있고 OpenAI 공식 자료가 없다</div>
+      <div class="links">원문 · <a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1574044" target="_blank" rel="noopener">AI타임스 보도 옮긴 글</a></div>
+    </div></details>
+  </article>
+  <div class="react">💬 커뮤니티 반응: 1곳에서 화제 계속 (<a href="https://taehyukryu.github.io/ai-daily-pages/2026-11-29.html#s1" target="_blank" rel="noopener">&#39;Claude 사보타주&#39; 논란에 예비 실험… &#39;AI 학습용&#39;이라고 하면 성공률 92%→69%, 재실험에선 결론 안 나</a>)</div>
+  </details>
+
+  <section id="reading">
+    <h2 class="lv2">오늘 읽은 자료</h2>
+    <div class="subt">19:00 수집 · 최근 48시간</div>
+    <div class="funnel">
+      <div class="big"><em>164개</em> 읽고 → 기사 <em>25개</em>로</div>
+      <div class="stack"><span class="dc" style="width:79.3%">130</span><span class="youtube" style="width:10.4%">17</span><span class="github" style="width:9.8%">16</span><span class="official" style="width:0.6%"></span></div>
+      <div class="legend"><span><i class="dc"></i>디시 130</span><span><i class="youtube"></i>유튜브 17</span><span><i class="github"></i>트렌딩 16</span><span><i class="official"></i>공식 1</span></div>
+    </div>
+    <div class="src"><div class="h"><b>디시 특이점갤</b><span class="num"><em>130</em>개 읽음 → 47개 씀</span></div>
+      <div class="rule">개념글 탭 · 최근 48시간 · 목록 최대 5페이지 · 글마다 본문 4,000자<br>본문 없는 글 16개</div></div>
+    <div class="src"><div class="h"><b>유튜버 9명</b><span class="num"><em>17</em>개 읽음 → 16개 씀</span></div>
+      <div class="rule">긴 영상 + 쇼츠 · 최근 48시간 · 제목·설명·자막<br>긴 영상 5 · 쇼츠 12</div></div>
+    <div class="src"><div class="h"><b>깃허브 트렌딩</b><span class="num"><em>16</em>개 중 AI 관련 13개</span></div>
+      <div class="rule">github.com/trending · 오늘 · 모든 언어 · 페이지에 보인 저장소 전부</div></div>
+    <div class="src"><div class="h"><b>공식 발표</b><span class="num"><em>1</em>개 읽음 → 1개 씀</span></div>
+      <div class="rule">Claude Code 릴리스 · Anthropic 뉴스 · 최근 48시간</div></div>
+    <div class="cap">유튜버별 (<i class="v"></i>긴 영상 <i class="s"></i>쇼츠)</div>
+    <div class="yt"><span class="l">조코딩 JoCoding</span><span class="t"><span class="v" style="width:25%"></span><span class="s" style="width:75%"></span></span><span class="n">1 · 3 → <b>4</b></span></div>
+    <div class="yt"><span class="l">Solostack</span><span class="t"><span class="v" style="width:25%"></span><span class="s" style="width:75%"></span></span><span class="n">1 · 3 → <b>4</b></span></div>
+    <div class="yt"><span class="l">Claudical</span><span class="t"><span class="s" style="width:75%"></span></span><span class="n">0 · 3 → <b>3</b></span></div>
+    <div class="yt"><span class="l">바이브마피아 | AI Native 엔지니어</span><span class="t"><span class="s" style="width:75%"></span></span><span class="n">0 · 3 → <b>3</b></span></div>
+    <div class="yt"><span class="l">김플립 - LLM 코딩</span><span class="t"><span class="v" style="width:25%"></span></span><span class="n">1 · 0 → <b>1</b></span></div>
+    <div class="yt"><span class="l">편집자P</span><span class="t"><span class="v" style="width:25%"></span></span><span class="n">1 · 0 → <b>1</b></span></div>
+    <div class="yt"><span class="l">코난쌤 conanssam</span><span class="t"><span class="v" style="width:25%"></span></span><span class="n">1 · 0 → <b>0</b></span></div>
+    <div class="yt none"><span class="l">@codefactory_official</span><span class="t"></span><span class="n">새 영상 없음</span></div>
+    <div class="yt none"><span class="l">@dalbeehq</span><span class="t"></span><span class="n">새 영상 없음</span></div>
+    <div class="note">숫자는 "긴 영상 · 쇼츠 → 신문에 쓴 수"</div>
+
+    <details class="appx"><summary>확인 안 된 주장 모음 (25)</summary>
+      <ul><li>⚠️ 확인 안 됨 · 토스페이먼츠가 ML-KEM 기반 하이브리드 키 교환으로 결제 서비스 전 구간에 양자내성암호를 도입했다 — 보안뉴스 기사만 있고 토스페이먼츠 공식 자료는 확인하지 못했다 <a href="#s17">기사로</a></li><li>⚠️ 확인 안 됨 · 프론티어 연구소 한 곳이 RSA-2048을 해독했다는 소문 — 소문일 뿐 공식 자료가 없고, Anthropic 논문은 RSA가 아니라 격자 문제를 다룬다 <a href="#s17">기사로</a></li><li>⚠️ 확인 안 됨 · 레오폴드 아셴브레너가 &#39;로봇은 이미 시간당 22달러에 육체노동을 한다&#39;고 말했다 — 원문 발언이나 Situational Awareness 서한에서 해당 수치를 찾지 못했다 <a href="#s22">기사로</a></li><li>⚠️ 확인 안 됨 · 필즈상 수상자 제임스 메이나드가 &#39;Claude의 리만 가설 증명 중 아주 작은 부분조차 내가 할 수 있었던 어떤 일보다 위대하다&#39;고 말했다 — 이 발언의 출처를 찾지 못했다 <a href="#s27">기사로</a></li><li>⚠️ 확인 안 됨 · Antigravity는 데스크톱 앱 Antigravity 2.0과 CLI인 agy로 나뉘며, 20달러 Gemini Pro 요금제에서도 Neon을 쓸 수 있다 — 구글 공식 문서로 확인하지 못했다 <a href="#s15">기사로</a></li><li>⚠️ 확인 안 됨 · Anthropic이 역대 최대 규모의 기업공개로 1,000억 달러가 넘는 자금을 조달했다 — 독일 매체 기사에만 나오고 공식 자료는 확인하지 못했다 <a href="#s19">기사로</a></li><li>⚠️ 확인 안 됨 · OpenAI(그렉 브록먼·샘 알트먼)가 초지능이 사람보다 얼마나 똑똑해질 수 있는지에 단계적으로 바뀌는 제한을 두자고 제안했다 — TechCrunch 등 보도만 확인했고, 브록먼의 X 게시물과 OpenAI 원문은 열지 못했다 <a href="#s20">기사로</a></li><li>⚠️ 확인 안 됨 · 백악관 인사(데이비드 색스)가 이 주장을 비판했다 — 원 발언을 확인하지 못했다 <a href="#s20">기사로</a></li><li>⚠️ 확인 안 됨 · json-server 포팅으로 대기 메모리가 74MB에서 3.5MB로 줄었다 — README와 STATUS 문서에서 메모리 수치를 찾지 못했다 <a href="#s5">기사로</a></li><li>⚠️ 확인 안 됨 · jsdiff 단어 비교 함수를 Rust로 다시 써서 6배 빨라졌다 — 영상 제작자가 직접 돌린 결과이고, 공식 자료가 없다 <a href="#s5">기사로</a></li><li>⚠️ 확인 안 됨 · AI 곡 &#39;꿈꾸던 어른이 되었나요?&#39;가 SBS 인기가요에서 1위를 했다 — SBS 공식 자료나 기사를 확인하지 못했다 <a href="#s30">기사로</a></li><li>⚠️ 확인 안 됨 · 이 곡이 멜론·지니 11월 월간 1위, 노래방 인기차트 1위를 했다 — 차트 공식 자료를 확인하지 못했다 <a href="#s30">기사로</a></li><li>⚠️ 확인 안 됨 · 공개 채점(Vibe Test)에서 가장 많이 이긴 쪽은 shadcn+Tailwind 조합(126번 중 68승)이었다 — Vibe Test 점수표 원문은 확인하지 못했다 <a href="#s11">기사로</a></li><li>⚠️ 확인 안 됨 · 알트먼이 4주년 글에서 &#39;사람들이 통제권을 유지하도록 일부 제한을 두고 가야 한다&#39;고 썼다 — X 게시물 원문을 열지 못했다 <a href="#s31">기사로</a></li><li>⚠️ 확인 안 됨 · OpenRouter가 구글 모델 결제액이 2026년 처음으로 Anthropic을 넘었다고 발표했다(11월 29일 50% 돌파) — 보도로만 확인했고 OpenRouter 공식 게시물은 열지 못했다. 보도에 따르면 하루 동안만 앞섰다 <a href="#s25">기사로</a></li><li>⚠️ 확인 안 됨 · Axiom이 일반화 라마누잔-페테르손 추측의 Lean 검증 증명을 공개했다 — 보도와 정리 글만 있고 Axiom 공식 자료나 저장소를 확인하지 못했다 <a href="#s28">기사로</a></li><li>⚠️ 확인 안 됨 · Axiom이 총실체와 CM체에 대한 확장 리만 가설 증명을 발표했다 — 보도만 확인했다. 보도에 따르면 외부 공리 3개에 기댄 조건부 증명이다 <a href="#s28">기사로</a></li><li>⚠️ 확인 안 됨 · GitHub 공식 MCP 서버 v2.2.0에 스킬 18개가 실험 기능으로 들어 있다 — GitHub 릴리스 페이지를 확인하지 못했다 <a href="#s3">기사로</a></li><li>⚠️ 확인 안 됨 · 공식 MCP 무료 등급은 프로젝트·서비스마다 하루 5,000회분이다 — 구글 한도 문서를 직접 확인하지 못했다 <a href="#s3">기사로</a></li><li>⚠️ 확인 안 됨 · 기업용 Claude Opus 5.6과 Fable 5.5가 출시됐다 — Anthropic의 공식 발표, 모델 문서, 가격표에서 찾지 못했고 X 게시물만 있다 <a href="#s4">기사로</a></li><li>⚠️ 확인 안 됨 · 다음 주 화요일에 개인용으로 출시된다 — 공식 일정이 발표되지 않았다 <a href="#s4">기사로</a></li><li>⚠️ 확인 안 됨 · 코라이 카부쿠오을루 딥마인드 수장이 FT 인터뷰에서 최근 성능 개선이 재귀적 자기 개선 덕분이라고 말했다 — 파이낸셜뉴스 기사만 있고 FT 원문이나 구글 공식 자료는 확인하지 못했다 <a href="#s23">기사로</a></li><li>⚠️ 확인 안 됨 · 에릭 슈미트가 &#39;재귀 개선이 이미 일어나고 있다&#39;고 말했다 — 원 발언의 출처를 찾지 못했다 <a href="#s23">기사로</a></li><li>⚠️ 확인 안 됨 · 미국인 65%가 일하지 않아도 생계가 보장되는 세상을 원하지 않는다는 여론조사가 나왔다 — 정리 블로그에 Blue Rose Research 조사(성인 약 2,200명, 11월 19~20일)로 소개됐지만 조사 기관의 원 보고서는 확인하지 못했다 <a href="#s35">기사로</a></li><li>⚠️ 확인 안 됨 · OpenAI가 암호를 무력화할 수 있는 문제에 자사 AI를 쓰지 말라고 내부 연구진에 지시했다(마크 첸 CRO) — 디 인포메이션과 AI타임스 보도만 있고 OpenAI 공식 자료가 없다 <a href="#s18">기사로</a></li></ul>
+    </details>
+    <details class="appx"><summary>오늘 수집한 원문 전체 (164)</summary>
+      <details><summary>디시 130</summary>
+        <ul><li><a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1574934" target="_blank" rel="noopener">샘 알트만 4주년 자축의 여론은 &#39;니가 gpt를 죽였어&#39;+난장판 투기장</a></li><li><a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1574882" target="_blank" rel="noopener">CXMT, 32 Gb DDR5 양산 돌입</a></li><li><a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1574775" target="_blank" rel="noopener">한국은 살기가 너무 힘들어서 인공지능이 아니면 답이 아예 없음</a></li><li><a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1574752" target="_blank" rel="noopener">아오 진짜 그만 좀 해라 제발</a></li><li><a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1574701" target="_blank" rel="noopener">갤주는 레커야 이 사실은 변하지 않아</a></li><li><a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1574685" target="_blank" rel="noopener">ㅈㄴ웃겨서 영상따고 gif 만듬</a></li><li><a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1574596" target="_blank" rel="noopener">&#39;모두의 AI&#39; 15일 출시 .&#34;해외 유료 AI 성능 90%, 추론은 아직&#34;</a></li><li><a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1574580" target="_blank" rel="noopener">데이비드 색스가 저러는 건 당연한게</a></li><li><a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1574564" target="_blank" rel="noopener">규제 하라고 그만좀 해라</a></li><li><a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1574495" target="_blank" rel="noopener">규제 이유 드디어 찾았다</a></li><li><a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1574443" target="_blank" rel="noopener">&#34;이건 네가 시작한 이야기잖아&#34;</a></li><li><a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1574385" target="_blank" rel="noopener">추방당했던 능력자는 다시 돌아와 모두를 추방한다 ~ 이봐, 모두들 지금 어떤 기분? 응?</a></li><li><a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1574337" target="_blank" rel="noopener">디자이너로써 진짜 개열받는다</a></li><li><a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1574315" target="_blank" rel="noopener">미국인 65%는 생계유지가 되도 일자리 대체를 원치 않음</a></li><li><a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1574278" target="_blank" rel="noopener">앤트로픽, 새로운 AI 모델 출시 연기</a></li><li><a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1574191" target="_blank" rel="noopener">구글 &#34;제미나이로 인한 구글 계정 정지는 없다&#34;</a></li><li><a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1574176" target="_blank" rel="noopener">와 이대 물리학 교수 ”ai로 밥1그릇 없어지는거 알빠노“</a></li><li><a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1574143" target="_blank" rel="noopener">현대차 아틀라스, 반도체 공장 시험 투입</a></li><li><a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1574056" target="_blank" rel="noopener">특이점 안 된다는 AI 기업들 현황</a></li><li><a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1574044" target="_blank" rel="noopener">오픈AI, 내부 암호 해독 연구 중단 지시...미공개 모델 활용 제한</a></li><li><a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1574019" target="_blank" rel="noopener">이건 ㄹㅇ 전적으로 공감</a></li><li><a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1573933" target="_blank" rel="noopener">양키들 민심도 우리랑 비슷하네</a></li><li><a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1573923" target="_blank" rel="noopener">좆모데이 좆트만 십련들이</a></li><li><a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1573897" target="_blank" rel="noopener">얀르쿤) 나는 남들보다 5년 앞서있다</a></li><li><a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1573870" target="_blank" rel="noopener">비관갤에 올리는 에로가키 잼쨩</a></li><li><a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1573860" target="_blank" rel="noopener">5년간의 연구가 딸깍으로 무너진 교토대생..png</a></li><li><a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1573835" target="_blank" rel="noopener">아모데이 현재 상황 ㅋㅋㅋ</a></li><li><a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1573802" target="_blank" rel="noopener">[슬롭툰] 〈인류 과학의 진화〉 - 테드 창</a></li><li><a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1573787" target="_blank" rel="noopener">슬슬 저짓도 사람들 목숨갖고 장난치는거같아서 불쾌함</a></li><li><a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1573749" target="_blank" rel="noopener">전에 만든 만화 재연재 할 타이밍인가??</a></li><li><a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1573746" target="_blank" rel="noopener">제파 완성을 못해서 그렇지 철학 자체는 완벽한새끼...</a></li><li><a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1573743" target="_blank" rel="noopener">테슬라 FSD가 급발진 풀악셀 컷하는 영상</a></li><li><a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1573711" target="_blank" rel="noopener">한마디로 말하면 과도기 연장선언이네요?</a></li><li><a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1573696" target="_blank" rel="noopener">대 르 쿤 ㅋㅋㅋㅋ</a></li><li><a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1573687" target="_blank" rel="noopener">오픈AI &#34;AI가 인간보다 얼마나 똑똑해질지 제한해야&#34;</a></li><li><a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1573678" target="_blank" rel="noopener">시발 존나 웃기네 ㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋ</a></li><li><a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1573677" target="_blank" rel="noopener">특이점이 와버린 세무사 블로그</a></li><li><a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1573629" target="_blank" rel="noopener">전 OpenAI 연구원, AI 붕괴 대비는 &#39;ㅈㄴ ㅄ같은 생각&#39;</a></li><li><a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1573608" target="_blank" rel="noopener">최근 공감하는 사람들이 점점 많아지고 있는 생각</a></li><li><a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1573576" target="_blank" rel="noopener">아모데이는 내가 계속 말했지만</a></li><li><a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1573486" target="_blank" rel="noopener">딥마인드 직원, &#34;네온 너프? 지랄 하지마라&#34;</a></li><li><a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1573465" target="_blank" rel="noopener">초지능이 무서워서 멈추려한다면, 내부모델도 투명하게 공개하던가.</a></li><li><a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1573429" target="_blank" rel="noopener">현사태에 대한 제미나이 네온의 일침</a></li><li><a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1573422" target="_blank" rel="noopener">지금 감속이 논점이 아님 ㅋㅋ</a></li><li><a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1573389" target="_blank" rel="noopener">현 사태에 대한 대르쿤의 일침</a></li><li><a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1573345" target="_blank" rel="noopener">앤트로픽 암호 성과 공식 발표</a></li><li><a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1573341" target="_blank" rel="noopener">제미나이가 날 살림</a></li><li><a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1573328" target="_blank" rel="noopener">구독자도 이제 한계다.</a></li><li><a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1573185" target="_blank" rel="noopener">구글, 앤트로픽 추월</a></li><li><a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1573069" target="_blank" rel="noopener">궁금한게 초지능 이륙 안한다고 니네가 뭘 손해봄?</a></li><li><a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1573013" target="_blank" rel="noopener">신</a></li><li><a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1572838" target="_blank" rel="noopener">엄…</a></li><li><a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1572647" target="_blank" rel="noopener">민심...Test</a></li><li><a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1572608" target="_blank" rel="noopener">Axiom, 일반화 라마누잔-페테르손 추측 증명 공개</a></li><li><a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1572538" target="_blank" rel="noopener">수명연장 35% 연구 News</a></li><li><a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1572139" target="_blank" rel="noopener">암호학 논문 제목 떴네</a></li><li><a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1572320" target="_blank" rel="noopener">오피셜) &#34;우리 아버지&#34;</a></li><li><a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1572291" target="_blank" rel="noopener">아모데이 이노옴! 4살짜리보다 못한 지능에 겁먹어서</a></li><li><a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1572232" target="_blank" rel="noopener">코코타일로 : &#34;최종적으로 인당 연간 1천만달러 배당&#34;</a></li><li><a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1572202" target="_blank" rel="noopener">뭐? 아모데이만 존나까인다고?</a></li><li><a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1572128" target="_blank" rel="noopener">Official)씹창년</a></li><li><a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1572083" target="_blank" rel="noopener">아모데이, 자기 개선 속도 제한 제안</a></li><li><a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1572080" target="_blank" rel="noopener">아모데이 내년 1월까지 사전학습 안한다네 ㅠ</a></li><li><a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1572062" target="_blank" rel="noopener">본인 이론+실험연구실인데 그저께 충격받은거..real</a></li><li><a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1572060" target="_blank" rel="noopener">특이점 온 중소기업 채용공고 근황 ㄷㄷ</a></li><li><a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1572042" target="_blank" rel="noopener">속보) 지오핫 : AI가 나를 따이잇했고 특이점은 실재한다.....</a></li><li><a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1572039" target="_blank" rel="noopener">[고전복습툰] 특이점이 온다</a></li><li><a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1572005" target="_blank" rel="noopener">잼짱이 자화상 그려왔어요~!</a></li><li><a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1571973" target="_blank" rel="noopener">블루아카 스타일 산타걸짚쟝</a></li><li><a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1571960" target="_blank" rel="noopener">스트로베리 R 갯수 못 세던게 2024년이었다고? ㅋㅋㅋㅋㅋ</a></li><li><a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1571951" target="_blank" rel="noopener">필즈상 수상자: 리만가설 증명 미친듯...</a></li><li><a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1571943" target="_blank" rel="noopener">우울증 환자인데 특이점 땜에 종교의 힘을 이해하게 됨</a></li><li><a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1571938" target="_blank" rel="noopener">에릭 슈미트 : &#34;재귀개선 이미 일어나고 있음.&#34;</a></li><li><a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1571929" target="_blank" rel="noopener">앤트로픽, 한국 GS그룹 데센 임차 협의중</a></li><li><a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1571925" target="_blank" rel="noopener">암호학자) 내부사정들었는데 RSA는 아님</a></li><li><a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1571854" target="_blank" rel="noopener">짤달린다</a></li><li><a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1571815" target="_blank" rel="noopener">얀르크</a></li><li><a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1571802" target="_blank" rel="noopener">얀르쿤은 나만 얘랑 닮은거같냐</a></li><li><a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1571751" target="_blank" rel="noopener">우주 데이터센터에 관한 머스크와 얀르쿤의 X 설전</a></li><li><a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1571718" target="_blank" rel="noopener">기업용 오푸스 5.6 페이블 5.5 출시</a></li><li><a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1571699" target="_blank" rel="noopener">기본소득 떡밥 밀겠습니다</a></li><li><a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1571623" target="_blank" rel="noopener">짚짱과 함께한 4년</a></li><li><a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1571592" target="_blank" rel="noopener">아모데이 누구 닮았나 했더니 얘랑 판박이네 ㅋ</a></li><li><a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1571578" target="_blank" rel="noopener">[슬롭웹툰] 고기컴퓨터</a></li><li><a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1571511" target="_blank" rel="noopener">HD2D 게임 엔진 완성했어요</a></li><li><a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1571357" target="_blank" rel="noopener">씨발 특붕쿤! 돈이 의미가 없는 세상이 진짜 오겠냐???</a></li><li><a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1571169" target="_blank" rel="noopener">백혈병 특붕이 내일 퇴원한다</a></li><li><a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1571151" target="_blank" rel="noopener">구글 울트라와 프로 구독의 모델이 다르다는 의견</a></li><li><a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1571108" target="_blank" rel="noopener">GPT 4살 축하해!!</a></li><li><a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1571075" target="_blank" rel="noopener">생일인데 축하 좀 해주세요!</a></li><li><a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1571073" target="_blank" rel="noopener">[슬롭툰] 《최후의 질문》 - 아이작 아시모프</a></li><li><a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1570891" target="_blank" rel="noopener">싱클레어, 장수 탈출 속도에 이미 도달했을 수도 있다</a></li><li><a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1570809" target="_blank" rel="noopener">구글 AI 수장 &#34;최근 성능 개선은 AI 스스로 이룬 것&#34;</a></li><li><a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1570618" target="_blank" rel="noopener">제미나이 4 크립톤 AAII 벤치 찌라시</a></li><li><a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1570562" target="_blank" rel="noopener">실시간 ai로 난리난 음악계 수학계 변호계 영상계 배우계 그림계 가요계 K팝계</a></li><li><a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1570525" target="_blank" rel="noopener">실시간 ai 때문에 UFC로 난리난 X 음악계 ㄷㄷㄷㄷㄷ</a></li><li><a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1570468" target="_blank" rel="noopener">념글툰 - 개미만세</a></li><li><a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1570453" target="_blank" rel="noopener">김재중, AI 머무르 &#39;인기가요&#39; 1위에 분노</a></li><li><a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1570340" target="_blank" rel="noopener">앤트로픽 망했으면 하는 이유</a></li><li><a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1570337" target="_blank" rel="noopener">(망상)결국 특이점 끝판왕은 &#39;쾌락요새’로 수렴진화할 수밖에 없을거같음</a></li><li><a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1570289" target="_blank" rel="noopener">확장된 리만가.설, ai회사 axiom에 의해 증명완료</a></li><li><a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1570233" target="_blank" rel="noopener">미쳐버린 오푸스 5.6 루머 근황</a></li><li><a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1570148" target="_blank" rel="noopener">속보) 념글간 암호학 떡밥 별일 아닌듯</a></li><li><a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1570087" target="_blank" rel="noopener">머스크보다 아모데이가 더 좇비호임</a></li><li><a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1570083" target="_blank" rel="noopener">아모데이 이영상에서 너드력 미쳤네</a></li><li><a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1570059" target="_blank" rel="noopener">아마존, 구글, 넷플릭스, oai 등 20억건의 비밀번호 유출</a></li><li><a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1569972" target="_blank" rel="noopener">개미들 “우리가 만들었으니 평생 봉사해라, 인간”</a></li><li><a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1569831" target="_blank" rel="noopener">오픈ai 직원 이놈 심상치 않구나..</a></li><li><a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1569830" target="_blank" rel="noopener">호들갑 떨지마 이년들아 암호 안뚫려</a></li><li><a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1569817" target="_blank" rel="noopener">특이점에 대비하는 우리들의 자세</a></li><li><a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1569764" target="_blank" rel="noopener">지난 인류가 너무 안타깝고 불쌍함</a></li><li><a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1569750" target="_blank" rel="noopener">ㅉㅉ 암호학 풀려도 상관없는 이유다</a></li><li><a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1569628" target="_blank" rel="noopener">일단 우리나라 은행들은 다 뚫릴거같은데</a></li><li><a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1569577" target="_blank" rel="noopener">야 암튼 일단 은행 가서 돈 싸그리 다 빼왔음;;;</a></li><li><a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1569517" target="_blank" rel="noopener">인터넷은행 토스는 이미 양자 내성암호로 바꿨데</a></li><li><a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1569364" target="_blank" rel="noopener">AI노래, SBS 인기가요에서 아이돌들 제치고 &#34;1위&#34;</a></li><li><a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1569356" target="_blank" rel="noopener">속보) 앤트로픽 암호학 큰떡밥입갤 ㅆㅂ ㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋ</a></li><li><a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1569346" target="_blank" rel="noopener">컴퓨터가 어떻게 대중화된다는거임?</a></li><li><a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1569304" target="_blank" rel="noopener">&#34;AI 탓에 수학 즐거움 줄었다&#34;</a></li><li><a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1569238" target="_blank" rel="noopener">네덜란드 &#34;FSD 승인 7개월 사고 0건&#34;</a></li><li><a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1569229" target="_blank" rel="noopener">&#34;500년 뒤에 잠에서 깨어난다면&#34;</a></li><li><a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1569201" target="_blank" rel="noopener">샤워 마친 잼황 아흐...</a></li><li><a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1569192" target="_blank" rel="noopener">물리학은 AI에 굴복하지 않음.</a></li><li><a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1569182" target="_blank" rel="noopener">특이점 예상보다 더 빨리 올수도</a></li><li><a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1569172" target="_blank" rel="noopener">레오폴드 &#34;로봇은 이미 22달러에 한시간 육체노동 수행&#34;</a></li><li><a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1569171" target="_blank" rel="noopener">이수학자때매 리만은 영원히 안풀릴줄..</a></li><li><a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1569159" target="_blank" rel="noopener">(속보) 그로텐디크의 추측 증명.. ‘인간 이해 zero&#39;</a></li><li><a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1569109" target="_blank" rel="noopener">가릴거 다 가렸으니 이 정도는 봐줘잉..</a></li><li><a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1569071" target="_blank" rel="noopener">”진짜 미친 게 뭔지 알아요?“</a></li><li><a href="https://gall.dcinside.com/mgallery/board/view/?id=thesingularity&amp;no=1569068" target="_blank" rel="noopener">Astra 6.2로 만든 3D 운전 게임</a></li></ul></details>
+      <details><summary>유튜브 17</summary>
+        <ul><li><a href="https://www.youtube.com/watch?v=gcUO4aQHc3I" target="_blank" rel="noopener">MCP 그만좀 죽여주세요. 업글되어 돌아 왔다. - Skills over MCP 파헤치기</a></li><li><a href="https://www.youtube.com/watch?v=aF3-CQwC3Es" target="_blank" rel="noopener">다른 연구를 의도적으로 방해하는 클로드??</a></li><li><a href="https://www.youtube.com/watch?v=xfiJxM1-CgY" target="_blank" rel="noopener">🚨 AI가 공개키 암호화를 뚫어냈다??</a></li><li><a href="https://www.youtube.com/watch?v=ZaBxpnn3ioI" target="_blank" rel="noopener">오픈 AI 출신 초천재가 말하는 AI시대 투자 방법</a></li><li><a href="https://www.youtube.com/watch?v=4XtYClZfiG8" target="_blank" rel="noopener">AI뉴스 - 암호 체계 무너진다, 오픈AI 초천재의 예측, Opus 5.6, 앤트로픽 타사 연구 방해 논란, MAGI-2, 수능 전형 폐지 등</a></li><li><a href="https://www.youtube.com/watch?v=wVhwS843KeI" target="_blank" rel="noopener">[시즌 4] 제미나이 NEON 2주 사용 후기 + 안티그래비티 가이드</a></li><li><a href="https://www.youtube.com/watch?v=1i54Sh2bU4w" target="_blank" rel="noopener">Claude Code에 스킬 하나 넣고 텍스트 비교 도구를 Rust 언어로 다시 쓰게 했더니 6배 빨라졌습니다 | Rust Anything</a></li><li><a href="https://www.youtube.com/watch?v=RLPgjOVJ9zY" target="_blank" rel="noopener">Claude Code를 켜면 이제 auto mode로 시작합니다 | auto mode</a></li><li><a href="https://www.youtube.com/watch?v=1717lQKDNpY" target="_blank" rel="noopener">Claude Code에 손을 달았습니다 | 무료 도구 agent-desktop</a></li><li><a href="https://www.youtube.com/watch?v=iqCvfA-DHaQ" target="_blank" rel="noopener">한 번에 정리해 달라고 하면 안 되나요?</a></li><li><a href="https://www.youtube.com/watch?v=jMrpezHctQo" target="_blank" rel="noopener">AI한테 일 시킬 때 붙이는 한마디</a></li><li><a href="https://www.youtube.com/watch?v=UVwOgY_HDIg" target="_blank" rel="noopener">멀티 에이전트를 쓰는 진짜 이유</a></li><li><a href="https://www.youtube.com/watch?v=ld3cR5KPhV8" target="_blank" rel="noopener">메타가 8년 쓴 화면 부품 Astryx, shadcn과 뭐가 다를까</a></li><li><a href="https://www.youtube.com/watch?v=ime9tilkbxo" target="_blank" rel="noopener">리만 가설, 그래프 하나로 처음부터 끝까지 - 더 쉽게 설명</a></li><li><a href="https://www.youtube.com/watch?v=1674drYFYCI" target="_blank" rel="noopener">큰 뉴스에 묻힌 AI 소식 7 · 허깅페이스 모델 5개가 위험한 명령을</a></li><li><a href="https://www.youtube.com/watch?v=4BkkCzisra8" target="_blank" rel="noopener">앱 전체를 Rust로? 느린 5%만? Rust Anything vs fast-anything</a></li><li><a href="https://www.youtube.com/watch?v=Y2rWWf0WIJs" target="_blank" rel="noopener">[무료공개]멀티플렉서 빌드캠프 1강｜작업반장과 워커로 돌리기, 모션그래픽 시켜보기</a></li></ul></details>
+      <details><summary>트렌딩 16</summary>
+        <ul><li><a href="https://github.com/elementalsouls/Claude-BugHunter" target="_blank" rel="noopener">elementalsouls/Claude-BugHunter</a></li><li><a href="https://github.com/obra/superpowers" target="_blank" rel="noopener">obra/superpowers</a></li><li><a href="https://github.com/HKUDS/CLI-Anything" target="_blank" rel="noopener">HKUDS/CLI-Anything</a></li><li><a href="https://github.com/jingyaogong/minimind" target="_blank" rel="noopener">jingyaogong/minimind</a></li><li><a href="https://github.com/cursor/plugins" target="_blank" rel="noopener">cursor/plugins</a></li><li><a href="https://github.com/firecrawl/firecrawl" target="_blank" rel="noopener">firecrawl/firecrawl</a></li><li><a href="https://github.com/nginx/nginx" target="_blank" rel="noopener">nginx/nginx</a></li><li><a href="https://github.com/openvinotoolkit/openvino" target="_blank" rel="noopener">openvinotoolkit/openvino</a></li><li><a href="https://github.com/cathrynlavery/diagram-design" target="_blank" rel="noopener">cathrynlavery/diagram-design</a></li><li><a href="https://github.com/mvanhorn/last30days-skill" target="_blank" rel="noopener">mvanhorn/last30days-skill</a></li><li><a href="https://github.com/google-labs-code/stitch-skills" target="_blank" rel="noopener">google-labs-code/stitch-skills</a></li><li><a href="https://github.com/mjmirza/app-store-compliance" target="_blank" rel="noopener">mjmirza/app-store-compliance</a></li><li><a href="https://github.com/Tracer-Cloud/opensre" target="_blank" rel="noopener">Tracer-Cloud/opensre</a></li><li><a href="https://github.com/toeverything/AFFiNE" target="_blank" rel="noopener">toeverything/AFFiNE</a></li><li><a href="https://github.com/XiaoYouChR/Ghost-Downloader-3" target="_blank" rel="noopener">XiaoYouChR/Ghost-Downloader-3</a></li><li><a href="https://github.com/zhouxiaoka/autoclip" target="_blank" rel="noopener">zhouxiaoka/autoclip</a></li></ul></details>
+      <details><summary>공식 1</summary>
+        <ul><li><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.333" target="_blank" rel="noopener">Claude Code v2.1.333</a></li></ul></details>
+    </details>
+  </section>
+</div>
+<script>
+  // 닫힌 섹션 안의 기사로 가는 링크(#s3, 다른 날 신문의 ...html#s3)도 보이게: 목표를 감싼 <details>를 모두 연다
+  function openTo(id) {
+    var el = id && document.getElementById(id);
+    for (var p = el && el.parentElement; p; p = p.parentElement) if (p.tagName === 'DETAILS') p.open = true;
+    return el;
+  }
+  function openHash() { var el = openTo(location.hash.slice(1)); if (el) el.scrollIntoView(); }
+  // 페이지 안 링크는 여기서 연 뒤 브라우저가 원래대로 그 자리로 스크롤한다
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (a) openTo(a.getAttribute('href').slice(1));
+  });
+  window.addEventListener('hashchange', openHash);
+  openHash();
+</script>
+</body>
+</html>
