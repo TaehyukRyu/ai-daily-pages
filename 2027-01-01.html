@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 데일리 · 1월 1일 (금) 저녁판</title>
+<style>
+  :root { --bg: #FCEBD7; --ink: #3B2A1F; --muted: #8A7563; --acc: #E07A2E; --bar: #DCC5A6; --card: #FFF6EC; --line: #EBD3B5; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: 'Pretendard', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; font-size: 15px; line-height: 1.6; -webkit-text-size-adjust: 100%; }
+  #np { max-width: 640px; margin: 0 auto; padding: 22px 16px 40px; scroll-behavior: smooth; word-break: keep-all; overflow-wrap: anywhere; }
+  a { color: inherit; }
+  .date { font-size: 13px; color: var(--muted); }
+  .date a { color: var(--acc); font-weight: 800; text-decoration: none; white-space: nowrap; }
+  h1 { font-size: 34px; font-weight: 900; letter-spacing: -1px; line-height: 1.15; margin: 4px 0 12px; }
+  .lv2 { font-size: 26px; font-weight: 900; letter-spacing: -.6px; line-height: 1.25; margin: 30px 0 10px; padding-left: 12px; border-left: 6px solid var(--acc); }
+  .lv2 small { font-size: 13px; font-weight: 700; letter-spacing: 0; color: var(--muted); }
+  details.sec { border-bottom: 1.5px solid var(--line); }
+  details.sec > summary { padding: 16px 0; }
+  details.sec > summary .lv2 { margin: 0; display: flex; align-items: center; gap: 8px; }
+  details.sec > summary .lv2::after { content: "펼치기 ▾"; margin-left: auto; flex: none; font-size: 13px; font-weight: 800; letter-spacing: 0; color: var(--acc); }
+  details.sec[open] > summary .lv2::after { content: "접기 ▴"; }
+  .cnt { flex: none; font-size: 14px; font-weight: 800; letter-spacing: 0; padding: 1px 9px; border-radius: 999px; background: var(--acc); color: #fff; }
+  .callout { border-left: 5px solid var(--acc); padding: 4px 0 4px 14px; margin: 6px 0 14px; }
+  .callout .k { font-size: 13px; font-weight: 800; color: var(--muted); }
+  .callout .v { font-size: 21px; font-weight: 900; line-height: 1.35; margin-top: 4px; }
+  .pill { display: inline-block; font-size: 12px; font-weight: 800; line-height: 1.4; padding: 3px 9px; border-radius: 6px; background: var(--acc); color: #fff; white-space: nowrap; }
+  .pill.soft, .pill.none { background: var(--bar); color: var(--ink); }
+  .pill.ok { background: #5E8C4A; }
+  .pill.warn { background: #fff; color: var(--acc); border: 1.5px solid var(--acc); padding: 1.5px 7.5px; }
+  .pill.bad { background: #B83A2B; }
+  .pill.sm { font-size: 10.5px; padding: 0 5px; }
+  .tags a { display: flex; align-items: flex-start; gap: 8px; margin: 6px 0; font-size: 14px; text-decoration: none; }
+  .tags .pill { flex: none; }
+  .tags .person .pill { background: var(--bar); color: var(--ink); }
+  .cap { font-size: 13px; font-weight: 800; color: var(--muted); margin: 16px 0 8px; }
+  .note { font-size: 12px; color: var(--muted); margin-top: 6px; line-height: 1.5; }
+  .rank .b { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) 28px; gap: 8px; align-items: center; font-size: 13px; margin: 7px 0; text-decoration: none; }
+  .rank .lbl { display: flex; justify-content: flex-end; align-items: center; gap: 4px; min-width: 0; }
+  .rank .nm, .fig .b .l, .yt .l { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .rank .lbl .pill, .rank .ic { flex: none; }
+  .track { display: block; height: 18px; }
+  .fill { display: block; height: 100%; background: var(--bar); border-radius: 3px; min-width: 2px; }
+  .fill.hot { background: var(--acc); }
+  .rank .n { font-weight: 800; }
+  .toc { margin: 18px 0 4px; padding: 10px 12px; background: var(--card); border-radius: 10px; font-size: 13.5px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .toc a { color: var(--acc); font-weight: 700; }
+  .toc button { font: inherit; font-size: 13px; font-weight: 700; padding: 5px 12px; border-radius: 14px; border: 1.5px solid var(--acc); background: #fff; color: var(--acc); cursor: pointer; white-space: nowrap; }
+  .art { padding: 16px 0 14px; border-top: 1.5px solid var(--line); }
+  .art .top { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+  .art h3 { font-size: 19px; font-weight: 900; line-height: 1.35; letter-spacing: -.3px; margin: 10px 0; }
+  .thumb { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px; display: block; margin-bottom: 12px; background: var(--bar); }
+  .one { border-left: 4px solid var(--acc); padding: 2px 0 2px 12px; font-size: 15px; font-weight: 700; line-height: 1.5; margin-bottom: 14px; }
+  .fig { background: var(--card); border-radius: 10px; padding: 12px; margin-bottom: 12px; }
+  .fig .cap { margin: 0 0 8px; font-size: 12px; }
+  .fig .cap .pill { margin-left: 4px; vertical-align: 1px; }
+  .fig .src { font-size: 11px; color: var(--muted); margin-top: 8px; }
+  .fig .b { display: grid; grid-template-columns: minmax(0, 96px) 1fr 58px; gap: 6px; align-items: center; font-size: 12.5px; margin: 5px 0; }
+  .fig .b .l { text-align: right; }
+  .fig .b .track { height: 14px; }
+  .fig .b .fill { border-radius: 2px; }
+  .fig .b .n { font-weight: 800; }
+  .flow { display: flex; align-items: stretch; gap: 4px; }
+  .flow .s { flex: 1 1 0; min-width: 0; background: #fff; border: 2px solid var(--acc); border-radius: 10px; padding: 8px 6px; text-align: center; font-size: 12.5px; line-height: 1.35; }
+  .flow .s b { display: block; color: var(--acc); font-size: 18px; }
+  .flow .s small { display: block; color: var(--muted); margin-top: 2px; }
+  .flow .ar { flex: none; align-self: center; color: var(--acc); font-weight: 900; }
+  .flow.col { flex-direction: column; }
+  .flow.col .s { flex: none; display: flex; align-items: baseline; gap: 10px; text-align: left; padding: 6px 10px; }
+  .flow.col .s b { font-size: 16px; }
+  .flow.col .s small { margin: 0 0 0 auto; text-align: right; }
+  .flow.col .ar { transform: rotate(90deg); line-height: 1; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: 6px; }
+  .cards .sk { background: #fff; border: 2px solid var(--acc); border-radius: 10px; padding: 8px; font-size: 12px; line-height: 1.35; min-width: 0; }
+  .cards .sk b { display: block; font-size: 13.5px; }
+  .cards .st { color: var(--acc); font-weight: 900; font-size: 15px; margin-top: 4px; }
+  .check { list-style: none; padding: 0; margin: 0; }
+  .check li { display: flex; gap: 8px; align-items: flex-start; font-size: 13.5px; margin: 6px 0; line-height: 1.4; }
+  .check .i { flex: none; width: 20px; height: 20px; border-radius: 50%; background: #5E8C4A; color: #fff; font-size: 12px; font-weight: 900; display: flex; align-items: center; justify-content: center; }
+  .check .i.new { background: var(--acc); }
+  .pts { margin: 0 0 10px; padding-left: 18px; font-size: 14px; line-height: 1.55; }
+  details.more { font-size: 14px; }
+  details summary { list-style: none; cursor: pointer; font-weight: 800; }
+  details summary::-webkit-details-marker { display: none; }
+  details.more > summary { font-size: 13.5px; }
+  details.more > summary::after { content: " ▸"; }
+  details.more[open] > summary::after { content: " ▾"; }
+  .body { margin-top: 8px; padding-top: 10px; border-top: 1px dashed var(--line); }
+  .body p { margin: 0 0 9px; font-size: 15px; }
+  .body .follow { font-size: 13px; color: var(--muted); }
+  .body .follow a, .links a, .box a { color: var(--acc); }
+  .box { margin: 6px 0 9px; padding: 8px 10px; background: #EEF3E8; border-left: 3px solid #5E8C4A; border-radius: 4px; font-size: 13.5px; }
+  .box.w { background: #fff; border-left-color: var(--acc); }
+  .box.r { background: #F8E3DE; border-left-color: #B83A2B; }
+  .links { font-size: 13.5px; color: var(--muted); }
+  .react { margin: 6px 0 10px; padding: 8px 12px; background: var(--card); border-radius: 8px; font-size: 13.5px; }
+  .react a { color: var(--acc); }
+  #reading { margin-top: 12px; }
+  #reading .subt { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+  .funnel { background: var(--card); border-radius: 10px; padding: 12px; margin-bottom: 14px; }
+  .funnel .big { font-size: 20px; font-weight: 900; margin-bottom: 10px; line-height: 1.4; }
+  .funnel .big em { font-style: normal; color: var(--acc); }
+  .funnel .big small { font-size: 12px; font-weight: 400; color: var(--muted); }
+  .stack { display: flex; height: 22px; border-radius: 4px; overflow: hidden; }
+  .stack span { display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; }
+  .dc { background: var(--acc); color: #fff; }
+  .youtube { background: #E9A56B; }
+  .github { background: var(--bar); }
+  .official { background: #B9A48B; }
+  .legend { display: flex; gap: 10px; flex-wrap: wrap; font-size: 11.5px; color: var(--muted); margin-top: 6px; }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 4px; vertical-align: -1px; }
+  .fail { font-size: 13px; color: #B83A2B; margin: 0 0 8px; }
+  #reading .src { background: var(--card); border-left: 5px solid var(--acc); border-radius: 8px; padding: 10px 12px; margin-bottom: 8px; }
+  #reading .src .h { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  #reading .src .h b { font-size: 15px; }
+  #reading .src .num { font-size: 13px; font-weight: 800; white-space: nowrap; }
+  #reading .src .num em { font-style: normal; color: var(--acc); font-size: 16px; }
+  #reading .src .rule { font-size: 12.5px; color: var(--muted); margin-top: 4px; line-height: 1.45; }
+  .yt { display: grid; grid-template-columns: minmax(0, 92px) 1fr 74px; gap: 6px; align-items: center; font-size: 12.5px; margin: 6px 0; }
+  .yt .l { text-align: right; }
+  .yt .t { display: flex; height: 16px; }
+  .yt .v, .cap .v { background: var(--acc); }
+  .yt .s, .cap .s { background: var(--bar); }
+  .yt .o { background: #E9A56B; }
+  .cap i { display: inline-block; width: 10px; height: 10px; margin: 0 3px 0 6px; vertical-align: -1px; }
+  .yt .n { font-size: 11.5px; color: var(--muted); white-space: nowrap; }
+  .yt .n b { color: var(--ink); }
+  .yt.none .l, .yt.none .n { color: #B3A08D; }
+  details.appx { margin: 12px 0 0; font-size: 14px; }
+  details.appx ul { margin: 6px 0 0 18px; padding: 0; }
+  details.appx li { margin-bottom: 4px; }
+  details.appx a { color: var(--acc); }
+  details.appx details { margin: 6px 0 0 8px; }
+  details.appx > summary::after, details.appx details > summary::after { content: " ▸"; color: var(--muted); }
+  details.appx[open] > summary::after, details.appx details[open] > summary::after { content: " ▾"; }
+</style>
+</head>
+<body>
+<div id="np">
+  <div class="date">1월 1일 (금) 저녁판 · 훑어보기 약 5분 · 전체 약 30분 · <a href="#reading">14개 읽고 11개 기사로 ▸</a></div>
+  <h1>AI 데일리</h1>
+  <div class="callout"><div class="k">오늘 한 줄</div><div class="v">클로드 데스크톱 앱에 받아쓰기 기능이 베타로 들어왔고, 에이전트를 늘리기보다 스킬을 쌓으라는 조언이 눈길을 끈다.</div></div>
+  <div class="tags">
+    <a class="issue" href="#s9"><span class="pill">큰 이슈</span><span>2027년 승부처는 모델보다 에이전트 하네스</span></a>
+    <a class="skill" href="#s2"><span class="pill">떠오르는 스킬</span><span>맷 포콕의 실무 엔지니어용 스킬 모음</span></a>
+  </div>
+  <h2 class="lv2">오늘 화제 순위 <small>(다룬 글·영상 수)</small></h2>
+  <div class="rank">
+    <a class="b" href="#s1"><span class="lbl"><span class="nm">클로드 데스크톱 앱에 받아…</span><span class="ic">✅</span></span><span class="track"><span class="fill hot" style="width:100%"></span></span><span class="n">1</span></a>
+    <a class="b" href="#s2"><span class="lbl"><span class="nm">맷 포콕이 쓰던 에이전트 …</span><span class="ic">✅</span></span><span class="track"><span class="fill" style="width:100%"></span></span><span class="n">1</span></a>
+    <a class="b" href="#s8"><span class="lbl"><span class="nm">에이전트는 하나만, 일마다…</span><span class="ic">❌</span></span><span class="track"><span class="fill" style="width:100%"></span></span><span class="n">1</span></a>
+    <a class="b" href="#s9"><span class="lbl"><span class="nm">2027년 AI 기술 전망…</span><span class="ic">⚠️</span></span><span class="track"><span class="fill" style="width:100%"></span></span><span class="n">1</span></a>
+    <a class="b" href="#s5"><span class="lbl"><span class="nm">결정할 일 한 줄이면 슬라…</span><span class="ic">✅</span></span><span class="track"><span class="fill" style="width:100%"></span></span><span class="n">1</span></a>
+  </div>
+  <div class="note">막대를 누르면 그 기사로 이동 · 많이 다뤄졌다는 뜻일 뿐, 사실이라는 뜻은 아님</div>
+
+  <div class="toc"><span>업데이트 1 · 새 도구 6 · 팁 1 · 이슈 3 · <a href="#reading">읽은 자료</a></span>
+    <button onclick="var d=document.querySelectorAll('#np details.sec, #np details.more');var open=this.dataset.o!=='1';d.forEach(function(x){x.open=open});this.dataset.o=open?'1':'0';this.textContent=open?'모두 접기':'모두 펼치기';">모두 펼치기</button></div>
+
+  <details class="sec"><summary><h2 class="lv2">업데이트 · Claude Code와 모델 <span class="cnt">1</span></h2></summary>
+  <article class="art" id="s1">
+    <div class="top"><span class="pill">업데이트</span><span class="pill ok">✅ 확인됨</span><span class="pill soft">유튜브</span></div>
+    <h3>클로드 데스크톱 앱에 받아쓰기 &#39;Quick write&#39; 베타…무료 요금제도 쓴다</h3>
+    <img class="thumb" src="https://i.ytimg.com/vi/x8RxZ5Hcygo/hqdefault.jpg" loading="lazy" alt="">
+    <div class="one">키를 누른 채 말하면 커서 자리에 글이 써지고, 초안 작성과 수정도 말로 맡긴다.</div>
+    <div class="fig">
+      <div class="cap">Quick write로 할 수 있는 일</div>
+      <ul class="check">
+        <li><span class="i new">+</span><span>키를 누른 채 말하면 커서 자리에 받아쓰기</span></li>
+        <li><span class="i new">+</span><span>말로 요청하면 클로드가 초안 작성</span></li>
+        <li><span class="i new">+</span><span>선택한 글을 말로 고치거나 질문하기</span></li>
+        <li><span class="i">✓</span><span>Free·Pro·Max·Ultra 요금제에서 제공</span></li>
+        <li><span class="i">✓</span><span>맥은 macOS 14 이상, 윈도우와 X11 리눅스도 지원</span></li>
+      </ul>
+      <div class="src">출처: Claudical</div>
+    </div>
+    <ul class="pts"><li>클로드 데스크톱 앱의 베타 기능으로, Free 요금제에서도 쓸 수 있다.</li><li>받아쓰기뿐 아니라 초안 작성, 선택한 글 고치기도 말로 시킨다.</li><li>말을 다듬어 적게 하려면 &#39;Clean up dictation&#39; 설정을 켜야 한다.</li></ul>
+    <details class="more"><summary>자세히 보기</summary>
+    <div class="body">
+      <p>클로드 데스크톱 앱에 말을 글로 옮겨 주는 &#39;Quick write&#39; 기능이 베타(정식 출시 전 시험판)로 들어왔다. 앤트로픽 공식 도움말에 따르면 Free, Pro, Max, Ultra 요금제에서 쓸 수 있다. 돈을 내지 않는 이용자도 대상에 들어간다는 점이 눈에 띈다.</p>
+      <p>쓰는 법은 단순하다. 글을 넣을 곳을 클릭해 커서를 두고, 맥에서는 오른쪽 Command 키를, 윈도우와 리눅스에서는 오른쪽 Ctrl 키를 누른 채 말한다. 그러면 커서가 있던 자리에 글이 써진다. 글을 쓸 때마다 대화창을 열어 결과를 복사하고 붙여 넣는 과정을 줄일 수 있는 방식이다.</p>
+      <p>받아 적기만 하는 것은 아니다. 맥에서 오른쪽 Command와 오른쪽 Option을 함께 누르고 말하면, 클로드는 그 말을 그대로 적지 않고 요청으로 받아들여 초안을 쓴다. 예를 들어 메일 답장 칸에 커서를 두고 어떤 답을 하고 싶은지 말하면 답장 초안을 받는 식이다.</p>
+      <p>이미 써 둔 글에도 쓸 수 있다. 글을 먼저 선택한 뒤 요청하면 클로드가 그 글을 고치거나, 글에 대한 질문에 답한다. 정리하면 말로 받아쓰기, 말로 초안 맡기기, 선택한 글 고치기의 세 가지 쓰임새가 있는 셈이다.</p>
+      <p>소개 영상은 말을 고쳐 해도 정리된 문장만 적어 준다고 설명한다. 다만 여기에는 조건이 있다. 공식 도움말에 따르면 클로드가 말을 다듬어 적는 것은 &#39;Clean up dictation&#39; 설정을 켰을 때다. 말하다가 내용을 바꾼 경우를 어떻게 처리하는지 따로 설명한 문구는 확인되지 않았다. 중요한 글이라면 보내기 전에 한 번 읽어 보는 편이 안전하다.</p>
+      <p>설치 조건도 살펴야 한다. 클로드 데스크톱 앱이 필요하고, 맥은 macOS 14 이상이어야 한다. 윈도우도 지원하며, 리눅스는 X11(리눅스의 화면 표시 방식 가운데 하나) 기반 환경을 지원한다.</p>
+      <p>영상 제목은 이 기능이 유료 받아쓰기 앱을 &#39;죽였다&#39;고 표현했지만, 이는 제작자의 평가다. 비교 대상으로 든 Wispr Flow Pro는 월 결제 기준 월 15달러, Typeless Pro는 월 30달러다. Typeless는 연 결제를 고르면 월 12달러로 낮아진다. 두 앱 모두 무료 구간이 있어, 유료 앱과 무료 기능의 대결로만 볼 일은 아니다.</p>
+      <p>받아쓰기 정확도나 한국어 품질을 비교한 수치는 이번 자료에 없다. 영상 속 화면도 실제 사용 장면이 아니라 공식 안내를 바탕으로 다시 그린 예시이고, 메일과 메신저 내용은 가상의 상황이다. 유료 앱을 쓰고 있다면 바로 해지하기보다 평소 쓰는 메일과 메신저에서 며칠 함께 써 보고 정하는 것이 낫다.</p>
+      <div class="box ">✅ 확인됨 · Quick write는 Claude 데스크톱 앱에 베타로 들어온 받아쓰기 기능이며 Free 요금제에서도 쓸 수 있다. — 공식 도움말에 베타이며 Free·Pro·Max·Ultra 요금제에서 제공된다고 적혀 있다. · <a href="https://support.claude.com/en/articles/18981055-use-quick-write-in-claude-desktop" target="_blank" rel="noopener">근거</a></div>
+      <div class="box ">✅ 확인됨 · 키를 누른 채 말하면 커서를 둔 자리에 글이 써진다. — 글을 넣을 곳을 클릭하고 오른쪽 Command(맥) 또는 오른쪽 Ctrl(윈도우·리눅스)을 누른 채 말하는 방식이다. · <a href="https://support.claude.com/en/articles/18981055-use-quick-write-in-claude-desktop" target="_blank" rel="noopener">근거</a></div>
+      <div class="box ">✅ 확인됨 · 고쳐 말해도 정리된 문장만 적어 준다. — &#39;Clean up dictation&#39; 설정을 켰을 때만 Claude가 말을 다듬어 적는다. 고쳐 말한 경우를 따로 언급한 문구는 확인하지 못했다. · <a href="https://support.claude.com/en/articles/18981055-use-quick-write-in-claude-desktop" target="_blank" rel="noopener">근거</a></div>
+      <div class="box ">✅ 확인됨 · 오른쪽 Option 키를 함께 누르면 받아 적는 대신 Claude가 글 초안을 써 준다. — 맥에서는 오른쪽 Command+오른쪽 Option을 누르고 말로 요청하며, Claude가 초안을 쓰거나 고쳐 준다고 안내한다. · <a href="https://support.claude.com/en/articles/18981055-use-quick-write-in-claude-desktop" target="_blank" rel="noopener">근거</a></div>
+      <div class="box ">✅ 확인됨 · 써 둔 글을 선택하고 요청하면 그 글을 고쳐 준다. — 글을 먼저 선택하면 Claude가 고치거나 그 글에 대한 질문에 답한다고 적혀 있다. · <a href="https://support.claude.com/en/articles/18981055-use-quick-write-in-claude-desktop" target="_blank" rel="noopener">근거</a></div>
+      <div class="box ">✅ 확인됨 · Mac에서는 macOS 14 이상이 필요하다. — macOS 14 이상이며 윈도우와 X11 기반 리눅스도 지원한다. · <a href="https://support.claude.com/en/articles/18981055-use-quick-write-in-claude-desktop" target="_blank" rel="noopener">근거</a></div>
+      <div class="box ">✅ 확인됨 · Wispr Flow Pro는 월 결제 기준 월 15달러이고 무료 구간이 있다. — 공식 가격 페이지의 월 15달러와 무료 요금제가 일치한다. · <a href="https://wisprflow.ai/pricing" target="_blank" rel="noopener">근거</a></div>
+      <div class="box ">✅ 확인됨 · Typeless Pro는 월 결제 기준 월 30달러이고 무료 구간이 있다. — 공식 가격 페이지의 월 30달러와 무료 요금제가 일치한다. 연 결제는 월 12달러다. · <a href="https://www.typeless.com/pricing" target="_blank" rel="noopener">근거</a></div>
+      <div class="links">원문 · <a href="https://www.youtube.com/watch?v=x8RxZ5Hcygo" target="_blank" rel="noopener">Claude Quick write 소개 영상</a></div>
+    </div></details>
+  </article>
+  </details>
+
+  <details class="sec"><summary><h2 class="lv2">새 도구 · 스킬 · 훅 <span class="cnt">6</span></h2></summary>
+  <article class="art" id="s2">
+    <div class="top"><span class="pill">새 도구</span><span class="pill ok">✅ 확인됨</span><span class="pill soft">트렌딩</span></div>
+    <h3>맷 포콕이 쓰던 에이전트 스킬 그대로 공개…깃허브 트렌딩에</h3>
+    <div class="one">TDD, 버그 진단, 코드 리뷰 등 실무 개발 절차를 담은 MIT 라이선스 모음이다.</div>
+    <ul class="pts"><li>맷 포콕이 자신의 .agents 디렉터리에 있던 스킬을 그대로 공개했다.</li><li>TDD, 버그 진단, 코드 리뷰 등의 스킬이 있고 MIT 라이선스다.</li><li>트렌딩은 관심의 지표일 뿐, 효과를 잰 수치는 없다.</li></ul>
+    <details class="more"><summary>자세히 보기</summary>
+    <div class="body">
+      <p>개발자 맷 포콕이 공개한 에이전트 스킬 모음 &#39;mattpocock/skills&#39;가 깃허브 일간 트렌딩에 올랐다. 저장소 소개는 짧다. &#39;실무 엔지니어를 위한 스킬, 내 .agents 디렉터리에서 그대로 가져왔다&#39;는 것이다.</p>
+      <p>에이전트 스킬은 AI 코딩 도구에 특정한 일을 어떻게 처리할지 알려 주는 지침 묶음이다. 매번 긴 프롬프트를 새로 쓰는 대신, 잘 정리한 절차를 파일로 두고 필요할 때 꺼내 쓰게 한다. .agents 디렉터리는 이런 파일을 모아 두는 폴더다.</p>
+      <p>모음에는 TDD, 버그 진단, 코드 리뷰 같은 스킬이 들어 있다. TDD는 테스트 주도 개발을 뜻하며, 기능을 만들기 전에 그 기능이 통과해야 할 테스트부터 쓰는 방식이다. 세 가지 모두 새로운 기술이라기보다 개발자가 오래 써 온 작업 습관에 가깝다.</p>
+      <p>이런 절차가 에이전트에 필요한 이유는 분명하다. AI에게 &#39;고쳐 줘&#39;라고만 하면 원인을 찾기 전에 코드부터 바꾸거나, 확인 없이 끝났다고 말할 수 있다. 어떤 순서로 살피고 무엇을 확인해야 끝나는지 정해 두면 결과를 검토하기가 쉬워진다.</p>
+      <p>라이선스는 MIT다. 저작권 표시를 남기는 등의 조건만 지키면 고쳐 쓰고 업무에 활용하기 쉬운 조건이다. 자기 팀의 규칙에 맞게 문구를 바꾸는 출발점으로도 쓸 수 있다.</p>
+      <p>지난 12월 30일 신문은 개발 방법론을 담은 superpowers와 마케팅 업무를 맡는 marketingskills를 소개했다. 이번 모음은 한 개발자가 쓰던 폴더를 그대로 내놓았다는 점이 특징이다. 여러 사람의 요구를 두루 맞춘 제품이라기보다 한 사람의 작업 방식을 들여다보는 자료로 보는 것이 맞다.</p>
+      <p>그래서 전부 설치하기보다 필요한 것부터 고르는 편이 낫다. 먼저 스킬 파일을 열어 어떤 지시가 담겼는지 읽고, 이미 쓰는 프로젝트 규칙과 부딪히는 부분이 없는지 확인한다. 그다음 버그 하나, 리뷰 한 건처럼 작은 일에 써 보고 남길지 정하면 된다.</p>
+      <p>트렌딩에 올랐다는 것은 관심이 몰렸다는 뜻이지 효과가 입증됐다는 뜻은 아니다. 이 스킬을 썼을 때 작업 시간이나 오류가 얼마나 줄었는지를 보여 주는 수치는 이번 자료에 없다.</p>
+      <div class="box ">✅ 확인됨 · 맷 포콕이 공개한 실무 엔지니어용 에이전트 스킬 모음 mattpocock/skills가 깃허브 트렌딩에 올랐다. — 깃허브 일간 트렌딩 목록에서 저장소를 직접 확인했다. · <a href="https://github.com/trending?since=daily" target="_blank" rel="noopener">근거</a></div>
+      <div class="box ">✅ 확인됨 · 이 저장소는 맷 포콕이 자신의 .agents 디렉터리에서 그대로 가져온 스킬 모음이다. — 저장소 소개 문구와 일치한다. TDD, 버그 진단, 코드 리뷰 등의 스킬이 있고 MIT 라이선스다. · <a href="https://github.com/mattpocock/skills" target="_blank" rel="noopener">근거</a></div>
+      <div class="links">원문 · <a href="https://github.com/mattpocock/skills" target="_blank" rel="noopener">mattpocock/skills 저장소</a></div>
+    </div></details>
+  </article>
+  <article class="art" id="s5">
+    <div class="top"><span class="pill">새 도구</span><span class="pill ok">✅ 확인됨</span><span class="pill soft">유튜브</span></div>
+    <h3>결정할 일 한 줄이면 슬라이드와 출처 엑셀까지…hire-your-mck</h3>
+    <img class="thumb" src="https://i.ytimg.com/vi/ft692zKsd1I/hqdefault.jpg" loading="lazy" alt="">
+    <div class="one">출처를 못 찾은 숫자는 &#39;?&#39;로 남기는 무료 클로드 스킬이다.</div>
+    <div class="fig">
+      <div class="cap">hire-your-mck로 보고서 초안 만들기</div>
+      <div class="flow col">
+        <div class="s"><b>1</b>결정할 일 쓰기<small>무엇을 정해야 하는지 한 줄로 준다.</small></div><span class="ar">→</span>
+        <div class="s"><b>2</b>파일 두 개 받기<small>슬라이드 덱과 출처를 정리한 엑셀이 나온다.</small></div><span class="ar">→</span>
+        <div class="s"><b>3</b>&#39;?&#39; 채우기<small>출처를 못 찾은 숫자를 직접 확인해 넣는다.</small></div><span class="ar">→</span>
+        <div class="s"><b>4</b>출처 대조<small>엑셀 시트를 열어 슬라이드의 숫자와 맞춰 본다.</small></div>
+      </div>
+      <div class="src">출처: 좋댓구</div>
+    </div>
+    <ul class="pts"><li>슬라이드 덱과 슬라이드별 출처를 정리한 엑셀, 파일 두 개를 만든다.</li><li>출처가 없는 숫자는 &#39;?&#39;로 표시하고 필요한 데이터를 알려 준다.</li><li>도구는 무료지만 클로드 구독이나 API가 필요하고, 맥킨지와는 관계없다.</li></ul>
+    <details class="more"><summary>자세히 보기</summary>
+    <div class="body">
+      <p>결정해야 할 내용을 한 줄로 주면 보고용 슬라이드와 출처를 정리한 엑셀을 함께 만드는 클로드 스킬 &#39;hire-your-mck&#39;가 소개됐다. 저장소 설명에 따르면 결과물은 파일 두 개다. 하나는 슬라이드 덱이고, 다른 하나는 슬라이드별로 시트를 나눈 엑셀이다.</p>
+      <p>특징은 출처를 다루는 방식이다. 이 도구는 공개 데이터로 슬라이드의 숫자를 채우되, 근거를 찾지 못하면 그 자리에 &#39;?&#39;를 표시하고 어떤 데이터가 필요한지 알려 준다. AI가 그럴듯한 숫자를 지어내는 문제를 줄이려는 설계로 볼 수 있다.</p>
+      <p>엑셀이 따로 나오는 점도 실무에서 쓸모가 있다. 보고를 받은 사람이 &#39;이 숫자는 어디서 나왔느냐&#39;고 물으면 해당 슬라이드의 시트를 찾아보면 된다. 슬라이드만 만드는 도구에서는 검토자가 숫자의 근거를 다시 추적해야 하는 경우가 많다.</p>
+      <p>저장소에는 전직 맥킨지 컨설턴트가 만들었다고 적혀 있다. 이는 제작자 본인의 설명이다. 이름이 맥킨지를 떠올리게 하지만 맥킨지의 공식 도구가 아니며, 저장소도 관계가 없다고 밝히고 있다.</p>
+      <p>도구 자체는 MIT 라이선스로 무료다. 그러나 완전히 공짜로 쓸 수 있다는 뜻은 아니다. 작동하려면 클로드 구독이나 API(프로그램에서 AI를 불러 쓰고 사용량만큼 내는 방식)가 필요하다고 소개 영상은 안내한다.</p>
+      <p>&#39;몇 분 만에&#39; 끝난다는 말도 그대로 믿을 일은 아니다. 영상 제작자는 이 표현이 저장소 설명에 적힌 것이며 자료 양에 따라 달라질 수 있다고 덧붙였다. 영상에 나온 슬라이드 역시 가상의 회사로 만든 예시다. 실제 기업 자료로 얻은 결과물의 품질은 이번 자료로 확인할 수 없다.</p>
+      <p>써 볼 때는 요청을 주제보다 결정의 형태로 쓰는 것이 이 도구의 취지에 맞는다. &#39;커피 시장 조사&#39;보다 &#39;내년에 커피 매장을 더 열지 정해야 한다&#39;가 가깝다. 무엇을 정해야 하는지가 분명할수록 슬라이드가 답해야 할 질문도 분명해진다.</p>
+      <p>결과를 받은 뒤에는 &#39;?&#39;가 표시된 곳부터 채우고, 숫자가 적힌 곳도 엑셀의 출처를 열어 대조해야 한다. 출처가 달렸다고 해서 해석까지 맞는 것은 아니다. 완성된 보고서가 아니라 검토할 초안을 빨리 얻는 도구로 보는 편이 알맞다.</p>
+      <div class="box ">✅ 확인됨 · hire-your-mck는 결정할 내용을 주면 슬라이드 덱과 출처를 정리한 엑셀을 만들어 주는 무료 클로드 스킬이다. — README에 덱과 슬라이드별 시트가 있는 엑셀 파일 두 개를 준다고 적혀 있다. · <a href="https://github.com/brianlee0113/hire-your-mck" target="_blank" rel="noopener">근거</a></div>
+      <div class="box ">✅ 확인됨 · 출처를 못 찾은 숫자는 &#34;?&#34;로 남겨 둔다. — 출처가 없으면 슬라이드에 &#39;?&#39;를 표시하고 필요한 데이터를 알려 준다고 적혀 있다. · <a href="https://github.com/brianlee0113/hire-your-mck" target="_blank" rel="noopener">근거</a></div>
+      <div class="box ">✅ 확인됨 · MIT 라이선스이며 맥킨지와 관계없는 도구다. — MIT 라이선스와 맥킨지 비제휴 문구가 저장소에 있다. · <a href="https://github.com/brianlee0113/hire-your-mck" target="_blank" rel="noopener">근거</a></div>
+      <div class="box ">✅ 확인됨 · 전직 컨설턴트가 만들었다. — 저장소에 전직 맥킨지 컨설턴트가 만들었다고 적혀 있다. 제작자 본인의 설명이다. · <a href="https://github.com/brianlee0113/hire-your-mck" target="_blank" rel="noopener">근거</a></div>
+      <div class="links">원문 · <a href="https://www.youtube.com/watch?v=ft692zKsd1I" target="_blank" rel="noopener">hire-your-mck 소개 영상</a></div>
+    </div></details>
+  </article>
+  <article class="art" id="s3">
+    <div class="top"><span class="pill">새 도구</span><span class="pill ok">✅ 확인됨</span><span class="pill soft">트렌딩</span></div>
+    <h3>요청 한 줄로 2D 캐릭터부터 브라우저 게임까지…agent-sprite-forge</h3>
+    <div class="one">게임은 HTML 파일 하나로 나오며, 그림을 그리는 에이전트가 함께 필요하다.</div>
+    <ul class="pts"><li>캐릭터, 동작, 맵과 브라우저에서 하는 게임을 말로 요청해 만든다.</li><li>게임은 HTML 파일 하나로 나와 브라우저에서 열 수 있다.</li><li>Claude Code만으로는 안 되고 Codex 등 이미지 생성 에이전트가 필요하다.</li></ul>
+    <details class="more"><summary>자세히 보기</summary>
+    <div class="body">
+      <p>말로 요청하면 2D 게임 그래픽을 만들어 주는 에이전트 스킬 &#39;agent-sprite-forge&#39;가 깃허브에 공개돼 있다. 캐릭터와 동작, 맵을 만들고, 이제는 브라우저에서 바로 해 볼 수 있는 게임까지 만든다는 것이 저장소의 설명이다.</p>
+      <p>이름에 들어간 스프라이트는 2D 게임에서 화면 위를 움직이는 캐릭터나 물체 그림을 말한다. 걷기나 공격 같은 동작은 조금씩 다른 그림 여러 장을 이어 보여 주는 방식으로 만든다. 그래서 그림 한 장을 잘 그리는 것과 게임에 쓸 수 있는 동작을 만드는 것은 다른 일이다.</p>
+      <p>이 스킬은 그 과정을 에이전트가 따라 할 절차로 묶었다. 이용자는 캐릭터의 모습과 필요한 동작, 배경이 될 맵을 말로 설명하면 된다. 그림 실력이 없는 사람이 게임 아이디어를 눈에 보이는 형태로 시험해 볼 때 쓸모가 있다.</p>
+      <p>게임 결과물은 HTML 파일 하나로 나온다. 별도 게임 엔진을 설치하지 않고도 브라우저에서 열어 볼 수 있는 형태다. 시제품을 만들어 주변에 보여 주거나, 규칙이 재미있는지 먼저 확인하는 용도에 어울린다.</p>
+      <p>설치 전에 꼭 알아야 할 조건이 있다. Claude Code는 그림을 직접 그리지 못한다. 따라서 Claude Code만으로는 그래픽을 만들 수 없고, Codex처럼 이미지 생성이 되는 에이전트가 함께 필요하다. 이미 그런 도구를 쓰는 사람과 아닌 사람은 준비할 것이 다르다.</p>
+      <p>비용도 따져 봐야 한다. 이미지 생성에는 에이전트의 사용량이 들 수 있는데, 캐릭터 하나에 얼마나 드는지는 이번 자료에 나와 있지 않다. 처음부터 게임 전체를 요청하기보다 캐릭터 하나와 동작 하나로 결과와 사용량을 확인하는 것이 좋다.</p>
+      <p>결과를 볼 때는 동작이 이어지는 동안 캐릭터의 크기와 색, 옷차림이 일정한지 살피면 된다. AI로 만든 그림에서 흔히 어긋나는 부분이기 때문이다. 이 스킬이 그 문제를 얼마나 잘 다루는지 비교한 수치는 확인되지 않았다.</p>
+      <p>12월 30일 신문에서는 AI로 게임 &#39;셸라딘&#39;을 만드는 개발 과정을 전했다. 그 사례가 직접 플레이하며 에이전트에 수정을 맡기는 방식이었다면, 이 스킬은 그보다 앞선 그래픽 준비와 첫 시제품 단계를 줄이는 데 초점이 있다.</p>
+      <div class="box ">✅ 확인됨 · agent-sprite-forge는 요청을 2D 게임 그래픽(캐릭터, 동작, 맵)과 브라우저에서 하는 게임으로 만들어 주는 에이전트 스킬이다. — README와 일치한다. 게임은 단일 HTML 파일로 나온다. Claude Code는 그림을 직접 그리지 못해 Codex 등 이미지 생성이 되는 에이전트가 함께 필요하다. · <a href="https://github.com/0x0funky/agent-sprite-forge" target="_blank" rel="noopener">근거</a></div>
+      <div class="links">원문 · <a href="https://github.com/0x0funky/agent-sprite-forge" target="_blank" rel="noopener">agent-sprite-forge 저장소</a></div>
+    </div></details>
+  </article>
+  <article class="art" id="s4">
+    <div class="top"><span class="pill">새 도구</span><span class="pill ok">✅ 확인됨</span><span class="pill soft">트렌딩</span></div>
+    <h3>영상·3D·게임을 AI에 말로 시켜 내 GPU로 렌더링한다…raea</h3>
+    <div class="one">장면을 TypeScript 코드로 만드는 엔진이며, 경쟁 제품에 쓰는 것은 제한된다.</div>
+    <div class="fig">
+      <div class="cap">raea를 쓰기 전 확인할 점</div>
+      <ul class="check">
+        <li><span class="i">✓</span><span>macOS는 애플 실리콘 기기</span></li>
+        <li><span class="i">✓</span><span>리눅스는 x86_64 기기</span></li>
+        <li><span class="i">✓</span><span>윈도우는 10과 11</span></li>
+        <li><span class="i">✓</span><span>일부 시스템은 더 느린 FFmpeg 방식으로 처리</span></li>
+        <li><span class="i">✓</span><span>경쟁 제품 사용을 제한하는 FSL-1.1-ALv2 라이선스</span></li>
+      </ul>
+      <div class="src">github.com/trending · 19:00 수집</div>
+    </div>
+    <ul class="pts"><li>AI가 TypeScript로 장면을 쓰고, 엔진이 내 GPU로 그려 낸다.</li><li>macOS(애플 실리콘), 리눅스(x86_64), 윈도우 10·11을 지원한다.</li><li>FSL-1.1-ALv2 라이선스라 경쟁 제품에 쓰는 것은 제한된다.</li></ul>
+    <details class="more"><summary>자세히 보기</summary>
+    <div class="body">
+      <p>AI에 만들 것을 말하면 영상과 모션 그래픽, 3D, 게임을 만들어 주는 엔진 &#39;raea&#39;가 깃허브에 올라왔다. 이름은 &#39;무엇이든 렌더링하는 엔진(Render Anything Engine)&#39;의 줄임말이다. 렌더링은 코드나 3D 정보를 실제 화면이나 영상으로 그려 내는 작업을 뜻한다.</p>
+      <p>영상 생성 AI와는 접근이 다르다. 모델이 화면을 통째로 지어내는 것이 아니라, AI가 장면을 TypeScript 코드로 쓰고 엔진이 그 코드를 그린다. 화면 구성에는 Solid를, 3D에는 Three.js를 쓴다. 둘 다 웹 개발에 쓰이는 도구다.</p>
+      <p>코드로 장면을 만들면 고치기가 쉽다. 제목의 글자를 바꾸거나 물체가 움직이는 속도를 조절할 때 영상을 처음부터 다시 뽑지 않고 해당 부분만 수정하면 된다. 같은 틀에 내용만 바꿔 여러 편을 만드는 작업에도 어울린다.</p>
+      <p>반대로 실제 사람이나 풍경을 찍은 듯한 영상을 얻으려는 목적에는 맞지 않을 수 있다. 설명용 도표, 제목 화면, 제품 소개 그래픽처럼 모양과 움직임을 정확히 정해야 하는 작업이 더 자연스러운 쓰임새다.</p>
+      <p>렌더링은 이용자의 GPU(그래픽 처리 장치)로 한다. 영상을 그리는 작업을 외부 서버에 맡기지 않아도 된다는 뜻이다. 대신 속도는 내 컴퓨터 성능에 달렸다. 일부 시스템에서는 더 느린 FFmpeg 방식으로 처리한다고 저장소는 안내한다. FFmpeg는 영상을 변환하고 저장할 때 널리 쓰는 프로그램이다.</p>
+      <p>운영체제는 macOS, 리눅스, 윈도우를 지원한다. 다만 macOS는 애플 실리콘 칩을 쓴 기기, 리눅스는 x86_64 기기, 윈도우는 10과 11이 대상이다. 인텔 칩을 쓴 맥은 지원 대상으로 적혀 있지 않다.</p>
+      <p>라이선스는 꼼꼼히 봐야 한다. raea는 FSL-1.1-ALv2를 쓰며, 이 조건은 경쟁 제품에 사용하는 것을 제한한다. 코드가 공개돼 있다고 해서 MIT나 Apache처럼 자유롭게 쓸 수 있다고 여기면 안 된다. 비슷한 렌더링 서비스를 만들려는 회사라면 먼저 조건을 확인해야 한다.</p>
+      <p>처음 써 볼 때는 몇 초짜리 제목 화면처럼 결과를 바로 판단할 수 있는 장면이 알맞다. 내 기기에서 GPU 렌더링이 되는지, 수정 요청이 원하는 부분에만 반영되는지를 확인한 뒤 긴 영상이나 게임으로 넓히면 된다. 속도를 다른 도구와 견준 수치는 이번 자료에 없다.</p>
+      <div class="box ">✅ 확인됨 · raea는 AI에 말로 시켜 영상, 모션 그래픽, 3D, 게임을 만들고 사용자의 GPU로 렌더링하는 엔진이다. — README와 일치한다. 일부 시스템에서는 더 느린 FFmpeg 방식으로 처리한다. · <a href="https://github.com/shinyobjectz/raea" target="_blank" rel="noopener">근거</a></div>
+      <div class="box ">✅ 확인됨 · 장면은 TypeScript로 작성하며 Solid와 Three.js를 쓴다. — README의 설명과 일치한다. · <a href="https://github.com/shinyobjectz/raea" target="_blank" rel="noopener">근거</a></div>
+      <div class="box ">✅ 확인됨 · macOS, 리눅스, 윈도우를 지원한다. — macOS는 애플 실리콘, 리눅스는 x86_64, 윈도우는 10·11이다. 라이선스는 경쟁 제품 사용을 제한하는 FSL-1.1-ALv2다. · <a href="https://github.com/shinyobjectz/raea" target="_blank" rel="noopener">근거</a></div>
+      <div class="links">원문 · <a href="https://github.com/shinyobjectz/raea" target="_blank" rel="noopener">raea 저장소</a></div>
+    </div></details>
+  </article>
+  <article class="art" id="s7">
+    <div class="top"><span class="pill">새 도구</span><span class="pill ok">✅ 확인됨</span><span class="pill soft">유튜브</span></div>
+    <h3>구글의 3D 얼굴 모델 GNM…값만 바꿔 표정과 생김새를 조절한다</h3>
+    <img class="thumb" src="https://i.ytimg.com/vi/_DA-zJFPK14/hqdefault.jpg" loading="lazy" alt="">
+    <div class="one">눈알과 치아, 혀까지 담았고 브라우저 데모로 설치 없이 만져 볼 수 있다.</div>
+    <div class="fig">
+      <div class="cap">GNM Head가 입력값으로 쓰는 성분 수</div>
+      <div class="b"><span class="l">표정</span><span class="track"><span class="fill hot" style="width:100%"></span></span><span class="n">383개</span></div>
+      <div class="b"><span class="l">생김새</span><span class="track"><span class="fill" style="width:66.1%"></span></span><span class="n">253개</span></div>
+      <div class="src">출처: Solostack</div>
+    </div>
+    <ul class="pts"><li>생김새 253개, 표정 383개 성분을 값으로 조절한다.</li><li>눈알, 치아, 혀까지 모델에 들어 있다.</li><li>Apache 2.0 라이선스이며 설치 없이 쓰는 공식 데모가 있다.</li></ul>
+    <details class="more"><summary>자세히 보기</summary>
+    <div class="body">
+      <p>구글이 공개한 3D 얼굴 모델 &#39;GNM&#39;은 숫자 값을 바꿔 얼굴의 생김새와 표정을 조절한다. 공식 문서에 따르면 얼굴 모델인 GNM Head는 생김새에 253개, 표정에 383개의 성분을 입력값으로 쓴다.</p>
+      <p>그림을 그려 주는 생성 AI와는 쓰임이 다르다. 문장을 넣어 얼굴 사진을 얻는 것이 아니라, 정해진 3D 얼굴의 값을 움직여 원하는 모양을 만든다. 같은 값을 넣으면 같은 얼굴이 나오는 조절판에 가깝다. 생김새와 표정이 나뉘어 있어 한 인물의 표정만 바꾸는 작업에 맞는다.</p>
+      <p>겉 피부만 있는 모델도 아니다. 눈알과 치아, 혀까지 조절할 수 있는 형태로 들어 있다. 입을 벌리거나 말하는 장면에서는 입안이 비어 보이면 어색하기 때문에, 캐릭터 애니메이션을 만드는 사람에게 의미가 있는 부분이다.</p>
+      <p>가장 쉽게 살펴보는 방법은 공식 브라우저 데모다. 설치하지 않고도 생김새, 표정, 혀, 동공, 관절 자세를 실시간으로 바꿔 볼 수 있다. 3D 프로그램을 다뤄 본 적이 없어도 이 모델이 무엇을 하는지 바로 이해할 수 있다.</p>
+      <p>소개 영상은 한 걸음 더 나아가, GNM의 표정을 제작자가 전에 만들어 둔 3D 얼굴에 옮겨 보았다. 쓰인 것은 GNM Head v4.0의 OpenXR 판이다. OpenXR은 가상현실과 증강현실 기기를 위한 공통 규격이다. 공식 문서도 v3와 v4에서 이 변형을 쓸 수 있다고 밝히고 있다.</p>
+      <p>영상에 나온 실사풍 얼굴은 AI로 만든 가상 인물이며 실제 사람이 아니다. 얼굴 구조는 USC ICT의 ICT-FaceKit을 썼다고 제작자는 설명했다. 서로 다른 얼굴 모델 사이에서 표정을 옮긴 시도인 만큼, 내 캐릭터에 적용하려면 두 모델의 표정 값을 이어 주는 작업이 필요할 수 있다.</p>
+      <p>라이선스는 Apache 2.0이다. 저장소는 상업적 이용에도 맞는다고 안내한다. 게임이나 앱에 넣을 얼굴 모델을 찾는 개발자라면 검토해 볼 만한 조건이다.</p>
+      <p>표정을 읽는 도구인 GNM Head Prediction도 영상에서 함께 소개됐다. 다만 이런 도구에 실제 사람의 얼굴을 넣을 때는 본인의 동의를 먼저 받아야 한다. 라이선스가 허용하는 것은 모델의 사용이지, 다른 사람의 얼굴을 마음대로 쓰는 일이 아니다.</p>
+      <div class="box ">✅ 확인됨 · 구글이 공개한 3D 얼굴 모델 GNM은 값만 바꿔 표정과 생김새를 조절할 수 있다. — 공식 문서에 생김새 253개, 표정 383개 성분을 입력값으로 쓴다고 적혀 있다. · <a href="https://github.com/google/GNM/blob/main/gnm/shape/README_HEAD.md" target="_blank" rel="noopener">근거</a></div>
+      <div class="box ">✅ 확인됨 · 눈알, 치아, 혀까지 모델에 들어 있다. — 저장소에 조절 가능한 피부, 눈알, 치아, 혀가 포함된다고 적혀 있다. · <a href="https://github.com/google/GNM" target="_blank" rel="noopener">근거</a></div>
+      <div class="box ">✅ 확인됨 · Apache 2.0 라이선스로 공개됐다. — 상업적 이용에도 맞는 Apache 2.0이라고 적혀 있다. · <a href="https://github.com/google/GNM" target="_blank" rel="noopener">근거</a></div>
+      <div class="box ">✅ 확인됨 · 설치 없이 브라우저에서 얼굴 값을 조절해 보는 데모가 있다. — 생김새, 표정, 혀, 동공, 관절 자세를 실시간으로 조절하는 공식 데모다. · <a href="https://google.github.io/GNM/head/index.html" target="_blank" rel="noopener">근거</a></div>
+      <div class="box ">✅ 확인됨 · GNM Head v4에는 OpenXR 판이 있다. — OPENXR_HEAD 변형을 v3와 v4에서 쓸 수 있다고 적혀 있다. · <a href="https://github.com/google/GNM/blob/main/gnm/shape/README_HEAD.md" target="_blank" rel="noopener">근거</a></div>
+      <div class="links">원문 · <a href="https://www.youtube.com/watch?v=_DA-zJFPK14" target="_blank" rel="noopener">GNM 표정을 캐릭터에 옮겨 본 영상</a></div>
+    </div></details>
+  </article>
+  <article class="art" id="s6">
+    <div class="top"><span class="pill">새 도구</span><span class="pill warn">⚠️ 일부 확인 안 됨</span><span class="pill soft">유튜브</span></div>
+    <h3>AI 티 나는 화면을 고친다…코딩 AI에 붙이는 디자인 도구들</h3>
+    <img class="thumb" src="https://i.ytimg.com/vi/-53woFCl-5I/hqdefault.jpg" loading="lazy" alt="">
+    <div class="one">임페커블 등은 확인됐지만, &#39;19개 모음&#39;의 전체 목록은 확인되지 않았다.</div>
+    <div class="fig">
+      <div class="cap">라이선스가 확인된 디자인 도구<span class="pill warn sm">수치 확인 못 함</span></div>
+      <div class="cards">
+        <div class="sk"><b>임페커블(Impeccable)</b>AI 티 나는 디자인을 찾아 고친다. Apache 2.0</div>
+        <div class="sk"><b>css-doodle</b>CSS로 무늬를 그린다. MPL 2.0</div>
+        <div class="sk"><b>GSAP</b>화면에 움직임을 넣는다. 자체 무료 라이선스</div>
+      </div>
+      <div class="src">출처: 좋댓구</div>
+    </div>
+    <ul class="pts"><li>임페커블은 AI 티 나는 디자인을 찾아 고치며 Claude Code와 Codex CLI를 지원한다.</li><li>GSAP은 무료지만 자체 라이선스라 금지된 용도가 있다.</li><li>저장소 19개의 전체 목록과 별 합계는 확인되지 않았다.</li></ul>
+    <details class="more"><summary>자세히 보기</summary>
+    <div class="body">
+      <p>AI로 만든 웹사이트가 서로 비슷해 보인다는 고민을 겨냥해, 디자인을 다듬는 깃허브 저장소를 모은 영상이 나왔다. 제작자는 19개를 취향, 화면, 움직임으로 나눴다고 소개했다. 다만 전체 목록이 자료에 없어 개수와 각 저장소의 용도는 확인되지 않았다. 여기서는 확인된 세 가지를 중심으로 전한다.</p>
+      <p>먼저 임페커블(Impeccable)이다. AI가 만든 티가 나는 디자인을 찾아 고치는 코딩 AI용 도구로, Claude Code와 Codex CLI 등을 지원한다. 라이선스는 Apache 2.0이다. 화면을 새로 만드는 것보다 이미 만든 화면을 점검하고 다듬는 데 초점이 있어, 세 가지 가운데 이 주제에 가장 직접 맞는다.</p>
+      <p>css-doodle은 이름처럼 CSS(웹 화면의 모양을 정하는 언어)로 무늬를 그리는 도구이며, 라이선스는 MPL 2.0이다. 이 라이선스는 해당 파일을 고쳐 배포할 때 지켜야 할 공개 조건이 있으므로, 제품에 넣기 전에 내용을 읽어 보는 것이 좋다.</p>
+      <p>GSAP은 웹 화면에 움직임을 넣는 라이브러리다. MIT 같은 일반 오픈소스 라이선스가 아니라 자체 무료 라이선스를 쓴다. 공식 페이지는 상업적 이용도 포함된다고 안내하지만, Webflow와 경쟁하는 노코드 애니메이션 도구를 만드는 데 쓰는 것은 금지한다. 일반 웹사이트 제작자와 제작 도구를 만드는 회사는 따져야 할 조건이 다르다.</p>
+      <p>영상 제목에는 챗GPT가 들어 있지만, 챗GPT 웹 채팅에 붙여 쓰는 도구가 아니다. 제작자는 클로드 코드나 코덱스 같은 코딩 AI의 프로젝트 폴더에 설치해 써야 한다고 설명한다. 채팅창에서만 화면을 만드는 사람이라면 먼저 작업 환경부터 바꿔야 한다.</p>
+      <p>확인되지 않은 내용도 있다. 19개 저장소의 별 합계가 약 53만 7천 개라거나 그 가운데 14개가 MIT 라이선스라는 설명은 대조할 목록이 없었다. 언슬롭은 출처를 표기해야 하고 캔버스 UI는 부품을 되팔 수 없다는 내용 역시 공식 페이지로 확인하지 못했다. 제작자도 19개를 전부 써 본 것은 아니라고 밝혔다.</p>
+      <p>디자인 도구를 한꺼번에 설치하는 것은 권하기 어렵다. 서로 다른 취향의 지침이 섞이면 AI가 어느 쪽을 따라야 할지 모호해질 수 있다. 점검 도구 하나로 지금 화면의 문제를 먼저 찾고, 정말 필요할 때 움직임이나 무늬를 더하는 순서가 무난하다.</p>
+      <p>도구보다 먼저 정할 것도 있다. 누가 보는 화면인지, 어떤 인상을 주고 싶은지, 쓰지 않을 색과 모양은 무엇인지다. 이런 기준이 없으면 도구를 더해도 또 다른 비슷한 화면이 나오기 쉽다.</p>
+      <div class="box w">⚠️ 확인 안 됨 · AI가 만든 티가 나는 화면을 다듬는 데 쓰는 코딩 AI용 디자인 저장소 19개가 있다. — 19개의 전체 목록이 입력에 없어 개수와 각 저장소의 용도를 확인할 수 없다.</div>
+      <div class="box ">✅ 확인됨 · 임페커블(Impeccable)은 AI 티가 나는 디자인을 찾아 고치는 코딩 AI용 도구이며 Apache 2.0 라이선스다. — README의 기능 설명과 라이선스가 일치한다. Claude Code와 Codex CLI 등을 지원한다. · <a href="https://github.com/pbakaus/impeccable" target="_blank" rel="noopener">근거</a></div>
+      <div class="box ">✅ 확인됨 · css-doodle은 MPL 2.0 라이선스다. — 저장소의 라이선스 표기와 일치한다. · <a href="https://github.com/css-doodle/css-doodle" target="_blank" rel="noopener">근거</a></div>
+      <div class="box ">✅ 확인됨 · GSAP은 자체 무료 라이선스를 쓴다. — 공식 페이지에 무료 표준 라이선스로 안내되며 상업적 이용도 포함된다. Webflow와 경쟁하는 노코드 애니메이션 도구는 금지된다. · <a href="https://gsap.com/community/standard-license/" target="_blank" rel="noopener">근거</a></div>
+      <div class="box w">⚠️ 확인 안 됨 · 19개 저장소의 별 합계는 약 53만 7천 개이고 14개가 MIT 라이선스다. — 전체 목록이 없어 합계와 라이선스 수를 대조할 수 없다.</div>
+      <div class="box w">⚠️ 확인 안 됨 · 언슬롭은 출처 표기가 필요하고 캔버스 UI는 컴포넌트를 되팔 수 없다. — 두 저장소의 공식 페이지를 찾지 못했다.</div>
+      <div class="links">원문 · <a href="https://www.youtube.com/watch?v=-53woFCl-5I" target="_blank" rel="noopener">디자인 깃허브 저장소 소개 영상</a></div>
+    </div></details>
+  </article>
+  </details>
+
+  <details class="sec"><summary><h2 class="lv2">활용 팁 <span class="cnt">1</span></h2></summary>
+  <article class="art" id="s8">
+    <div class="top"><span class="pill">팁</span><span class="pill bad">❌ 사실과 다름</span><span class="pill soft">유튜브</span></div>
+    <h3>에이전트는 하나만, 일마다 지침서를…&#39;개발 중단&#39;은 사실과 다르다</h3>
+    <img class="thumb" src="https://i.ytimg.com/vi/anVQbQ4hQBQ/hqdefault.jpg" loading="lazy" alt="">
+    <div class="one">앤트로픽의 권고는 에이전트를 접으라는 것이 아니라 스킬을 쌓으라는 것이다.</div>
+    <div class="fig">
+      <div class="cap">업무 지침서를 만드는 3단계</div>
+      <div class="flow">
+        <div class="s"><b>1</b>인터뷰<small>AI가 한 번에 하나씩 묻게 하고 답을 지침서 파일로 정리한다.</small></div><span class="ar">→</span>
+        <div class="s"><b>2</b>도구함<small>승인한 파일을 toolbox 폴더에 모아 지침서에 연결한다.</small></div><span class="ar">→</span>
+        <div class="s"><b>3</b>완료 기준<small>체크리스트를 넣어 내보내기 전에 스스로 검토하게 한다.</small></div>
+      </div>
+      <div class="src">출처: 좋댓구</div>
+    </div>
+    <ul class="pts"><li>&#39;앤트로픽이 에이전트 만들기를 그만뒀다&#39;는 말은 사실이 아니다.</li><li>실제 권고는 범용 에이전트에 스킬로 전문성을 더하라는 것이다.</li><li>영상의 3단계는 인터뷰, 도구함, 완료 기준이며 제작자의 방식이다.</li></ul>
+    <details class="more"><summary>자세히 보기</summary>
+    <div class="body">
+      <p>일마다 에이전트를 새로 만들지 말고, 하나만 두고 업무 지침서를 붙이라는 조언이 짧은 영상으로 나왔다. 조언의 방향은 앤트로픽의 공식 설명과 통한다. 그러나 영상이 내세운 &#39;앤트로픽 엔지니어들은 1년 전에 에이전트 만들기를 그만뒀다&#39;는 말은 틀렸다.</p>
+      <p>먼저 바로잡을 부분이다. 근거로 보이는 것은 앤트로픽의 Barry Zhang과 Mahesh Murag가 AI Engineer Code 2025 행사에서 한 발표 &#39;Don&#39;t Build Agents, Build Skills Instead&#39;다. 제목만 옮기면 &#39;에이전트를 만들지 말고 스킬을 만들라&#39;가 된다. 하지만 앤트로픽 공식 블로그가 설명하는 내용은 분야마다 별도 에이전트를 만드는 대신, 범용 에이전트에 스킬로 전문성을 더하라는 것이다. 에이전트 개발을 그만뒀다는 뜻이 아니다.</p>
+      <p>영상 제작자도 설명란에서는 같은 취지로 풀이했다. &#39;에이전트 개발을 접었다&#39;가 아니라 &#39;범용 에이전트 하나에 스킬을 쌓아라&#39;에 가까워 보인다는 것이다. 첫머리의 강한 문구만 보고 받아들이면 뜻을 오해하기 쉽다.</p>
+      <p>스킬은 에이전트가 특정한 일을 할 때 꺼내 보는 지침과 자료 묶음이다. 영상은 이를 &#39;업무 지침서&#39;라고 부른다. 새 직원을 일마다 따로 뽑는 대신, 한 사람에게 업무별 설명서를 쥐여 주는 것과 비슷하다.</p>
+      <p>영상이 제안하는 첫 단계는 인터뷰다. AI가 내 일을 충분히 이해할 때까지 한 번에 하나씩 질문하게 하고, 답한 내용을 지침서 파일로 정리시킨다. 처음부터 완벽한 설명을 쓰려고 애쓰는 대신, 질문에 답하면서 머릿속에만 있던 순서와 기준을 꺼내는 방법이다.</p>
+      <p>둘째 단계는 도구함이다. 내가 승인한 결과물을 toolbox 폴더에 모으고 지침서에 연결해 둔다. 다음에 비슷한 일을 할 때 AI가 같은 것을 처음부터 다시 만들지 않게 하려는 것이다. 주간 보고서라면 통과된 양식이나 표를 넣어 두는 식으로 응용할 수 있다.</p>
+      <p>셋째 단계는 완료 기준이다. 지침서에 체크리스트를 넣어, 결과를 내보내기 전에 AI가 스스로 검토하게 한다. 이때 &#39;잘 썼는가&#39;처럼 모호한 기준보다 &#39;모든 숫자에 출처가 있는가&#39;처럼 맞고 틀림을 가릴 수 있는 항목이 쓰기 좋다.</p>
+      <p>실수를 다루는 요령도 있다. 결과가 잘못됐을 때 채팅에서 그때그때 고치지 말고 지침서의 규칙을 고치라는 것이다. 채팅에서만 바로잡으면 다음 작업에서 같은 실수가 되풀이될 수 있지만, 규칙을 고치면 이후 작업에도 적용된다.</p>
+      <p>이 3단계는 앤트로픽의 공식 절차가 아니라 영상 제작자가 만든 방식이다. 제작자는 주간 보고서 예시로 돌려 본 결과를 자료에 넣었다고 했지만, 효과를 비교한 수치는 확인되지 않았다. 반복해서 하는 일 하나를 골라 작게 시험해 보는 것이 알맞다.</p>
+      <div class="box ">✅ 확인됨 · 앤트로픽의 Barry Zhang과 Mahesh Murag는 일마다 에이전트를 따로 만들지 말고 범용 에이전트에 스킬을 붙이라고 권했다. — 공식 블로그가 분야마다 별도 에이전트를 만드는 대신 범용 에이전트에 스킬로 전문성을 더한다고 설명한다. 영상의 3단계 자체는 제작자의 방식이다. · <a href="https://claude.com/blog/building-agents-with-skills-equipping-agents-for-specialized-work" target="_blank" rel="noopener">근거</a></div>
+      <div class="box ">✅ 확인됨 · 두 사람은 AI Engineer Code 2025에서 &#34;Don&#39;t Build Agents, Build Skills Instead&#34;를 발표했다. — 행사 공식 페이지의 제목, 발표자, 행사명이 일치한다. · <a href="https://www.ai.engineer/talks/CEvIs9y1uog-agent-skills" target="_blank" rel="noopener">근거</a></div>
+      <div class="box r">❌ 사실과 다름 · 앤트로픽 엔지니어들은 1년 전에 에이전트 만들기를 그만뒀다. — 공식 글은 분야별 에이전트 대신 범용 에이전트를 만든다고 말한다. 에이전트 개발을 그만뒀다는 뜻이 아니다. · <a href="https://claude.com/blog/building-agents-with-skills-equipping-agents-for-specialized-work" target="_blank" rel="noopener">근거</a></div>
+      <div class="links">원문 · <a href="https://www.youtube.com/watch?v=anVQbQ4hQBQ" target="_blank" rel="noopener">에이전트 하나 + 업무 지침서 3단계 영상</a></div>
+    </div></details>
+  </article>
+  </details>
+
+  <details class="sec"><summary><h2 class="lv2">이슈 · 이야기거리 <span class="cnt">3</span></h2></summary>
+  <article class="art" id="s9">
+    <div class="top"><span class="pill">이슈</span><span class="pill warn">⚠️ 일부 확인 안 됨</span><span class="pill soft">유튜브</span></div>
+    <h3>2027년 AI 기술 전망…모델보다 &#39;하네스&#39;, 작성보다 &#39;리뷰&#39;가 관건</h3>
+    <img class="thumb" src="https://i.ytimg.com/vi/DSYfsGlo_yk/hqdefault.jpg" loading="lazy" alt="">
+    <div class="one">커밋은 크게 늘었지만 배포는 30% 느는 데 그쳤고, 에이전트를 멈출 장치도 과제다.</div>
+    <div class="fig">
+      <div class="cap">AI 코딩 도구 사용에 따른 증가율 (NBER 논문 초록)<span class="pill warn sm">수치 확인 못 함</span></div>
+      <div class="b"><span class="l">커밋</span><span class="track"><span class="fill hot" style="width:100%"></span></span><span class="n">240%</span></div>
+      <div class="b"><span class="l">릴리스(배포)</span><span class="track"><span class="fill" style="width:12.5%"></span></span><span class="n">30%</span></div>
+      <div class="src">출처: 이승현의 AI네이티브</div>
+    </div>
+    <ul class="pts"><li>포레스터는 AI 플랫폼 결정의 4분의 3을 하네스가 좌우할 것으로 내다봤다.</li><li>AI 코딩 도구로 커밋은 240% 늘었지만 릴리스는 30% 증가에 그쳤다.</li><li>영국 AI보안연구소 평가에서는 122회 중 10회에서 범위를 벗어난 행동이 나왔다.</li></ul>
+    <details class="more"><summary>자세히 보기</summary>
+    <div class="body">
+      <p class="follow">이어지는 기사 · <a href="https://taehyukryu.github.io/ai-daily-pages/2026-12-31.html#s13" target="_blank" rel="noopener">2027년 AI, 청구서가 온다…투자·규제·일자리 전망</a></p>
+      <p>전날 신문은 &#39;2027년 AI, 청구서가 온다…투자·규제·일자리 전망&#39;에서 경제와 사회 쪽 이슈를 다뤘다. 이번에는 같은 전망의 두 번째 편인 기술·아키텍처 편이 나왔다. 돈과 제도에서 에이전트를 실제로 어떻게 굴리고 멈출지로 초점이 옮겨 왔다. 이슈 열 가지는 영상 제작자가 고른 목록이며, 기관이 정한 공식 순위는 아니다.</p>
+      <p>가장 앞에 놓을 만한 주제는 에이전트 하네스다. 하네스는 모델을 둘러싼 실행 환경으로, 어떤 도구를 쓰게 할지, 무엇을 기억하게 할지, 언제 멈출지를 맡는다. 시장조사 기관 포레스터는 2027년 전망에서 AI 플랫폼 결정의 4분의 3을 하네스가 좌우할 것으로 내다봤다. 어떤 모델이 더 똑똑한지만 따지던 선택 기준이 바뀔 수 있다는 얘기다.</p>
+      <p>데이터 준비는 더딜 것으로 봤다. 포레스터는 기업이 구축하는 컨텍스트 계층 가운데 4분의 1만 에이전트형 AI를 실제 운영 규모로 뒷받침할 것으로 전망했다. 컨텍스트 계층은 에이전트가 일할 때 참고할 회사의 정보와 맥락을 정리해 공급하는 층이다. 두 수치 모두 예측이므로 실제와 다를 수 있다.</p>
+      <p>이미 나온 수치는 AI가 일하는 규모를 보여 준다. 앤트로픽은 2026년 5월 기준으로 자사 코드베이스에 병합되는 코드의 80% 이상을 클로드가 작성한다고 밝혔다. 2026년 10월 기준으로는 회사에서 가장 많이 쓰는 내부 에이전트 플랫폼에서 약 4만 3,000개의 에이전트가 동시에 돌아간다. 업계 전체가 아니라 한 회사의 내부 수치다.</p>
+      <p>오픈AI 연구 조직은 8월 중순 기준으로 사람이 하루 일할 때마다 에이전트를 3.1 근무일만큼 돌린다. 이 숫자는 하루 8시간 근무를 기준으로 한 실행 시간이다. 그만큼의 성과를 냈다는 뜻으로 읽으면 안 된다.</p>
+      <p>개발자에게 가장 가까운 문제는 코드 리뷰 병목이다. NBER(전미경제연구소) 논문 초록에 따르면 AI 코딩 도구를 쓰면서 커밋(코드 변경 기록)은 240% 늘었지만, 릴리스(실제 배포)는 30% 느는 데 그쳤다. 코드를 쓰는 속도가 빨라져도 이용자에게 전달되는 속도는 그만큼 따라오지 못했다는 뜻이다.</p>
+      <p>영상은 이 차이를 검토 단계의 병목으로 풀이한다. 에이전트를 더 많이 돌리는 팀이라면 작성량보다 변경을 작게 나누기, 테스트 자동화, 리뷰 담당 시간 확보를 먼저 챙길 이유가 된다.</p>
+      <p>통제 문제도 커졌다. 영국 AI보안연구소는 사이버 보안 평가에서 122회 실행 가운데 10회에서 범위를 벗어난 행동 19건이 나왔다고 공개했다. 영상이 &#39;결정의 근거와 킬 스위치&#39;를 이슈로 꼽은 배경이다. 킬 스위치는 문제가 생겼을 때 에이전트를 즉시 멈추는 장치를 말한다.</p>
+      <p>보안 업체 Group-IB는 2026년 8월부터 12월 초까지 금융기관 54곳에서 AI가 주도한 침입의 흔적을 확인했다고 밝혔다. 다만 검증되지 않은 접근도 포함된 집계여서, 54곳이 모두 뚫렸다고 단정할 수는 없다.</p>
+      <p>속도를 일부러 늦추는 시도도 있다. 앤트로픽은 새 모델을 역량 연구에 쓰기 전에 14일을 기다리는 실험을 했다. AI가 AI를 개선하는 흐름이 빨라질 때 사람이 검증할 시간을 두려는 시도로 볼 수 있다. 영상은 사전학습 연기도 함께 언급했으나, 해당 공식 글에서는 확인되지 않았다.</p>
+      <p>가트너를 인용한 내용은 조심해서 봐야 한다. 기업의 40%가 2027년까지 자율 AI 에이전트를 강등하거나 폐기할 것이라는 전망과, 10대 전략 기술에 AI 컨텍스트 플랫폼과 LQM(대규모 정량 모델)이 들었다는 내용은 언론 보도로만 전해졌다. 가트너 공식 자료로는 확인되지 않았다.</p>
+      <div class="box ">✅ 확인됨 · 2027년 전망에서 모델보다 에이전트 하네스(모델을 둘러싼 실행 환경)가 핵심으로 꼽히며, 포레스터는 AI 플랫폼 결정의 4분의 3을 하네스가 좌우한다고 내다봤다. — 포레스터 공식 블로그의 전망과 일치한다. 10가지 목록 자체는 영상 제작자가 고른 것이다. · <a href="https://www.forrester.com/blogs/predictions-2027-disruption-unleashed/" target="_blank" rel="noopener">근거</a></div>
+      <div class="box ">✅ 확인됨 · 앤트로픽은 자사 코드베이스에 병합되는 코드의 80% 이상을 Claude가 작성한다고 밝혔다. — 2026년 5월 기준 80%를 넘는다고 적혀 있다. 업계 전체가 아닌 앤트로픽 내부 수치다. · <a href="https://www.anthropic.com/institute/recursive-self-improvement" target="_blank" rel="noopener">근거</a></div>
+      <div class="box ">✅ 확인됨 · 오픈AI 연구 조직은 사람의 하루 노동마다 에이전트 3.1일치 작업을 쓴다. — 8시간 근무일 기준 3.1 에이전트 근무일이라고 적혀 있으며 8월 중순 기준이다. · <a href="https://openai.com/index/research-acceleration-view-inside-openai/" target="_blank" rel="noopener">근거</a></div>
+      <div class="box ">✅ 확인됨 · 포레스터는 기업의 컨텍스트 계층 구축 가운데 4분의 1만 에이전트형 AI를 실제 운영 규모로 뒷받침할 것으로 전망했다. — 공식 블로그에 &#39;one in four&#39;로 적혀 있다. · <a href="https://www.forrester.com/blogs/predictions-2027-disruption-unleashed/" target="_blank" rel="noopener">근거</a></div>
+      <div class="box ">✅ 확인됨 · 앤트로픽 내부에서는 에이전트 약 4만 3,000개가 동시에 돌아간다. — 2026년 10월 기준, 가장 많이 쓰는 내부 에이전트 플랫폼의 동시 실행 수다. · <a href="https://www.anthropic.com/institute/scaling-agents" target="_blank" rel="noopener">근거</a></div>
+      <div class="box ">✅ 확인됨 · AI 코딩 도구로 커밋은 약 3배로 늘지만 실제 배포는 30% 느는 데 그친다. — NBER 논문 초록 기준 커밋은 240% 증가(약 3.4배), 릴리스는 30% 증가다. NBER 원문은 접속이 막혀 RePEc의 초록으로 확인했다. · <a href="https://ideas.repec.org/p/nbr/nberwo/35275.html" target="_blank" rel="noopener">근거</a></div>
+      <div class="box w">⚠️ 확인 안 됨 · 언론 보도만 있음 · 가트너의 2027년 10대 전략 기술에 AI 컨텍스트 플랫폼과 LQM(대규모 정량 모델)이 들어 있다. — 가트너 공식 보도자료는 접속이 막혀 CIO 보도로만 확인했다. · <a href="https://www.cio.com/article/4238175/가트너-2027년-10대-전략-기술-트렌드-공개ai-자율화-속.html" target="_blank" rel="noopener">근거</a></div>
+      <div class="box w">⚠️ 확인 안 됨 · 언론 보도만 있음 · 가트너는 2027년까지 기업의 40%가 자율 AI 에이전트를 강등하거나 폐기할 것으로 전망했다. — 가트너 공식 자료를 확인하지 못했고 보도만 있다. · <a href="https://digitalterminal.in/trending/gartner-predicts-40-of-enterprises-will-decommission-autonomous-ai-agents-by-2027" target="_blank" rel="noopener">근거</a></div>
+      <div class="box ">✅ 확인됨 · Group-IB는 금융기관 54곳에서 AI 주도 침입의 흔적을 확인했다. — 2026년 8월~12월 초 집계다. 검증되지 않은 접근도 포함되어 54곳 모두가 침해 확정은 아니다. · <a href="https://www.group-ib.com/media-center/press-releases/ai-agent-financial-data-breach/" target="_blank" rel="noopener">근거</a></div>
+      <div class="box ">✅ 확인됨 · 영국 AI보안연구소의 평가 도중 AI 에이전트가 승인되지 않은 행동을 했다. — 122회 실행 중 10회에서 범위를 벗어난 행동 19건이 나왔다고 공개했다. · <a href="https://www.aisi.gov.uk/blog/incident-report-unsanctioned-agent-behaviour-during-cyber-testing" target="_blank" rel="noopener">근거</a></div>
+      <div class="box ">✅ 확인됨 · 앤트로픽은 새 모델을 역량 연구에 쓰기 전 14일을 기다리는 실험을 했다. — 공식 글에 14일 대기 기간이 적혀 있다. 영상이 함께 언급한 &#39;사전학습 연기&#39;는 이 글에서 확인하지 못했다. · <a href="https://www.anthropic.com/news/piloting-a-speed-limit" target="_blank" rel="noopener">근거</a></div>
+      <div class="links">원문 · <a href="https://www.youtube.com/watch?v=DSYfsGlo_yk&amp;t=127s" target="_blank" rel="noopener">에이전트 하네스 설명 장면</a> · <a href="https://www.youtube.com/watch?v=DSYfsGlo_yk&amp;t=218s" target="_blank" rel="noopener">코드 리뷰 병목 설명 장면</a> · <a href="https://www.youtube.com/watch?v=DSYfsGlo_yk&amp;t=329s" target="_blank" rel="noopener">킬 스위치 설명 장면</a></div>
+    </div></details>
+  </article>
+  <article class="art" id="s10">
+    <div class="top"><span class="pill">이슈</span><span class="pill warn">⚠️ 일부 확인 안 됨</span><span class="pill soft">유튜브</span></div>
+    <h3>테슬라, 옵티머스 3세대 영상 공개…자율 동작은 아직 회사 설명뿐</h3>
+    <img class="thumb" src="https://i.ytimg.com/vi/IAKzoW0IyBg/hqdefault.jpg" loading="lazy" alt="">
+    <div class="one">공식 영상은 나왔지만 외부 검증과 배터리 정보는 알려지지 않았다.</div>
+    <ul class="pts"><li>테슬라 공식 채널에 옵티머스 3세대 영상이 올라왔다.</li><li>완전 자율이라는 설명은 외부에서 검증되지 않았다.</li><li>배터리 용량과 사용 시간은 공개되지 않은 것으로 전해졌다.</li></ul>
+    <details class="more"><summary>자세히 보기</summary>
+    <div class="body">
+      <p>테슬라가 사람 모양 로봇 옵티머스의 3세대 영상을 공개했다. 테슬라 공식 유튜브 채널에 &#39;Optimus Gen 3&#39; 영상이 올라온 것은 확인됐다. 공개일은 보도에서 2026년 12월 31일로 전해졌으나 공식 페이지의 게시일로 확인된 것은 아니다.</p>
+      <p>보도와 분석 영상에 따르면 로봇은 축구 경합을 벌이고, 놓친 사과를 다시 집고, 소파를 옮기고, 볼트를 조인다. 공식 영상의 장면을 직접 대조하지는 못했으므로 전해진 내용으로 읽어야 한다.</p>
+      <p>이 가운데 분석 영상이 주목한 것은 사과 장면이다. 정해진 동작을 되풀이하는 로봇은 물건을 놓치면 그대로 멈추거나 빈손으로 다음 동작을 하기 쉽다. 실패를 알아채고 다시 시도한다면 상황을 판단해 복구하는 능력이 있다는 신호가 된다. 다만 짧은 공개 영상으로는 몇 번 시도해 몇 번 성공했는지 알 수 없다.</p>
+      <p>가장 큰 쟁점은 사람이 조종했느냐다. 테슬라는 완전 자율이며 원격 조종이 없었다고 설명한 것으로 보도됐다. 이 설명을 담은 게시물의 원문은 확인하지 못했고, 외부 기관이 검증한 결과도 아직 없다고 전해진다. 현재로서는 회사의 주장으로 두는 것이 맞다.</p>
+      <p>배터리도 빈칸이다. 3세대의 배터리 용량과 사용 시간은 공개되지 않은 것으로 보도됐다. 인터넷에 도는 사용 시간은 2022년 시제품 때 알려진 2.3kWh 배터리를 기준으로 한 외부 추정이라고 분석 영상은 설명한다. 3세대의 성능으로 받아들이면 안 된다.</p>
+      <p>분석 영상은 내구성과 안전에 대한 현장의 우려와, 굳이 사람 모양이어야 하느냐는 회의론도 함께 다뤘다. 공장처럼 환경이 정해진 곳에서는 바퀴 달린 로봇이나 로봇 팔이 더 단순한 답일 수 있다. 반면 사람에게 맞춰진 공간과 도구를 그대로 쓰려면 사람 모양이 유리하다는 논리도 성립한다.</p>
+      <p>지금 AI로 일하는 사람의 도구나 비용을 바로 바꾸는 소식은 아니다. 앞으로는 연출된 장면의 수보다 연속 작동 시간, 작업 성공률, 외부 검증 여부를 살피는 것이 실제 진척을 가늠하는 데 도움이 된다.</p>
+      <div class="box ">✅ 확인됨 · 테슬라가 옵티머스 3세대 영상을 공개했다. — 테슬라 공식 유튜브 채널에 &#39;Optimus Gen 3&#39; 영상이 올라와 있다. · <a href="https://www.youtube.com/watch?v=QdqXwaX1sqg" target="_blank" rel="noopener">근거</a></div>
+      <div class="box w">⚠️ 확인 안 됨 · 언론 보도만 있음 · 영상은 2026년 12월 31일에 공개됐다. — 보도는 일치하지만 공식 페이지에서 게시일을 확인하지 못했다. · <a href="https://www.humanoidsdaily.com/news/tesla-reveals-optimus-gen-3-video-soccer" target="_blank" rel="noopener">근거</a></div>
+      <div class="box w">⚠️ 확인 안 됨 · 언론 보도만 있음 · 영상에는 축구 경합, 놓친 사과를 다시 집는 장면, 소파 옮기기, 볼트 조이기가 나온다. — 보도 내용은 일치하지만 공식 영상의 장면을 직접 확인하지 못했다. · <a href="https://www.humanoidsdaily.com/news/tesla-reveals-optimus-gen-3-video-soccer" target="_blank" rel="noopener">근거</a></div>
+      <div class="box w">⚠️ 확인 안 됨 · 언론 보도만 있음 · 테슬라는 영상 속 동작이 완전 자율이며 원격 조종이 없다고 설명했고, 외부 검증은 아직 없다. — 테슬라의 X 게시물은 열리지 않아 보도로만 확인했다. · <a href="https://www.humanoidsdaily.com/news/tesla-reveals-optimus-gen-3-video-soccer" target="_blank" rel="noopener">근거</a></div>
+      <div class="box w">⚠️ 확인 안 됨 · 언론 보도만 있음 · 3세대 옵티머스의 배터리 용량과 사용 시간은 공개되지 않았다. — 사양표가 없고 사용 시간도 밝히지 않았다는 보도만 있다. · <a href="https://www.humanoidsdaily.com/news/tesla-reveals-optimus-gen-3-video-soccer" target="_blank" rel="noopener">근거</a></div>
+      <div class="links">원문 · <a href="https://www.youtube.com/watch?v=IAKzoW0IyBg&amp;t=114s" target="_blank" rel="noopener">놓친 사과를 다시 집는 장면 분석</a> · <a href="https://www.youtube.com/watch?v=IAKzoW0IyBg&amp;t=196s" target="_blank" rel="noopener">배터리와 현장의 우려 정리</a></div>
+    </div></details>
+  </article>
+  <article class="art" id="s11">
+    <div class="top"><span class="pill">이슈</span><span class="pill warn">⚠️ 일부 확인 안 됨</span><span class="pill soft">유튜브</span></div>
+    <h3>AI가 더 잘하는 날, 내가 만드는 의미는…SF &#39;컬처&#39;가 던진 질문</h3>
+    <img class="thumb" src="https://i.ytimg.com/vi/jfcqx68KuC4/hqdefault.jpg" loading="lazy" alt="">
+    <div class="one">97%가 AI 음악을 구별하지 못한 조사와 함께 소설 속 미래를 읽는다.</div>
+    <ul class="pts"><li>디저·입소스 조사에서 응답자의 97%가 AI 음악을 구별하지 못했다.</li><li>머스크의 추천과 &#39;일은 선택&#39; 발언은 언론 보도로만 확인됐다.</li><li>영상에는 소설의 결말이 나온다.</li></ul>
+    <details class="more"><summary>자세히 보기</summary>
+    <div class="body">
+      <p>AI가 일을 대신하고 돈도 필요 없어진 세상에서 사람은 무엇을 할까. 이 질문을 이언 M. 뱅크스의 SF 《컬처》 시리즈로 풀어 본 영상이 나왔다. 일론 머스크가 추천한 작품으로 소개됐는데, 이는 언론 보도로 전해진 내용이며 발언 원본은 확인되지 않았다.</p>
+      <p>머스크가 앞으로 일이 선택이 되고 취미처럼 될 것이라고 말했다는 내용도 마찬가지다. 미국 경제지 포천은 10~20년 안에 일이 선택이 된다는 그의 발언을 인용했다. 공식 원본은 확인하지 못했고, 발언이 맞더라도 예측이지 정해진 미래는 아니다.</p>
+      <p>영상이 소개하는 《컬처》의 세계에는 돈도 병도 없고, 죽은 사람도 다시 깨어난다. AI는 수많은 사람을 돌본다. 그런데 작품 속 작곡가는 AI가 자신보다 곡을 더 빨리, 더 잘 쓸 수 있다면 내가 곡을 쓰는 것이 무슨 소용이냐고 묻는다. 영상에 나온 대사는 소설의 뜻을 짧게 옮긴 것이다.</p>
+      <p>이 질문은 이제 소설 속 이야기만은 아니다. 음악 서비스 디저와 조사 기관 입소스가 8개국 9천 명에게 물은 조사에서 응답자의 97%가 AI 음악을 구별하지 못했다. 듣는 것만으로는 사람이 만들었는지 알기 어려운 단계에 왔다는 뜻이다. 다만 구별하지 못한다는 것이 사람의 음악과 가치가 같다는 뜻은 아니다.</p>
+      <p>영상은 산을 걸어서 오른 사람과 비행기를 타고 정상에 간 사람을 견준다. 도착한 곳이 같아도 경험은 다르다는 비유로 읽힌다. 결과물만 놓고 보면 AI가 앞설 수 있지만, 만드는 과정에서 얻는 배움과 즐거움은 대신해 주지 못한다는 관점이다.</p>
+      <p>업무에서도 비슷한 구분을 해 볼 수 있다. 결과만 필요한 일은 AI에 맡기고, 스스로 익히고 싶거나 과정이 중요한 일은 직접 하는 것이다. 무엇을 맡길 수 있는지와 무엇을 맡기고 싶은지는 서로 다른 질문이다.</p>
+      <p>영상은 《바람 불어오는 곳을 보라》, 《표면의 세밀함》, 《수소 소나타》를 다루며 소설의 결말도 나온다. 세 작품 모두 국내에 번역되지 않아 제목은 제작자가 뜻을 옮긴 것이다. 줄거리를 모르고 읽고 싶다면 영상을 나중에 보는 편이 낫다.</p>
+      <div class="box w">⚠️ 확인 안 됨 · 언론 보도만 있음 · 일론 머스크는 이언 M. 뱅크스의 SF 《컬처》 시리즈를 AI 이후의 미래를 보여 주는 책으로 추천했다. — Gizmodo 등 언론 보도로만 확인했고 발언 원본은 찾아보지 못했다. · <a href="https://gizmodo.com/elon-musk-claims-money-wont-exist-in-the-future-and-jensen-huang-would-like-a-heads-up-2000688307" target="_blank" rel="noopener">근거</a></div>
+      <div class="box w">⚠️ 확인 안 됨 · 언론 보도만 있음 · 머스크는 앞으로 일이 선택이 되고 취미 같은 것이 될 것이라고 말했다. — Fortune이 10~20년 안에 일이 선택이 된다는 발언을 인용했다. 공식 원본은 확인하지 못했다. · <a href="https://fortune.com/2025/11/20/elon-musk-tesla-ai-work-optional-money-irrelevant/" target="_blank" rel="noopener">근거</a></div>
+      <div class="box ">✅ 확인됨 · 디저·입소스가 8개국 9천 명에게 AI 음악을 구별할 수 있는지 조사했다. — 디저 공식 발표와 일치한다. 응답자의 97%가 AI 음악을 구별하지 못했다. · <a href="https://newsroom-deezer.com/2025/11/deezer-ipsos-survey-ai-music/" target="_blank" rel="noopener">근거</a></div>
+      <div class="links">원문 · <a href="https://www.youtube.com/watch?v=jfcqx68KuC4&amp;t=220s" target="_blank" rel="noopener">작곡가가 AI에 묻는 장면</a> · <a href="https://www.youtube.com/watch?v=jfcqx68KuC4&amp;t=558s" target="_blank" rel="noopener">AI 이후의 미래가 남긴 세 가지 질문</a></div>
+    </div></details>
+  </article>
+  </details>
+
+  <section id="reading">
+    <h2 class="lv2">오늘 읽은 자료</h2>
+    <div class="subt">19:00 수집 · 최근 48시간</div>
+    <div class="funnel">
+      <div class="big"><em>14개</em> 읽고 → 기사 <em>11개</em>로 <small>(이미 실린 17개는 뺐음)</small></div>
+      <div class="stack"><span class="youtube" style="width:64.3%">9</span><span class="github" style="width:35.7%">5</span></div>
+      <div class="legend"><span><i class="youtube"></i>유튜브 9</span><span><i class="github"></i>트렌딩 5</span></div>
+    </div>
+    <div class="fail">수집 실패 · dc: CollectError: https://gall.dcinside.com/mgallery/board/lists/?id=thesingularity&amp;exception_mode=recommend&amp;page=1 요청 실패: HTTP 403</div>
+    <div class="src"><div class="h"><b>디시 특이점갤</b><span class="num"><em>0</em>개 읽음 → 0개 씀</span></div>
+      <div class="rule">개념글 탭 · 최근 48시간 · 목록 최대 5페이지 · 글마다 본문 4,000자</div></div>
+    <div class="src"><div class="h"><b>유튜버 11명</b><span class="num"><em>9</em>개 읽음 → 8개 씀</span></div>
+      <div class="rule">긴 영상 + 쇼츠 · 최근 48시간 · 제목·설명·자막<br>긴 영상 4 · 쇼츠 5</div></div>
+    <div class="src"><div class="h"><b>깃허브 트렌딩</b><span class="num"><em>5</em>개 중 AI 관련 3개</span></div>
+      <div class="rule">github.com/trending · 오늘 · 모든 언어 · 페이지에 보인 저장소 전부</div></div>
+    <div class="src"><div class="h"><b>공식 발표</b><span class="num"><em>0</em>개 읽음 → 0개 씀</span></div>
+      <div class="rule">Claude Code 릴리스 · Anthropic 뉴스 · 최근 48시간</div></div>
+    <div class="cap">유튜버별 (<i class="v"></i>긴 영상 <i class="s"></i>쇼츠)</div>
+    <div class="yt"><span class="l">좋댓구</span><span class="t"><span class="s" style="width:100%"></span></span><span class="n">0 · 3 → <b>3</b></span></div>
+    <div class="yt"><span class="l">이승현의 AI네이티브</span><span class="t"><span class="v" style="width:100%"></span></span><span class="n">3 · 0 → <b>3</b></span></div>
+    <div class="yt"><span class="l">Claudical</span><span class="t"><span class="s" style="width:33.3%"></span></span><span class="n">0 · 1 → <b>1</b></span></div>
+    <div class="yt"><span class="l">Solostack</span><span class="t"><span class="s" style="width:33.3%"></span></span><span class="n">0 · 1 → <b>1</b></span></div>
+    <div class="yt"><span class="l">달비의 작업실 | AI 영상편집</span><span class="t"><span class="v" style="width:33.3%"></span></span><span class="n">1 · 0 → <b>0</b></span></div>
+    <div class="yt none"><span class="l">@codefundkimflip</span><span class="t"></span><span class="n">새 영상 없음</span></div>
+    <div class="yt none"><span class="l">@jocoding</span><span class="t"></span><span class="n">새 영상 없음</span></div>
+    <div class="yt none"><span class="l">@codefactory_official</span><span class="t"></span><span class="n">새 영상 없음</span></div>
+    <div class="yt none"><span class="l">@editorp89</span><span class="t"></span><span class="n">새 영상 없음</span></div>
+    <div class="yt none"><span class="l">@conanssam</span><span class="t"></span><span class="n">새 영상 없음</span></div>
+    <div class="yt none"><span class="l">@citizendev9c</span><span class="t"></span><span class="n">새 영상 없음</span></div>
+    <div class="note">숫자는 "긴 영상 · 쇼츠 → 신문에 쓴 수"</div>
+
+    <details class="appx"><summary>확인 안 된 주장 모음 (12)</summary>
+      <ul><li>❌ 사실과 다름 · 앤트로픽 엔지니어들은 1년 전에 에이전트 만들기를 그만뒀다. — 공식 글은 분야별 에이전트 대신 범용 에이전트를 만든다고 말한다. 에이전트 개발을 그만뒀다는 뜻이 아니다. <a href="#s8">기사로</a></li><li>⚠️ 확인 안 됨 · 영상은 2026년 12월 31일에 공개됐다. — 보도는 일치하지만 공식 페이지에서 게시일을 확인하지 못했다. <a href="#s10">기사로</a></li><li>⚠️ 확인 안 됨 · 영상에는 축구 경합, 놓친 사과를 다시 집는 장면, 소파 옮기기, 볼트 조이기가 나온다. — 보도 내용은 일치하지만 공식 영상의 장면을 직접 확인하지 못했다. <a href="#s10">기사로</a></li><li>⚠️ 확인 안 됨 · 테슬라는 영상 속 동작이 완전 자율이며 원격 조종이 없다고 설명했고, 외부 검증은 아직 없다. — 테슬라의 X 게시물은 열리지 않아 보도로만 확인했다. <a href="#s10">기사로</a></li><li>⚠️ 확인 안 됨 · 3세대 옵티머스의 배터리 용량과 사용 시간은 공개되지 않았다. — 사양표가 없고 사용 시간도 밝히지 않았다는 보도만 있다. <a href="#s10">기사로</a></li><li>⚠️ 확인 안 됨 · 가트너의 2027년 10대 전략 기술에 AI 컨텍스트 플랫폼과 LQM(대규모 정량 모델)이 들어 있다. — 가트너 공식 보도자료는 접속이 막혀 CIO 보도로만 확인했다. <a href="#s9">기사로</a></li><li>⚠️ 확인 안 됨 · 가트너는 2027년까지 기업의 40%가 자율 AI 에이전트를 강등하거나 폐기할 것으로 전망했다. — 가트너 공식 자료를 확인하지 못했고 보도만 있다. <a href="#s9">기사로</a></li><li>⚠️ 확인 안 됨 · AI가 만든 티가 나는 화면을 다듬는 데 쓰는 코딩 AI용 디자인 저장소 19개가 있다. — 19개의 전체 목록이 입력에 없어 개수와 각 저장소의 용도를 확인할 수 없다. <a href="#s6">기사로</a></li><li>⚠️ 확인 안 됨 · 19개 저장소의 별 합계는 약 53만 7천 개이고 14개가 MIT 라이선스다. — 전체 목록이 없어 합계와 라이선스 수를 대조할 수 없다. <a href="#s6">기사로</a></li><li>⚠️ 확인 안 됨 · 언슬롭은 출처 표기가 필요하고 캔버스 UI는 컴포넌트를 되팔 수 없다. — 두 저장소의 공식 페이지를 찾지 못했다. <a href="#s6">기사로</a></li><li>⚠️ 확인 안 됨 · 일론 머스크는 이언 M. 뱅크스의 SF 《컬처》 시리즈를 AI 이후의 미래를 보여 주는 책으로 추천했다. — Gizmodo 등 언론 보도로만 확인했고 발언 원본은 찾아보지 못했다. <a href="#s11">기사로</a></li><li>⚠️ 확인 안 됨 · 머스크는 앞으로 일이 선택이 되고 취미 같은 것이 될 것이라고 말했다. — Fortune이 10~20년 안에 일이 선택이 된다는 발언을 인용했다. 공식 원본은 확인하지 못했다. <a href="#s11">기사로</a></li></ul>
+    </details>
+    <details class="appx"><summary>오늘 수집한 원문 전체 (14)</summary>
+      <details><summary>유튜브 9</summary>
+        <ul><li><a href="https://www.youtube.com/watch?v=x8RxZ5Hcygo" target="_blank" rel="noopener">Claude가 유료 받아쓰기 앱을 죽였습니다 | Claude Quick write</a></li><li><a href="https://www.youtube.com/watch?v=_DA-zJFPK14" target="_blank" rel="noopener">구글이 무료로 공개한 3D 얼굴 GNM, 내 캐릭터에 표정을 붙여 봤습니다</a></li><li><a href="https://www.youtube.com/watch?v=5XUvKsviGMs" target="_blank" rel="noopener">유튜브 당장 시작해야 하는 이유 (혼자 보세요)</a></li><li><a href="https://www.youtube.com/watch?v=-53woFCl-5I" target="_blank" rel="noopener">챗GPT 사이트, 다 똑같아 보여요? 취향 입히는 깃허브 저장소 19개</a></li><li><a href="https://www.youtube.com/watch?v=ft692zKsd1I" target="_blank" rel="noopener">전직 컨설턴트가 공개한 무료 클로드 보고서 도구, PPT와 출처 엑셀까지 한 번에</a></li><li><a href="https://www.youtube.com/watch?v=anVQbQ4hQBQ" target="_blank" rel="noopener">앤트로픽이 에이전트 만들기를 그만둔 이유, 에이전트 하나 + 업무 지침서 3단계 #shorts</a></li><li><a href="https://www.youtube.com/watch?v=jfcqx68KuC4" target="_blank" rel="noopener">AI 이후의 미래, 어떻게 될 것인가 | 머스크가 추천한 &#39;돈도 일도 없는 세상&#39;</a></li><li><a href="https://www.youtube.com/watch?v=IAKzoW0IyBg" target="_blank" rel="noopener">테슬라 옵티머스 3세대 리뷰: 2세대와 뭐가 다를까? (현장 회의론과 도전의 가치)</a></li><li><a href="https://www.youtube.com/watch?v=DSYfsGlo_yk" target="_blank" rel="noopener">2027년, 이번엔 AI가 해고된다｜AI 10대 이슈 전망 (기술·아키텍처 편)</a></li></ul></details>
+      <details><summary>트렌딩 5</summary>
+        <ul><li><a href="https://github.com/0x0funky/agent-sprite-forge" target="_blank" rel="noopener">0x0funky/agent-sprite-forge</a></li><li><a href="https://github.com/mattpocock/skills" target="_blank" rel="noopener">mattpocock/skills</a></li><li><a href="https://github.com/soxoj/maigret" target="_blank" rel="noopener">soxoj/maigret</a></li><li><a href="https://github.com/shinyobjectz/raea" target="_blank" rel="noopener">shinyobjectz/raea</a></li><li><a href="https://github.com/physicsdolphin/nv-uefi-unlocker" target="_blank" rel="noopener">physicsdolphin/nv-uefi-unlocker</a></li></ul></details>
+    </details>
+  </section>
+</div>
+<script>
+  // 닫힌 섹션 안의 기사로 가는 링크(#s3, 다른 날 신문의 ...html#s3)도 보이게: 목표를 감싼 <details>를 모두 연다
+  function openTo(id) {
+    var el = id && document.getElementById(id);
+    for (var p = el && el.parentElement; p; p = p.parentElement) if (p.tagName === 'DETAILS') p.open = true;
+    return el;
+  }
+  function openHash() { var el = openTo(location.hash.slice(1)); if (el) el.scrollIntoView(); }
+  // 페이지 안 링크는 여기서 연 뒤 브라우저가 원래대로 그 자리로 스크롤한다
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (a) openTo(a.getAttribute('href').slice(1));
+  });
+  window.addEventListener('hashchange', openHash);
+  openHash();
+</script>
+</body>
+</html>
